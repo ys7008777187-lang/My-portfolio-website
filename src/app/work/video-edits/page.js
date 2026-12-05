@@ -10,6 +10,155 @@ import styles from "./page.module.css";
 const INSTAGRAM_HANDLE = "chitranga420";
 const INSTAGRAM_PROFILE_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
+const GM_INSTAGRAM_HANDLE = "gmimportsau";
+const GM_INSTAGRAM_PROFILE_URL = `https://www.instagram.com/${GM_INSTAGRAM_HANDLE}/`;
+
+// ══════════════════════════════════════════════════════════════
+// GM IMPORTS (@gmimportsau) INSTAGRAM REELS & COMMERCIAL VIDEOS
+// ══════════════════════════════════════════════════════════════
+const gmImportsPosts = [
+    {
+        id: 'gm-ig-sugarcane',
+        title: 'GM Imports — Sugarcane Packaging Solutions',
+        category: 'Instagram Reel • Product Showcase',
+        tag: '📌 @GMIMPORTSAU REEL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/DdDx__OTq3r-sugarcane.webp',
+        videoSrc: '/videos/gm-imports/DdDx__OTq3r-sugarcane.mp4',
+        instagramUrl: 'https://www.instagram.com/gmimportsau/reel/DdDx__OTq3r/',
+        description: 'Vertical product showcase reel for GM Imports PFAS-free sugarcane/bagasse takeaway boxes, bowls, and plates.',
+    },
+    {
+        id: 'gm-ig-distributors',
+        title: 'New Distributors Welcome — Warehouse Reel',
+        category: 'Instagram Reel • B2B Trade Campaign',
+        tag: '📌 @GMIMPORTSAU REEL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/DfYS1jxAQin-distributors.webp',
+        videoSrc: '/videos/gm-imports/DfYS1jxAQin-distributors.mp4',
+        instagramUrl: 'https://www.instagram.com/gmimportsau/reel/DfYS1jxAQin/',
+        description: 'Factory-direct wholesale & distributor recruitment reel produced for GM Imports Melbourne warehouse operations.',
+    },
+    {
+        id: 'gm-ig-paper-wraps',
+        title: 'Greaseproof Paper Wraps — Checkered Series',
+        category: 'Instagram Reel • Food Packaging',
+        tag: '📌 @GMIMPORTSAU REEL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/Dgg9PIbPZZr-paper-wraps.webp',
+        videoSrc: '/videos/gm-imports/Dgg9PIbPZZr-paper-wraps.mp4',
+        instagramUrl: 'https://www.instagram.com/gmimportsau/reel/Dgg9PIbPZZr/',
+        description: 'Dynamic food wrap commercial highlighting burger, sandwich, and roll presentation with GM Imports greaseproof wraps.',
+    },
+    {
+        id: 'gm-ig-pos-thermal',
+        title: 'POS Thermal Rolls & Café Essentials',
+        category: 'Instagram Reel • Café Supplies',
+        tag: '📌 @GMIMPORTSAU REEL',
+        thumbnail: '/videos/gm-imports/Dgbj310vxvX-pos-thermal.mp4',
+        videoSrc: '/videos/gm-imports/Dgbj310vxvX-pos-thermal.mp4',
+        instagramUrl: 'https://www.instagram.com/gmimportsau/reel/Dgbj310vxvX/',
+        description: 'Short-form hospitality reel showcasing everyday café counter thermal rolls and service essentials.',
+    },
+    {
+        id: 'gm-ig-christmas-live',
+        title: 'Christmas Party Pack — Live-Action Commercial',
+        category: 'Instagram Reel • Seasonal Campaign',
+        tag: '📌 @GMIMPORTSAU REEL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/DgY2nZ7vCpW-christmas-live.webp',
+        videoSrc: '/videos/gm-imports/DgY2nZ7vCpW-christmas-live.mp4',
+        instagramUrl: 'https://www.instagram.com/gmimportsau/reel/DgY2nZ7vCpW/',
+        description: '30-second photorealistic Australian backyard Christmas commercial featuring GM Imports festive partyware.',
+    },
+    {
+        id: 'gm-vid-customisation',
+        title: 'Custom Branded Packaging Commercial',
+        category: 'AI Video • Brand Customisation',
+        tag: 'BRAND COMMERCIAL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/customisation-commercial.webp',
+        videoSrc: '/videos/gm-imports/customisation-commercial.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Vertical commercial highlighting custom-printed pizza boxes, SOS bags, cutlery packs, and takeaway branding.',
+    },
+    {
+        id: 'gm-vid-takeaway-bags',
+        title: 'Takeaway Bags — 30s Commercial Reel',
+        category: 'AI Video • Product Storytelling',
+        tag: '30S COMMERCIAL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/takeaway-bags-30s.webp',
+        videoSrc: '/videos/gm-imports/takeaway-bags-30s.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: '30-second commercial reel showcasing kraft and twisted-handle takeaway bags for Australian cafés and restaurants.',
+    },
+    {
+        id: 'gm-vid-diwali',
+        title: 'Diwali Party Pack — Festive Ad Reel',
+        category: 'Seasonal Ad • AI Content',
+        tag: 'FESTIVE AD',
+        thumbnail: '/images/artworks/gm-imports/video-posters/diwali-commercial.webp',
+        videoSrc: '/videos/gm-imports/diwali-commercial.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Melbourne Diwali celebration commercial presenting sugarcane plates, cups, and cutlery party packs.',
+    },
+    {
+        id: 'gm-vid-air-curtain',
+        title: 'Commercial Air Curtain — $499 Promo Video',
+        category: 'Commercial Equipment • Ad',
+        tag: 'EQUIPMENT AD',
+        thumbnail: '/images/artworks/gm-imports/video-posters/air-curtain-commercial.webp',
+        videoSrc: '/videos/gm-imports/air-curtain-commercial.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Product commercial demonstrating commercial kitchen air curtains keeping flies, dust, and insects out.',
+    },
+    {
+        id: 'gm-vid-sugarcane-range',
+        title: 'Sugarcane Range — Wide Brand Film',
+        category: 'Landscape Video • Packaging Range',
+        tag: 'PRODUCT FILM',
+        thumbnail: '/images/artworks/gm-imports/video-posters/sugarcane-range.webp',
+        videoSrc: '/videos/gm-imports/sugarcane-range.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: '1080p landscape product showcase of the eco-friendly PFAS-free sugarcane clamshell and tray range.',
+    },
+    {
+        id: 'gm-vid-beverages',
+        title: 'Beverages & Cup Accessories Showcase',
+        category: 'Landscape Video • Café Range',
+        tag: 'CAFÉ RANGE',
+        thumbnail: '/images/artworks/gm-imports/video-posters/beverages-accessories.webp',
+        videoSrc: '/videos/gm-imports/beverages-accessories.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Widescreen showcase covering coffee cups, lids, straws, and beverage accessories.',
+    },
+    {
+        id: 'gm-vid-kraft',
+        title: 'Kraft Takeaway Collection — Cinematic Reel',
+        category: 'Landscape Video • Kraft Range',
+        tag: 'KRAFT LINEUP',
+        thumbnail: '/images/artworks/gm-imports/video-posters/kraft-collection.webp',
+        videoSrc: '/videos/gm-imports/kraft-collection.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Cinematic 10-second spotlight on GM Imports corrugated kraft burger, dinner, and snack boxes.',
+    },
+    {
+        id: 'gm-vid-zenko',
+        title: 'Zenko Kebab Slicer — Equipment Commercial',
+        category: 'Product Commercial • Zenko',
+        tag: 'ZENKO AD',
+        thumbnail: '/images/artworks/gm-imports/video-posters/zenko-kebab-slicer.webp',
+        videoSrc: '/videos/gm-imports/zenko-kebab-slicer.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Vertical product commercial for GM Imports in-house equipment brand Zenko.',
+    },
+    {
+        id: 'gm-vid-fullscreen',
+        title: 'GM Imports — Fullscreen Wholesale Reel',
+        category: 'Brand Promo • Wholesale',
+        tag: 'BRAND REEL',
+        thumbnail: '/images/artworks/gm-imports/video-posters/gm-fullscreen-reel.webp',
+        videoSrc: '/videos/gm-imports/gm-fullscreen-reel.mp4',
+        instagramUrl: GM_INSTAGRAM_PROFILE_URL,
+        description: 'Full-range brand promotional reel for GM Imports Australia wholesale packaging & hospitality supplies.',
+    },
+];
+
 // ══════════════════════════════════════════════════════════════
 // ALL 12 REAL INSTAGRAM REELS FROM @chitranga420
 // Each reel maps to its actual downloaded video file & poster
@@ -219,8 +368,179 @@ const panelVariants = {
     }),
 };
 
+function InstagramReelsSection({
+    handle,
+    profileUrl,
+    badgeText,
+    headline,
+    bio,
+    posts,
+    followLabel,
+    bannerTitle,
+    bannerSubtitle,
+    viewHandleLabel,
+    onSelectProject,
+}) {
+    return (
+        <motion.section
+            className={styles.igSection}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+        >
+            {/* Instagram Profile Spotlight Card */}
+            <div className={styles.igProfileCard}>
+                <div className={styles.igProfileLeft}>
+                    <div className={styles.igAvatarWrap}>
+                        <div className={styles.igAvatarGlow} />
+                        <div className={styles.igAvatar}>
+                            <Instagram size={36} color="#fff" />
+                        </div>
+                    </div>
+                    <div className={styles.igProfileMeta}>
+                        <div className={styles.igHandleRow}>
+                            <span className={styles.igHandle}>@{handle}</span>
+                            <span className={styles.igVerifiedBadge}>✓ {badgeText}</span>
+                        </div>
+                        <h2 className={styles.igHeadline}>{headline}</h2>
+                        <p className={styles.igBio}>{bio}</p>
+                    </div>
+                </div>
+
+                <div className={styles.igProfileActions}>
+                    <a
+                        href={profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.igPrimaryBtn}
+                    >
+                        <Instagram size={18} />
+                        <span>{followLabel}</span>
+                        <ExternalLink size={14} />
+                    </a>
+                </div>
+            </div>
+
+            {/* Reels Grid Showcase */}
+            <div className={styles.igGrid}>
+                {posts.map((reel, index) => {
+                    const color = panelColors[(index + 2) % panelColors.length];
+                    const igUrl = reel.instagramUrl || profileUrl;
+                    const isVideoThumb = reel.thumbnail && reel.thumbnail.endsWith('.mp4');
+
+                    return (
+                        <motion.div
+                            key={reel.id}
+                            className={styles.reelCard}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: Math.min(index, 8) * 0.05, duration: 0.35 }}
+                        >
+                            <div className={styles.reelMediaWrap} onClick={() => onSelectProject(reel)}>
+                                {isVideoThumb ? (
+                                    <video
+                                        src={`${getAssetUrl(reel.thumbnail)}#t=0.5`}
+                                        preload="metadata"
+                                        muted
+                                        playsInline
+                                        className={styles.reelVideo}
+                                    />
+                                ) : (
+                                    <img
+                                        src={getOptimizedUrl(reel.thumbnail)}
+                                        alt={reel.title}
+                                        className={styles.reelVideo}
+                                    />
+                                )}
+                                <div className={styles.reelOverlay} />
+
+                                {/* Tag badge */}
+                                <div className={styles.reelTagBadge} style={{ background: color }}>
+                                    <span>{reel.tag}</span>
+                                </div>
+
+                                {/* Play icon */}
+                                <div className={styles.reelPlayBtn}>
+                                    <Play size={20} fill="#fff" style={{ marginLeft: '2px' }} />
+                                </div>
+
+                                {/* Instagram watermark */}
+                                <div className={styles.reelWatermark}>
+                                    <Instagram size={13} />
+                                    <span>@{handle}</span>
+                                </div>
+                            </div>
+
+                            <div className={styles.reelInfo}>
+                                <div className={styles.reelCategoryRow}>
+                                    <span className={styles.reelCategory}>{reel.category}</span>
+                                    <Heart size={14} className={styles.reelHeart} />
+                                </div>
+                                <h3 className={styles.reelTitle}>{reel.title}</h3>
+                                <p className={styles.reelDesc}>{reel.description}</p>
+
+                                <div className={styles.reelActions}>
+                                    <button
+                                        type="button"
+                                        className={styles.reelPreviewBtn}
+                                        onClick={() => onSelectProject(reel)}
+                                    >
+                                        <Play size={13} />
+                                        <span>Watch Video</span>
+                                    </button>
+                                    <a
+                                        href={igUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.reelDirectLink}
+                                    >
+                                        <Instagram size={13} />
+                                        <span>Instagram</span>
+                                        <ExternalLink size={11} />
+                                    </a>
+                                </div>
+                            </div>
+                        </motion.div>
+                    );
+                })}
+            </div>
+
+            {/* Bottom Instagram Banner CTA */}
+            <div className={styles.igBannerCta}>
+                <div className={styles.igBannerContent}>
+                    <Sparkles size={24} className={styles.igSparkle} />
+                    <div>
+                        <h3 className={styles.igBannerTitle}>{bannerTitle}</h3>
+                        <p className={styles.igBannerSubtitle}>{bannerSubtitle}</p>
+                    </div>
+                </div>
+                <a
+                    href={profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.igBannerBtn}
+                >
+                    <Instagram size={18} />
+                    <span>{viewHandleLabel}</span>
+                    <ExternalLink size={14} />
+                </a>
+            </div>
+        </motion.section>
+    );
+}
+
 export default function VideoEditsPage() {
     const [selectedProject, setSelectedProject] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("all");
+
+    const filterTabs = [
+        { id: "all", label: `All Videos (${gmImportsPosts.length + instagramPosts.length + motionWork.length})` },
+        { id: "gm-imports", label: `GM Imports Commercials (${gmImportsPosts.length})` },
+        { id: "chitranga", label: `@chitranga420 Reels (${instagramPosts.length})` },
+        { id: "motion", label: `Motion Design (${motionWork.length})` },
+    ];
 
     return (
         <main className={styles.main}>
@@ -266,158 +586,68 @@ export default function VideoEditsPage() {
                     </div>
                 </motion.div>
 
-                {/* ═══════════════════════════════════════════════════════ */}
-                {/* INSTAGRAM REELS — PRIMARY SECTION                     */}
-                {/* ═══════════════════════════════════════════════════════ */}
-                <motion.section
-                    className={styles.igSection}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    {/* Instagram Profile Spotlight Card */}
-                    <div className={styles.igProfileCard}>
-                        <div className={styles.igProfileLeft}>
-                            <div className={styles.igAvatarWrap}>
-                                <div className={styles.igAvatarGlow} />
-                                <div className={styles.igAvatar}>
-                                    <Instagram size={36} color="#fff" />
-                                </div>
-                            </div>
-                            <div className={styles.igProfileMeta}>
-                                <div className={styles.igHandleRow}>
-                                    <span className={styles.igHandle}>@{INSTAGRAM_HANDLE}</span>
-                                    <span className={styles.igVerifiedBadge}>✓ CREATOR</span>
-                                </div>
-                                <h2 className={styles.igHeadline}>INSTAGRAM REELS &amp; SHORTS</h2>
-                                <p className={styles.igBio}>
-                                    VFX • Disaster Science • Ancient Architecture • Short Films • Visual Storytelling
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className={styles.igProfileActions}>
-                            <a
-                                href={INSTAGRAM_PROFILE_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.igPrimaryBtn}
-                            >
-                                <Instagram size={18} />
-                                <span>FOLLOW ON INSTAGRAM</span>
-                                <ExternalLink size={14} />
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Reels Grid Showcase */}
-                    <div className={styles.igGrid}>
-                        {instagramPosts.map((reel, index) => {
-                            const color = panelColors[(index + 2) % panelColors.length];
-                            const igUrl = reel.instagramUrl || INSTAGRAM_PROFILE_URL;
-
-                            return (
-                                <motion.div
-                                    key={reel.id}
-                                    className={styles.reelCard}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: index * 0.05, duration: 0.35 }}
-                                >
-                                    <div className={styles.reelMediaWrap} onClick={() => setSelectedProject(reel)}>
-                                        <img
-                                            src={getOptimizedUrl(reel.thumbnail)}
-                                            alt={reel.title}
-                                            className={styles.reelVideo}
-                                        />
-                                        <div className={styles.reelOverlay} />
-                                        
-                                        {/* Tag badge */}
-                                        <div className={styles.reelTagBadge} style={{ background: color }}>
-                                            <span>{reel.tag}</span>
-                                        </div>
-
-                                        {/* Play icon */}
-                                        <div className={styles.reelPlayBtn}>
-                                            <Play size={20} fill="#fff" style={{ marginLeft: '2px' }} />
-                                        </div>
-
-                                        {/* Instagram watermark */}
-                                        <div className={styles.reelWatermark}>
-                                            <Instagram size={13} />
-                                            <span>@{INSTAGRAM_HANDLE}</span>
-                                        </div>
-                                    </div>
-
-                                    <div className={styles.reelInfo}>
-                                        <div className={styles.reelCategoryRow}>
-                                            <span className={styles.reelCategory}>{reel.category}</span>
-                                            <Heart size={14} className={styles.reelHeart} />
-                                        </div>
-                                        <h3 className={styles.reelTitle}>{reel.title}</h3>
-                                        <p className={styles.reelDesc}>{reel.description}</p>
-                                        
-                                        <div className={styles.reelActions}>
-                                            <button
-                                                type="button"
-                                                className={styles.reelPreviewBtn}
-                                                onClick={() => setSelectedProject(reel)}
-                                            >
-                                                <Play size={13} />
-                                                <span>Watch Video</span>
-                                            </button>
-                                            <a
-                                                href={igUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className={styles.reelDirectLink}
-                                            >
-                                                <Instagram size={13} />
-                                                <span>Instagram</span>
-                                                <ExternalLink size={11} />
-                                            </a>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Bottom Instagram Banner CTA */}
-                    <div className={styles.igBannerCta}>
-                        <div className={styles.igBannerContent}>
-                            <Sparkles size={24} className={styles.igSparkle} />
-                            <div>
-                                <h3 className={styles.igBannerTitle}>CATCH THE LATEST EDITS ON INSTAGRAM</h3>
-                                <p className={styles.igBannerSubtitle}>
-                                    New reels, creative workflows, and motion breakdowns posted regularly on @{INSTAGRAM_HANDLE}
-                                </p>
-                            </div>
-                        </div>
-                        <a
-                            href={INSTAGRAM_PROFILE_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.igBannerBtn}
+                {/* ═══ CATEGORY FILTER BAR ═══ */}
+                <div className={styles.filterBar}>
+                    {filterTabs.map((tab) => (
+                        <button
+                            key={tab.id}
+                            type="button"
+                            className={`${styles.filterBtn} ${activeFilter === tab.id ? styles.filterBtnActive : ""}`}
+                            onClick={() => setActiveFilter(tab.id)}
                         >
-                            <Instagram size={18} />
-                            <span>VIEW @{INSTAGRAM_HANDLE}</span>
-                            <ExternalLink size={14} />
-                        </a>
-                    </div>
-                </motion.section>
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
+
+                {/* ═══════════════════════════════════════════════════════ */}
+                {/* GM IMPORTS (@gmimportsau) — COMMERCIAL REELS & VIDEOS */}
+                {/* ═══════════════════════════════════════════════════════ */}
+                {(activeFilter === "all" || activeFilter === "gm-imports") && (
+                <InstagramReelsSection
+                    handle={GM_INSTAGRAM_HANDLE}
+                    profileUrl={GM_INSTAGRAM_PROFILE_URL}
+                    badgeText="BRAND CLIENT"
+                    headline="GM IMPORTS — REELS &amp; COMMERCIALS"
+                    bio="Wholesale Packaging • Hospitality • Custom Branding • AI Video Commercials • Melbourne, Australia"
+                    posts={gmImportsPosts}
+                    followLabel="VIEW @GMIMPORTSAU"
+                    bannerTitle="EXPLORE GM IMPORTS ON INSTAGRAM"
+                    bannerSubtitle={`Commercial reels, product showcases, and AI-produced campaigns managed for @${GM_INSTAGRAM_HANDLE}`}
+                    viewHandleLabel={`VIEW @${GM_INSTAGRAM_HANDLE}`}
+                    onSelectProject={setSelectedProject}
+                />
+                )}
+
+                {/* ═══════════════════════════════════════════════════════ */}
+                {/* INSTAGRAM REELS — PRIMARY SECTION (@chitranga420)     */}
+                {/* ═══════════════════════════════════════════════════════ */}
+                {(activeFilter === "all" || activeFilter === "chitranga") && (
+                <InstagramReelsSection
+                    handle={INSTAGRAM_HANDLE}
+                    profileUrl={INSTAGRAM_PROFILE_URL}
+                    badgeText="CREATOR"
+                    headline="INSTAGRAM REELS &amp; SHORTS"
+                    bio="VFX • Disaster Science • Ancient Architecture • Short Films • Visual Storytelling"
+                    posts={instagramPosts}
+                    followLabel="FOLLOW ON INSTAGRAM"
+                    bannerTitle="CATCH THE LATEST EDITS ON INSTAGRAM"
+                    bannerSubtitle={`New reels, creative workflows, and motion breakdowns posted regularly on @${INSTAGRAM_HANDLE}`}
+                    viewHandleLabel={`VIEW @${INSTAGRAM_HANDLE}`}
+                    onSelectProject={setSelectedProject}
+                />
+                )}
 
                 {/* ═══════════════════════════════════════════════════════ */}
                 {/* MOTION DESIGN WORK — PORTFOLIO VIDEOS                 */}
                 {/* ═══════════════════════════════════════════════════════ */}
+                {(activeFilter === "all" || activeFilter === "motion") && (
                 <motion.section
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
-                    style={{ marginTop: '3rem' }}
+                    style={{ marginTop: activeFilter === "all" ? '3rem' : '0' }}
                 >
                     <div className={styles.sectionDivider}>
                         <Film size={20} />
@@ -515,6 +745,7 @@ export default function VideoEditsPage() {
                         </AnimatePresence>
                     </motion.div>
                 </motion.section>
+                )}
 
                 {/* ═══ BOTTOM QUOTE ═══ */}
                 <div className={styles.bottomQuote}>
@@ -573,7 +804,7 @@ export default function VideoEditsPage() {
                             </div>
 
                             {/* Direct Instagram link for specific reel or profile */}
-                            {selectedProject.id?.startsWith('ig') && (
+                            {(selectedProject.id?.startsWith('ig') || selectedProject.instagramUrl) && (
                                 <div className={styles.lightboxFooter}>
                                     <a
                                         href={selectedProject.instagramUrl || INSTAGRAM_PROFILE_URL}

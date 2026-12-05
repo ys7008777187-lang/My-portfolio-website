@@ -3,17 +3,140 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, X, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X, ChevronDown, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import ContactCTA from "../../../components/home/ContactCTA/ContactCTA";
 import CreativeBook from "../../../components/ui/CreativeBook/CreativeBook";
 import { getAssetUrl, getOptimizedUrl } from "../../../lib/assetUrl";
 import styles from "./page.module.css";
 
+const GM_CATALOGUE_PAGES = Array.from(
+    { length: 97 },
+    (_, i) => `/images/artworks/gm-imports-catalogue/page-${String(i + 1).padStart(2, "0")}.webp`
+);
+
+const gmSeriesPaths = (folder, count) =>
+    Array.from(
+        { length: count },
+        (_, i) => `/images/artworks/gm-imports/${folder}/${String(i + 1).padStart(2, "0")}.webp`
+    );
+
 const graphicsProjects = [
+    {
+        id: "gm-imports-display-menus",
+        title: "Display Menu Boards — Garlic Boyz, Cheesy Bite & Sip 'N' Bite",
+        category: "Menu Design",
+        icon: "🖥️",
+        image: "/images/artworks/gm-imports/display-menus/cover.jpg",
+        images: gmSeriesPaths("display-menus", 12),
+        isNew: true,
+        tagline: "TV & COUNTER DISPLAYS!",
+        description: "Wide-format digital TV display menu boards created for Garlic Boyz (4x 52\" counter screens), Cheesy Bite (5-screen TV menu), and Sip 'N' Bite Kebabs (3-screen menu)."
+    },
+    {
+        id: "gm-imports-handout-menus",
+        title: "Handout & Tri-Fold Menus — Cheesy Bite, Garlic Boyz & Sip 'N' Bite",
+        category: "Menu Design",
+        icon: "📄",
+        image: "/images/artworks/gm-imports/handout-menus/cover.jpg",
+        images: gmSeriesPaths("handout-menus", 9),
+        isNew: true,
+        tagline: "PRINT & TAKEAWAY MENUS!",
+        description: "Print-ready tri-fold, 4-fold, 8pp DL brochure, and double-sided takeaway handout menus crafted for Cheesy Bite, Garlic Boyz & Sip 'N' Bite."
+    },
+    {
+        id: "gm-imports-labels",
+        title: "GM Imports — Chemical & Cleaning Product Labels (5L / 20L)",
+        category: "Label Design",
+        icon: "🏷️",
+        image: "/images/artworks/gm-imports/chemical-labels/cover.jpg",
+        images: gmSeriesPaths("chemical-labels", 16),
+        isNew: true,
+        tagline: "5L & 20L PRINT LABELS!",
+        description: "Commercial chemical product label suite (155x115mm 5L & 210x145mm 20L 3mm bleed) for Floor Cleaner, Dishwashing Mint & Apple, Hand Soap, Bleach, Sanitiser, Degreaser & Truck Wash."
+    },
+    {
+        id: "gm-imports-cartons",
+        title: "FOLDEX — Carton & Box Dieline Packaging",
+        category: "Packaging & Cartons",
+        icon: "📦",
+        image: "/images/artworks/gm-imports/foldex-cartons/cover.jpg",
+        images: gmSeriesPaths("foldex-cartons", 10),
+        isNew: true,
+        tagline: "CUT, FOLD & CARTON DIELINES!",
+        description: "Print-ready corrugated carton dielines and mockups for FOLDEX: Burger Box (415x315x315mm), 7\"/8\"/9\"/10\" Plate cartons, BF006, SC-P853 8x5 box & Steel Wool Scrubber."
+    },
+    {
+        id: "gm-imports-client-print",
+        title: "Custom Client Packaging, Bags & Stickers",
+        category: "Packaging & Cartons",
+        icon: "🍕",
+        image: "/images/artworks/gm-imports/client-packaging-print/cover.jpg",
+        images: gmSeriesPaths("client-packaging-print", 10),
+        isNew: true,
+        tagline: "CUSTOM BRANDED PACKAGING!",
+        description: "Custom printed pizza boxes, SOS & twisted-handle paper bags, cutlery packs, and round sticker rolls branded for Cheesy Bite, Garlic Boyz & Sip 'N' Bite."
+    },
+    {
+        id: "gm-imports-catalogue",
+        title: "GM Imports — Product Catalogue 2026",
+        category: "Catalogues & Books",
+        icon: "📖",
+        image: "/images/artworks/gm-imports-catalogue/cover.jpg",
+        images: GM_CATALOGUE_PAGES,
+        isCarouselBook: true,
+        bookFormat: "a4",
+        isNew: true,
+        tagline: "97-PAGE B2B CATALOGUE!",
+        description: "Complete 2026 Product Catalogue for GM Imports Australia (23 categories across foodservice, packaging, cleaning, industrial & custom branding)."
+    },
+    {
+        id: "gm-imports-christmas",
+        title: "GM Imports — Christmas & Festive (@gmimportsau)",
+        category: "Social & Campaigns",
+        icon: "🎄",
+        image: "/images/artworks/gm-imports/christmas-campaigns/cover.jpg",
+        images: gmSeriesPaths("christmas-campaigns", 19),
+        isNew: true,
+        tagline: "FESTIVE CAMPAIGNS!",
+        description: "Live @gmimportsau Christmas graphics & carousels — Christmas Eve Special, Follow the Ribbon, Great Feast, HO HO HO & Party Pack reveals."
+    },
+    {
+        id: "gm-imports-trade",
+        title: "GM Imports — Trade, Packaging & Brand Ads",
+        category: "Social & Campaigns",
+        icon: "📣",
+        image: "/images/artworks/gm-imports/trade-and-campaigns/cover.jpg",
+        images: gmSeriesPaths("trade-and-campaigns", 16),
+        isNew: true,
+        tagline: "BRAND & TRADE ADS!",
+        description: "@gmimportsau wholesale & trade ads — Custom Printed Packaging, Distributors Welcome, Adelaide & Victoria pallets, Uber Bags, Kraft & Chemical lines."
+    },
+    {
+        id: "gm-imports-diwali-halloween",
+        title: "GM Imports — Diwali & Halloween Carousels",
+        category: "Social & Campaigns",
+        icon: "✨",
+        image: "/images/artworks/gm-imports/diwali-halloween/cover.jpg",
+        images: gmSeriesPaths("diwali-halloween", 13),
+        isNew: true,
+        tagline: "SEASONAL STORIES!",
+        description: "Multi-slide Instagram carousels & campaign posters crafted for Diwali Party Pack Essentials and Halloween takeaway promotions."
+    },
+    {
+        id: "gm-imports-hospitality",
+        title: "GM Imports — Hospitality Product Carousels",
+        category: "Social & Campaigns",
+        icon: "🥡",
+        image: "/images/artworks/gm-imports/hospitality-carousels/cover.jpg",
+        images: gmSeriesPaths("hospitality-carousels", 33),
+        isNew: true,
+        tagline: "SWIPE TO EXPLORE!",
+        description: "Story-driven Instagram carousels: Glove Guide, The Lunch Run (Sugarcane), Cafe Bag Check, Just One Little Order, and The Closing Shift."
+    },
     {
         id: "are-we-free",
         title: "Are We Free?",
-        category: "Chitranga",
+        category: "Chitranga Comics",
         icon: "📖",
         image: "/images/artworks/are-we-free/cover.jpg",
         images: [
@@ -44,7 +167,7 @@ const graphicsProjects = [
     {
         id: "political-posts",
         title: "Political Posts",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/political-posts/GANDHI FAMILY.png",
         images: [
@@ -62,7 +185,7 @@ const graphicsProjects = [
     {
         id: "the-nexus-point-issue-3",
         title: "The Nexus Point: Issue 3",
-        category: "Chitranga",
+        category: "Chitranga Comics",
         icon: "📖",
         image: "/images/artworks/the-nexus-point-issue-3/0.png",
         images: [
@@ -102,7 +225,7 @@ const graphicsProjects = [
     {
         id: "the-nexus-point-issue-2",
         title: "The Nexus Point: Issue 2",
-        category: "Chitranga",
+        category: "Chitranga Comics",
         icon: "📖",
         image: "/images/artworks/the-nexus-point-issue-2/Cover-v2.png",
         images: [
@@ -137,7 +260,7 @@ const graphicsProjects = [
     {
         id: "the-nexus-point-book",
         title: "The Nexus Point: Issue 1",
-        category: "Chitranga",
+        category: "Chitranga Comics",
         icon: "📖",
         image: "/images/artworks/the-nexus-point/0.png",
         images: [
@@ -183,7 +306,7 @@ const graphicsProjects = [
     {
         id: "fifth-layer-book",
         title: "Fifth Layer Foundation",
-        category: "Visual Storytelling",
+        category: "Catalogues & Books",
         icon: "📖",
         image: "/images/artworks/fifth-layer/frame 1.png",
         images: [
@@ -205,7 +328,7 @@ const graphicsProjects = [
     {
         id: "comic-magazine-book",
         title: "Comic Magazine",
-        category: "Visual Storytelling",
+        category: "Catalogues & Books",
         icon: "📖",
         image: "/images/artworks/comic-magazine/cover-v2.png",
         images: [
@@ -234,7 +357,7 @@ const graphicsProjects = [
     {
         id: "fashion-campaign",
         title: "Fashion",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/fashion-1-v2.jpg",
         images: [
@@ -257,13 +380,12 @@ const graphicsProjects = [
     {
         id: "og0",
         title: "White Lotus",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/Frame 18.jpg",
         images: [
             "/images/artworks/Hoarding.jpg",
             "/images/artworks/Frame 18.jpg",
-            "/images/artworks/Hoarding 2.jpg",
             "/images/artworks/Whatsapp.jpg",
             "/images/artworks/Performance AD.jpg",
             "/images/artworks/Instagram 1.jpg",
@@ -277,8 +399,8 @@ const graphicsProjects = [
     {
         id: "og1",
         title: "Packaging Design",
-        category: "Artwork",
-        icon: "🎨",
+        category: "Packaging & Cartons",
+        icon: "📦",
         image: "/images/artworks/10154603.jpg",
         images: [
             "/images/artworks/10154603.jpg",
@@ -290,7 +412,7 @@ const graphicsProjects = [
     {
         id: "og2",
         title: "Branding",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/10818.jpg",
         tagline: "IDENTITY CRAFTED!",
@@ -299,7 +421,7 @@ const graphicsProjects = [
     {
         id: "og5",
         title: "Aaduri",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/Aaduri.jpg",
         tagline: "ELEGANCE IN DETAIL!",
@@ -308,7 +430,7 @@ const graphicsProjects = [
     {
         id: "og6",
         title: "Artwork",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/Artwork.jpg",
         tagline: "PURE EXPRESSION!",
@@ -317,7 +439,7 @@ const graphicsProjects = [
     {
         id: "og7",
         title: "Baisakhi Posters",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/Baisakhi Creatives.jpg",
         images: [
@@ -331,8 +453,8 @@ const graphicsProjects = [
     {
         id: "og10",
         title: "Coffee Table Book",
-        category: "Artwork",
-        icon: "🎨",
+        category: "Catalogues & Books",
+        icon: "📖",
         image: "/images/artworks/Coffee Table book-01.jpg",
         images: [
             "/images/artworks/Coffee Table book-01.jpg",
@@ -350,7 +472,7 @@ const graphicsProjects = [
     {
         id: "og18",
         title: "Hoarding",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/Hoarding.jpg",
         tagline: "LARGER THAN LIFE!",
@@ -359,7 +481,7 @@ const graphicsProjects = [
     {
         id: "og16",
         title: "Galleria Furniture 2",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/Galleria Furniture 2.jpeg",
         tagline: "DESIGNED TO IMPRESS!",
@@ -368,7 +490,7 @@ const graphicsProjects = [
     {
         id: "og23",
         title: "IPL Posters",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/KING.png",
         images: [
@@ -382,7 +504,7 @@ const graphicsProjects = [
     {
         id: "og24",
         title: "Naga Creatives",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/Naga Creatives (1005 x 1920).png",
         tagline: "CULTURAL FIRE!",
@@ -391,7 +513,7 @@ const graphicsProjects = [
     {
         id: "og27",
         title: "The Park",
-        category: "Artwork",
+        category: "Branding & Identity",
         icon: "🎨",
         image: "/images/artworks/The park.jpeg",
         tagline: "NATURE CAPTURED!",
@@ -400,7 +522,7 @@ const graphicsProjects = [
     {
         id: "og29",
         title: "World Health Day",
-        category: "Artwork",
+        category: "Social & Campaigns",
         icon: "🎨",
         image: "/images/artworks/World Health Day.jpg",
         images: [
@@ -438,14 +560,55 @@ const panelVariants = {
 
 export default function GraphicsPage() {
     const [selectedProject, setSelectedProject] = useState(null);
+    const [zoomIndex, setZoomIndex] = useState(null);
     const [hasScrolledGallery, setHasScrolledGallery] = useState(false);
     const [activeFilter, setActiveFilter] = useState("all");
 
+    const zoomImages = selectedProject?.images?.length
+        ? selectedProject.images
+        : selectedProject?.image
+            ? [selectedProject.image]
+            : [];
+
     useEffect(() => {
         if (selectedProject) setHasScrolledGallery(false);
+        setZoomIndex(null);
     }, [selectedProject]);
 
-    const categories = ["all", "Chitranga", "Visual Storytelling", "Artwork"];
+    useEffect(() => {
+        if (!selectedProject && zoomIndex === null) return;
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") {
+                if (zoomIndex !== null) setZoomIndex(null);
+                else setSelectedProject(null);
+            } else if (zoomIndex !== null && zoomImages.length > 1) {
+                if (e.key === "ArrowRight") {
+                    setZoomIndex((prev) => (prev + 1) % zoomImages.length);
+                } else if (e.key === "ArrowLeft") {
+                    setZoomIndex((prev) => (prev - 1 + zoomImages.length) % zoomImages.length);
+                }
+            }
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [selectedProject, zoomIndex, zoomImages.length]);
+
+    const categories = [
+        "all",
+        "Menu Design",
+        "Label Design",
+        "Packaging & Cartons",
+        "Catalogues & Books",
+        "Social & Campaigns",
+        "Branding & Identity",
+        "Chitranga Comics",
+    ];
+    const categoryCounts = categories.reduce((acc, cat) => {
+        acc[cat] = cat === "all"
+            ? graphicsProjects.length
+            : graphicsProjects.filter(p => p.category === cat).length;
+        return acc;
+    }, {});
     const baseProjects = activeFilter === "all"
         ? graphicsProjects
         : graphicsProjects.filter(p => p.category === activeFilter);
@@ -516,7 +679,7 @@ export default function GraphicsPage() {
                             className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterBtnActive : ""}`}
                             onClick={() => setActiveFilter(cat)}
                         >
-                            {cat === "all" ? "All Works" : cat}
+                            {cat === "all" ? `All Works (${categoryCounts[cat]})` : `${cat} (${categoryCounts[cat]})`}
                         </button>
                     ))}
                 </motion.div>
@@ -642,6 +805,7 @@ export default function GraphicsPage() {
                                         isComic={selectedProject.isComic}
                                         bookFormat={selectedProject.bookFormat || "square"}
                                         hidePageInfo={selectedProject.hidePageInfo}
+                                        onZoomPage={(pageIdx) => setZoomIndex(pageIdx)}
                                     />
                                 ) : selectedProject.images && selectedProject.images.length > 0 ? (
                                     <>
@@ -655,14 +819,23 @@ export default function GraphicsPage() {
                                         >
                                             <div className={styles.mangaGrid}>
                                                 {selectedProject.images.map((imgSrc, i) => (
-                                                    <div key={i} className={styles.lightboxGalleryItem}>
+                                                    <button
+                                                        type="button"
+                                                        key={i}
+                                                        className={styles.lightboxGalleryItem}
+                                                        onClick={() => setZoomIndex(i)}
+                                                        aria-label={`View ${selectedProject.title} graphic ${i + 1} full size`}
+                                                    >
                                                         <img
                                                             src={getOptimizedUrl(imgSrc)}
                                                             alt={`${selectedProject.title} ${i + 1}`}
                                                             className={styles.lightboxImage}
                                                             loading="lazy"
                                                         />
-                                                    </div>
+                                                        <span className={styles.galleryZoomBadge} aria-hidden="true">
+                                                            <ZoomIn size={15} />
+                                                        </span>
+                                                    </button>
                                                 ))}
                                             </div>
                                         </div>
@@ -675,25 +848,107 @@ export default function GraphicsPage() {
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: 10 }}
                                                 >
-                                                    <span>Scroll for more</span>
+                                                    <span>Tap any graphic to enlarge · Scroll for more</span>
                                                     <ChevronDown size={20} className={styles.bounceIcon} />
                                                 </motion.div>
                                             )}
                                         </AnimatePresence>
                                     </>
                                 ) : (
-                                    <div className={styles.lightboxSingleItem}>
-                                        <Image
+                                    <button
+                                        type="button"
+                                        className={styles.lightboxSingleItem}
+                                        onClick={() => setZoomIndex(0)}
+                                        aria-label={`View ${selectedProject.title} full size`}
+                                    >
+                                        <img
                                             src={getOptimizedUrl(selectedProject.image)}
                                             alt={selectedProject.title}
-                                            fill
-                                            unoptimized
-                                            className={styles.lightboxImage}
+                                            className={styles.lightboxSingleImg}
                                         />
-                                    </div>
+                                        <span className={styles.singleZoomHint}>
+                                            <ZoomIn size={15} />
+                                            <span>Tap to view full screen</span>
+                                        </span>
+                                    </button>
                                 )}
                             </div>
                         </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* ═══ FULL-SCREEN IMAGE POPUP ═══ */}
+            <AnimatePresence>
+                {zoomIndex !== null && zoomImages[zoomIndex] && (
+                    <motion.div
+                        className={styles.bigZoomOverlay}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setZoomIndex(null)}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${selectedProject?.title || "Graphic"} full size preview`}
+                    >
+                        <div className={styles.bigZoomTopBar} onClick={(e) => e.stopPropagation()}>
+                            <div className={styles.bigZoomMeta}>
+                                <span className={styles.bigZoomTitle}>{selectedProject?.title}</span>
+                                {zoomImages.length > 1 && (
+                                    <span className={styles.bigZoomCounter}>
+                                        {zoomIndex + 1} / {zoomImages.length}
+                                    </span>
+                                )}
+                            </div>
+                            <button
+                                type="button"
+                                className={styles.bigZoomClose}
+                                onClick={() => setZoomIndex(null)}
+                                aria-label="Close full size preview"
+                            >
+                                <X size={24} />
+                            </button>
+                        </div>
+
+                        {zoomImages.length > 1 && (
+                            <button
+                                type="button"
+                                className={`${styles.bigZoomNav} ${styles.bigZoomPrev}`}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setZoomIndex((zoomIndex - 1 + zoomImages.length) % zoomImages.length);
+                                }}
+                                aria-label="Previous graphic"
+                            >
+                                <ChevronLeft size={28} />
+                            </button>
+                        )}
+
+                        <motion.img
+                            key={zoomImages[zoomIndex]}
+                            src={getOptimizedUrl(zoomImages[zoomIndex])}
+                            alt={`${selectedProject?.title || "Graphic"} ${zoomIndex + 1}`}
+                            className={styles.bigZoomImg}
+                            initial={{ scale: 0.94, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.94, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            onClick={(e) => e.stopPropagation()}
+                        />
+
+                        {zoomImages.length > 1 && (
+                            <button
+                                type="button"
+                                className={`${styles.bigZoomNav} ${styles.bigZoomNext}`}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setZoomIndex((zoomIndex + 1) % zoomImages.length);
+                                }}
+                                aria-label="Next graphic"
+                            >
+                                <ChevronRight size={28} />
+                            </button>
+                        )}
                     </motion.div>
                 )}
             </AnimatePresence>

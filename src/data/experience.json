@@ -1,5 +1,16 @@
 [
   {
+    "id": 6,
+    "company": "GM Imports",
+    "role": "Marketing Manager, Social Media Manager, Graphic Designer & Website Manager",
+    "shortRole": "Marketing, Social, Design & Web",
+    "duration": "Present",
+    "location": "Australia (Remote)",
+    "current": true,
+    "type": "Remote",
+    "description": "Marketing Manager — Planning and executing digital marketing strategies and brand campaigns\nSocial Media Manager — Managing social media channels, content calendars, and audience growth\nGraphic Designer — Designing promotional creatives, brand graphics, and visual campaign assets\nWebsite Manager — Managing, updating, and optimizing the official GM Imports website"
+  },
+  {
     "id": 3,
     "company": "Freelancer",
     "role": "UI/UX Designer",

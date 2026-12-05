@@ -19,20 +19,24 @@ const fs = require('fs');
 const path = require('path');
 const dotenv = require('dotenv');
 
-const envPath = path.resolve(process.cwd(), '.env.local');
-const envFile = fs.existsSync(envPath) ? envPath : path.resolve(process.cwd(), '.env');
-dotenv.config({ path: envFile });
+for (const name of ['.env.local', '.env.production', '.env']) {
+  const candidate = path.resolve(process.cwd(), name);
+  if (fs.existsSync(candidate)) {
+    dotenv.config({ path: candidate });
+  }
+}
 
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID;
 const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN || process.env.CF_API_TOKEN;
 const BUCKET = process.env.CLOUDFLARE_R2_BUCKET || process.env.CF_R2_BUCKET || 'assets';
-const CDN_BASE = process.env.NEXT_PUBLIC_ASSET_CDN || '';
+const CDN_BASE = (process.env.NEXT_PUBLIC_ASSET_CDN || '').trim().replace(/\/$/, '');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const FORCE = process.argv.includes('--force');
 const CONCURRENCY = 5; // parallel uploads
+const CHECK_CONCURRENCY = 20; // parallel HEAD checks
 
-if (!ACCOUNT_ID || !API_TOKEN) {
+if (!DRY_RUN && (!ACCOUNT_ID || !API_TOKEN)) {
   console.error('❌ Missing Cloudflare credentials. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in .env.local');
   process.exit(1);
 }
@@ -99,14 +103,31 @@ function walkDir(dir) {
   return collected;
 }
 
+function toCdnUrl(r2Key) {
+  const encodedKey = r2Key.split('/').map(encodeURIComponent).join('/');
+  return `${CDN_BASE}/${encodedKey}`;
+}
+
 async function checkExists(r2Key) {
   if (FORCE) return false;
 
   try {
+    // Cloudflare's v4 REST API does not support HEAD on R2 objects (returns 405),
+    // so verify object presence via the public R2 custom domain when configured.
+    if (CDN_BASE) {
+      const res = await fetch(toCdnUrl(r2Key), {
+        method: 'HEAD',
+        signal: AbortSignal.timeout(10000),
+      });
+      return res.ok;
+    }
+
+    if (!ACCOUNT_ID || !API_TOKEN) return false;
     const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/r2/buckets/${BUCKET}/objects/${encodeURIComponent(r2Key)}`;
     const res = await fetch(url, {
-      method: 'HEAD',
-      headers: { Authorization: `Bearer ${API_TOKEN}` },
+      method: 'GET',
+      headers: { Authorization: `Bearer ${API_TOKEN}`, Range: 'bytes=0-0' },
+      signal: AbortSignal.timeout(10000),
     });
     return res.ok;
   } catch {
@@ -129,6 +150,7 @@ async function uploadFile({ localPath, r2Key, ext }) {
       'Cache-Control': cacheControl,
     },
     body,
+    signal: AbortSignal.timeout(120000),
   });
 
   if (!res.ok) {
@@ -163,29 +185,38 @@ async function main() {
 
   console.log(`Found ${files.length} asset files (${formatSize(totalSize)} total)\n`);
 
-  if (DRY_RUN) {
-    console.log('🏃 DRY RUN — no files will be uploaded\n');
-    files.forEach(f => console.log(`  ${f.r2Key} (${formatSize(f.size)})`));
-    console.log(`\n📊 Would upload ${files.length} files (${formatSize(totalSize)})`);
-    return;
-  }
-
   // Check which files need uploading
   console.log('⏳ Checking existing files on R2...');
   let toUpload = [];
   let skipped = 0;
 
-  for (const file of files) {
-    const exists = await checkExists(file.r2Key);
-    if (exists) {
-      skipped++;
-    } else {
-      toUpload.push(file);
+  if (FORCE) {
+    toUpload = files;
+  } else {
+    const checkResults = await processInBatches(
+      files,
+      async (file) => ({ file, exists: await checkExists(file.r2Key) }),
+      CHECK_CONCURRENCY
+    );
+    for (const item of checkResults) {
+      if (item.status === 'fulfilled' && item.value.exists) {
+        skipped++;
+      } else if (item.status === 'fulfilled') {
+        toUpload.push(item.value.file);
+      }
     }
   }
 
   if (skipped > 0) {
     console.log(`  ⏭️  Skipping ${skipped} files already on R2`);
+  }
+
+  if (DRY_RUN) {
+    const uploadSize = toUpload.reduce((sum, f) => sum + f.size, 0);
+    console.log('\n🏃 DRY RUN — no files will be uploaded\n');
+    toUpload.forEach(f => console.log(`  ${f.r2Key} (${formatSize(f.size)})`));
+    console.log(`\n📊 Would upload ${toUpload.length} files (${formatSize(uploadSize)}), skipped ${skipped}`);
+    return;
   }
 
   if (toUpload.length === 0) {
@@ -217,6 +248,7 @@ async function main() {
 
   if (failed > 0) {
     console.log(`⚠️  ${failed} file(s) failed to upload`);
+    process.exitCode = 1;
   }
 
   console.log(`✅ Sync complete: ${uploaded} uploaded, ${skipped} skipped, ${failed} failed`);

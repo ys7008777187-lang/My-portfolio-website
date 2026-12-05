@@ -21,7 +21,7 @@ const categories = [
         image: "/images/anime-uiux-comic.jpg",
         color: "#6C8CFF",
         icon: Layers,
-        projectCount: "6+",
+        projectCount: "9",
         sfx: "POW!"
     },
     {
@@ -30,12 +30,12 @@ const categories = [
         title: "Graphics &\nArtwork",
         category: "VISUAL CREATIONS",
         tagline: "EVERY PIXEL TELLS A STORY!",
-        description: "Logos, branding, illustrations, and artistic visual stories.",
+        description: "Menus, packaging, labels, catalogues, branding, social campaigns & comics.",
         href: "/work/graphics",
         image: "/images/anime-graphics-comic.jpg",
         color: "#00E5A8",
         icon: Palette,
-        projectCount: "10+",
+        projectCount: "31",
         sfx: "BAM!"
     },
     {
@@ -49,7 +49,7 @@ const categories = [
         image: "/images/anime-video-comic.jpg",
         color: "#FF6C8C",
         icon: Film,
-        projectCount: "5+",
+        projectCount: "32",
         sfx: "BOOM!"
     }
 ];

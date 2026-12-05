@@ -35,6 +35,7 @@ export default function Experience() {
             experienceData.map((d) => ({
                 company: d.company,
                 role: d.role,
+                shortRole: d.shortRole || d.role,
                 duration: d.duration,
                 location: d.location || "Remote",
                 current: d.current || false,
@@ -153,7 +154,7 @@ export default function Experience() {
                                                             {exp.role.includes("Professor") ? "🎓" : "💼"}
                                                         </span>
                                                         <h3 className={styles.photoCompany}>{exp.company}</h3>
-                                                        <p className={styles.photoRole}>{exp.role}</p>
+                                                        <p className={styles.photoRole}>{exp.shortRole}</p>
                                                         {exp.current && (
                                                             <span className={styles.currentBadge}>
                                                                 Current

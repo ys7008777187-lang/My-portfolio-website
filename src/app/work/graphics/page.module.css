@@ -529,6 +529,38 @@
     position: relative;
     width: 100%;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+}
+
+.lightboxSingleImg {
+    max-width: 90vw;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border: 6px solid #fff;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.8);
+}
+
+.singleZoomHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
 }
 
 .lightboxImage {
@@ -597,6 +629,8 @@
     width: 100%;
     margin-bottom: 1.5rem;
     break-inside: avoid;
+    padding: 0;
+    cursor: zoom-in;
     
     /* Manga Panel Styling */
     position: relative;
@@ -609,6 +643,141 @@
     overflow: hidden;
     transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     transform-origin: center center;
+}
+
+.galleryZoomBadge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(12, 12, 16, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    pointer-events: none;
+}
+
+.lightboxGalleryItem:hover .galleryZoomBadge {
+    opacity: 1;
+    transform: scale(1.1);
+    background: var(--color-accent, #6C8CFF);
+    color: #0b0b0f;
+}
+
+/* ═══ FULL-SCREEN IMAGE POPUP ═══ */
+.bigZoomOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(0, 0, 0, 0.96);
+    backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 4rem 2rem;
+}
+
+.bigZoomTopBar {
+    position: fixed;
+    top: 1rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 1210;
+}
+
+.bigZoomMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.bigZoomTitle {
+    font-family: var(--font-bangers, cursive);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+}
+
+.bigZoomCounter {
+    padding: 0.2rem 0.65rem;
+    background: var(--color-accent, #6C8CFF);
+    color: #0b0b0f;
+    font-family: var(--font-bangers, cursive);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border: 2px solid #000;
+}
+
+.bigZoomClose {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 200ms ease;
+}
+
+.bigZoomClose:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.bigZoomImg {
+    max-width: 92vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #111;
+    border: 4px solid #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.bigZoomNav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1210;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.bigZoomNav:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.bigZoomPrev {
+    left: 1.25rem;
+}
+
+.bigZoomNext {
+    right: 1.25rem;
 }
 
 .lightboxGalleryItem:hover {
@@ -731,6 +900,18 @@
     .mangaGrid {
         column-count: 2;
     }
+
+    .bigZoomOverlay {
+        padding: 4.5rem 1rem 1.5rem;
+    }
+
+    .bigZoomNav {
+        width: 40px;
+        height: 40px;
+    }
+
+    .bigZoomPrev { left: 0.6rem; }
+    .bigZoomNext { right: 0.6rem; }
 
     .bottomQuote {
         flex-direction: column;

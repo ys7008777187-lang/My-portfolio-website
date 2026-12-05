@@ -47,7 +47,12 @@ const getTagline = (title) => {
 };
 
 export default function UIUXPage() {
-    const projects = Array.isArray(projectsData) ? projectsData.filter(p => p.status === 'Published') : [];
+    const [activeFilter, setActiveFilter] = useState("all");
+    const publishedProjects = Array.isArray(projectsData) ? projectsData.filter(p => p.status === 'Published') : [];
+    const categories = ["all", ...Array.from(new Set(publishedProjects.map(p => p.category).filter(Boolean)))];
+    const projects = activeFilter === "all"
+        ? publishedProjects
+        : publishedProjects.filter(p => p.category === activeFilter);
 
     return (
         <main className={styles.main}>
@@ -93,6 +98,29 @@ export default function UIUXPage() {
                             <span>CRAFTING DIGITAL MAGIC!</span>
                         </div>
                     </div>
+                </motion.div>
+
+                {/* ═══ FILTER TABS ═══ */}
+                <motion.div
+                    className={styles.filterBar}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.15 }}
+                >
+                    {categories.map((cat) => {
+                        const count = cat === "all"
+                            ? publishedProjects.length
+                            : publishedProjects.filter(p => p.category === cat).length;
+                        return (
+                            <button
+                                key={cat}
+                                className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterBtnActive : ""}`}
+                                onClick={() => setActiveFilter(cat)}
+                            >
+                                {cat === "all" ? `All Projects (${count})` : `${cat} (${count})`}
+                            </button>
+                        );
+                    })}
                 </motion.div>
 
                 {/* ═══ COMIC PANEL GRID ═══ */}

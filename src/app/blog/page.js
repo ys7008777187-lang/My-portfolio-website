@@ -12,11 +12,17 @@ import { getOptimizedUrl } from "../../lib/assetUrl";
 export default function Blog() {
     const [blogPosts, setBlogPosts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [activeFilter, setActiveFilter] = useState("all");
 
     useEffect(() => {
         setBlogPosts(postsData);
         setIsLoading(false);
     }, []);
+
+    const categories = ["all", ...Array.from(new Set(postsData.map(p => p.category).filter(Boolean)))];
+    const filteredPosts = activeFilter === "all"
+        ? blogPosts
+        : blogPosts.filter(p => p.category === activeFilter);
 
     return (
         <main className={styles.main}>
@@ -37,11 +43,30 @@ export default function Blog() {
                     <p className={styles.subtitle}>Writing about product design, design systems, accessibility, and user research.</p>
                 </motion.div>
 
+                {!isLoading && (
+                    <div className={styles.filterBar}>
+                        {categories.map((cat) => {
+                            const count = cat === "all"
+                                ? blogPosts.length
+                                : blogPosts.filter(p => p.category === cat).length;
+                            return (
+                                <button
+                                    key={cat}
+                                    className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterBtnActive : ""}`}
+                                    onClick={() => setActiveFilter(cat)}
+                                >
+                                    {cat === "all" ? `All Topics (${count})` : `${cat} (${count})`}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
+
                 {isLoading ? (
                     <div style={{ textAlign: 'center', padding: '2rem' }}>Loading...</div>
                 ) : (
                     <div className={styles.grid}>
-                        {blogPosts.map((post, index) => (
+                        {filteredPosts.map((post, index) => (
                             <motion.article
                                 key={post.id}
                                 className={styles.cardWrapper}
@@ -79,7 +104,7 @@ export default function Blog() {
                                         <h2 className={styles.postTitle}>{post.title}</h2>
                                         <p className={styles.excerpt}>{post.excerpt}</p>
                                         <div className={styles.tags}>
-                                            {post.tags?.map(tag => (
+                                            {(post.tags && post.tags.length > 0 ? post.tags : post.category ? [post.category] : []).map(tag => (
                                                 <span key={tag} className={styles.tag}>{tag}</span>
                                             ))}
                                         </div>

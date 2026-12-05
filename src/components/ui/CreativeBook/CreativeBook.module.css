@@ -13,11 +13,32 @@
     color: rgba(255, 255, 255, 0.7);
     display: flex;
     align-items: center;
-    gap: 8px;
-    animation: pulseHint 2s infinite;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
     z-index: 10;
     margin-bottom: 0.75rem;
     flex-shrink: 0;
+}
+
+.zoomPageBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: var(--color-accent, #6C8CFF);
+    color: #0b0b0f;
+    border: 2px solid #000;
+    font-family: var(--font-bangers, cursive);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #000;
+    transition: transform 150ms ease;
+}
+
+.zoomPageBtn:hover {
+    transform: translateY(-1px);
 }
 
 @keyframes pulseHint {

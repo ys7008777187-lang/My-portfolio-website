@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, forwardRef, useRef } from "react";
 import Image from "next/image";
-import { Hand } from "lucide-react";
+import { Hand, Maximize2 } from "lucide-react";
 import { getOptimizedUrl } from "../../../lib/assetUrl";
 import styles from "./CreativeBook.module.css";
 import HTMLFlipBook from "react-pageflip";
@@ -27,12 +27,14 @@ const Page = forwardRef((props, ref) => {
 
 Page.displayName = "Page";
 
-export default function CreativeBook({ images, title, isComic, bookFormat = "square", hidePageInfo = false }) {
+export default function CreativeBook({ images, title, isComic, bookFormat = "square", hidePageInfo = false, onZoomPage }) {
     const [isMounted, setIsMounted] = useState(false);
     const [dynamicMax, setDynamicMax] = useState({ width: 600, height: 700 });
+    const [currentPage, setCurrentPage] = useState(0);
     const bookRef = useRef(null);
 
     const isLandscape = bookFormat === "landscape";
+    const isA4 = bookFormat === "a4";
 
     useEffect(() => {
         setIsMounted(true);
@@ -42,7 +44,9 @@ export default function CreativeBook({ images, title, isComic, bookFormat = "squ
              // Maintain aspect ratio
              const safeMaxWidth = isLandscape 
                 ? safeMaxHeight * (480 / 340) 
-                : safeMaxHeight * (375 / 560);
+                : isA4
+                    ? safeMaxHeight * (400 / 566)
+                    : safeMaxHeight * (375 / 560);
                 
              setDynamicMax({ width: safeMaxWidth, height: safeMaxHeight });
         };
@@ -50,19 +54,19 @@ export default function CreativeBook({ images, title, isComic, bookFormat = "squ
         updateSize();
         window.addEventListener('resize', updateSize);
         return () => window.removeEventListener('resize', updateSize);
-    }, [isLandscape]);
+    }, [isLandscape, isA4]);
 
     if (!isMounted) return null;
 
     // Book sizing: aspect ratio drives the layout, stretch mode fills the container
-    const baseWidth = isLandscape ? 480 : 375;
-    const baseHeight = isLandscape ? 340 : 560;
+    const baseWidth = isLandscape ? 480 : isA4 ? 400 : 375;
+    const baseHeight = isLandscape ? 340 : isA4 ? 566 : 560;
 
-    const minWidth = isLandscape ? 280 : 250;
-    const minHeight = isLandscape ? 200 : 350;
+    const minWidth = isLandscape ? 280 : isA4 ? 260 : 250;
+    const minHeight = isLandscape ? 200 : isA4 ? 368 : 350;
 
     // Physics adjustments for Coffee Table Books (thicker, heavier glossy paper)
-    const shadowOpacity = isLandscape ? 0.25 : 0.6; // Less shadow depth per bend
+    const shadowOpacity = isLandscape ? 0.25 : isA4 ? 0.35 : 0.6; // Less shadow depth per bend
     const flipTime = isLandscape ? 1200 : 1000; // Slower, heavier page turns
 
     return (
@@ -70,6 +74,16 @@ export default function CreativeBook({ images, title, isComic, bookFormat = "squ
             <div className={styles.dragHint}>
                 <Hand size={18} />
                 <span>Grab and drag the corner of the page to flip</span>
+                {onZoomPage && (
+                    <button
+                        type="button"
+                        className={styles.zoomPageBtn}
+                        onClick={() => onZoomPage(currentPage)}
+                    >
+                        <Maximize2 size={14} />
+                        <span>View Big ({currentPage + 1}/{images.length})</span>
+                    </button>
+                )}
             </div>
 
             <div className={`${styles.bookViewport} ${hidePageInfo ? styles.hidePageInfo : ''}`}>
@@ -85,6 +99,7 @@ export default function CreativeBook({ images, title, isComic, bookFormat = "squ
                     flippingTime={flipTime}
                     showCover={true}
                     mobileScrollSupport={true}
+                    onFlip={(e) => setCurrentPage(e.data)}
                     className="flipbook"
                     ref={bookRef}
                 >

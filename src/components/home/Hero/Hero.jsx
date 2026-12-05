@@ -201,7 +201,9 @@ export default function Hero() {
                             <p className={styles.name}>
                                 I&apos;M <span className={styles.nameHighlight}>YASH SRIVASTAVA</span>
                             </p>
-                            <p className={styles.role}>PRODUCT DESIGNER</p>
+                            <p className={styles.role}>
+                                PRODUCT DESIGNER / DIGITAL MARKETING, AI CONTENT CREATION, GRAPHIC DESIGNER
+                            </p>
                         </div>
                         <div className={styles.signature}>
                             <span>YS.</span>
