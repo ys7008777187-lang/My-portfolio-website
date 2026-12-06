@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import styles from "./ContactCTA.module.css";
 
-export default function ContactCTA() {
+export default function ContactCTA({ sectionNumber = "5." }) {
   const [copied, setCopied] = useState(false);
   const emailAddress = "yashsrivastava7008@gmail.com";
 
@@ -42,7 +42,7 @@ export default function ContactCTA() {
           viewport={{ once: true, margin: "-50px" }}
         >
           <div className={styles.headerTop}>
-            <span className={styles.sectionNumber}>5.</span>
+            <span className={styles.sectionNumber}>{sectionNumber}</span>
             <h2 className={styles.title}>WHAT&apos;S NEXT?</h2>
           </div>
           <p className={styles.subtitle}>

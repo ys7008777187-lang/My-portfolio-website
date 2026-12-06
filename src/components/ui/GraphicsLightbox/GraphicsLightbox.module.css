@@ -1,0 +1,382 @@
+.lightboxOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    padding: 1rem;
+}
+
+.lightboxContent {
+    position: relative;
+    max-width: 95vw;
+    max-height: 96vh;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+}
+
+.lightboxHeader {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 0.75rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.lightboxHeader h2 {
+    font-family: var(--font-bangers, cursive);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.15rem;
+}
+
+.lightboxHeader p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lightboxBody {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.lightboxSingleItem {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+}
+
+.lightboxSingleImg {
+    max-width: 90vw;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border: 6px solid #fff;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.8);
+}
+
+.singleZoomHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+}
+
+.lightboxImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: var(--color-bg-primary);
+}
+
+.lightboxClose {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 200ms ease;
+}
+
+.lightboxClose:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.lightboxGallery {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 1rem 0 4rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 2px, transparent 2.5px);
+    background-size: 16px 16px;
+}
+
+.lightboxGallery::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lightboxGallery::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.lightboxGallery::-webkit-scrollbar-thumb {
+    background: var(--color-accent, #6C8CFF);
+    border-radius: 4px;
+}
+
+.mangaGrid {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    column-count: 3;
+    column-gap: 1.5rem;
+    padding: 2rem 4vw;
+}
+
+.lightboxGalleryItem {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    padding: 0;
+    cursor: zoom-in;
+    position: relative;
+    background: #fff;
+    border: 6px solid #fff;
+    border-radius: 2px;
+    box-shadow:
+        6px 6px 0 rgba(0, 0, 0, 0.8),
+        0 0 0 2px #000 inset;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: center center;
+}
+
+.lightboxGalleryItem:hover {
+    transform: scale(1.02) translateY(-4px);
+    box-shadow:
+        12px 12px 0 rgba(0, 0, 0, 0.9),
+        0 0 0 2px #000 inset;
+    z-index: 10;
+}
+
+.galleryZoomBadge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(12, 12, 16, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    pointer-events: none;
+}
+
+.lightboxGalleryItem:hover .galleryZoomBadge {
+    opacity: 1;
+    transform: scale(1.1);
+    background: var(--color-accent, #6C8CFF);
+    color: #0b0b0f;
+}
+
+.bigZoomOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(0, 0, 0, 0.96);
+    backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 4rem 2rem;
+}
+
+.bigZoomTopBar {
+    position: fixed;
+    top: 1rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 1210;
+}
+
+.bigZoomMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.bigZoomTitle {
+    font-family: var(--font-bangers, cursive);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+}
+
+.bigZoomCounter {
+    padding: 0.2rem 0.65rem;
+    background: var(--color-accent, #6C8CFF);
+    color: #0b0b0f;
+    font-family: var(--font-bangers, cursive);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border: 2px solid #000;
+}
+
+.bigZoomClose {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 200ms ease;
+}
+
+.bigZoomClose:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.bigZoomImg {
+    max-width: 92vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #111;
+    border: 4px solid #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.bigZoomNav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1210;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.bigZoomNav:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.bigZoomPrev {
+    left: 1.25rem;
+}
+
+.bigZoomNext {
+    right: 1.25rem;
+}
+
+.scrollHint {
+    position: absolute;
+    bottom: 3rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 100;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bounceIcon {
+    animation: scrollBounce 2s infinite ease-in-out;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(-3px); }
+    50% { transform: translateY(3px); }
+}
+
+@media (max-width: 768px) {
+    .lightboxOverlay {
+        padding: 0.5rem;
+    }
+
+    .lightboxClose {
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .mangaGrid {
+        column-count: 2;
+    }
+
+    .bigZoomOverlay {
+        padding: 4.5rem 1rem 1.5rem;
+    }
+
+    .bigZoomNav {
+        width: 40px;
+        height: 40px;
+    }
+
+    .bigZoomPrev { left: 0.6rem; }
+    .bigZoomNext { right: 0.6rem; }
+}
+
+@media (max-width: 480px) {
+    .mangaGrid {
+        column-count: 1;
+        padding: 1rem;
+    }
+}

@@ -519,7 +519,7 @@ const projects = [
   }
 ];
 
-export default function Journey() {
+export default function Journey({ sectionNumber = "4." }) {
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -561,7 +561,7 @@ export default function Journey() {
           viewport={{ once: true, margin: "-50px" }}
         >
           <div className={styles.headerTop}>
-            <span className={styles.sectionNumber}>4.</span>
+            <span className={styles.sectionNumber}>{sectionNumber}</span>
             <h2 className={styles.mainTitle}>SELECTED PRODUCT WORK</h2>
           </div>
           <p className={styles.subtitle}>

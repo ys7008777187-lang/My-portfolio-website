@@ -9,49 +9,7 @@ import { getAssetUrl, getOptimizedUrl } from "../../../lib/assetUrl";
 import projectsData from "../../../data/projects.json";
 import styles from "./FeaturedWork.module.css";
 import { textVariants } from "../../../lib/animationPresets";
-
-/* ── Inline SVG decorations (no extra assets needed) ── */
-const StarBurst = () => (
-  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="30,2 36,22 56,22 40,34 46,54 30,42 14,54 20,34 4,22 24,22" />
-  </svg>
-);
-
-const CloudBurst = () => (
-  <svg viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="25" cy="30" rx="18" ry="14" />
-    <ellipse cx="42" cy="22" rx="20" ry="16" />
-    <ellipse cx="58" cy="30" rx="15" ry="12" />
-    <ellipse cx="40" cy="36" rx="22" ry="10" />
-  </svg>
-);
-
-/* Decoration pattern per card index */
-const CARD_DECOR = [
-  // Issue 01 — cloud burst bottom-left
-  (key) => (
-    <div key={key} className={`${styles.comicDecor} ${styles.cloudBurst}`}>
-      <CloudBurst />
-    </div>
-  ),
-  // Issue 02 — speed lines right
-  (key) => (
-    <div key={key} className={`${styles.comicDecor} ${styles.speedLines}`}>
-      <span /><span /><span />
-    </div>
-  ),
-  // Issue 03 — star burst + mini stars
-  (key) => (
-    <>
-      <div key={`${key}-star`} className={`${styles.comicDecor} ${styles.starBurst}`}>
-        <StarBurst />
-      </div>
-      <div key={`${key}-mini`} className={`${styles.comicDecor} ${styles.miniStars}`}>
-        <span /><span /><span />
-      </div>
-    </>
-  ),
-];
+import { renderCardDecor } from "../ComicDecor/ComicDecor";
 
 const FeaturedWork = () => {
   const [mounted, setMounted] = useState(false);
@@ -92,7 +50,6 @@ const FeaturedWork = () => {
           {projects.map((project, index) => {
             const issueNum = String(index + 1).padStart(2, '0');
             const projectLink = `/manga/${project.id}`;
-            const decorRenderer = CARD_DECOR[index % CARD_DECOR.length];
 
             return (
               <motion.div
@@ -122,7 +79,7 @@ const FeaturedWork = () => {
                   </div>
 
                   {/* Comic decorations — unique per card */}
-                  {decorRenderer(`decor-${project.id}`)}
+                  {renderCardDecor(index, `decor-${project.id}`, styles)}
 
                   {/* Yellow CTA footer */}
                   <div className={styles.cardFooter}>

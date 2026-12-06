@@ -1,0 +1,126 @@
+.lightboxOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    padding: 1rem;
+}
+
+.lightboxContent {
+    position: relative;
+    max-width: 95vw;
+    max-height: 96vh;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+}
+
+.lightboxHeader {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 0.75rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.lightboxHeader h2 {
+    font-family: var(--font-bangers, cursive);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.15rem;
+}
+
+.lightboxHeader p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lightboxBody {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.lightboxSingleItem {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.lightboxImage {
+    object-fit: contain !important;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.lightboxClose {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 200ms ease;
+}
+
+.lightboxClose:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.lightboxFooter {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightboxIgLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    background: linear-gradient(135deg, #E1306C, #F77737);
+    color: #fff;
+    font-family: var(--font-comic, sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+.lightboxIgLink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(225, 48, 108, 0.4);
+}
+
+@media (max-width: 768px) {
+    .lightboxOverlay {
+        padding: 0.5rem;
+    }
+
+    .lightboxClose {
+        top: 1rem;
+        right: 1rem;
+    }
+}

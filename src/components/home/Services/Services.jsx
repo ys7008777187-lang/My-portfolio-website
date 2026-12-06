@@ -32,7 +32,7 @@ const itemVariants = {
   },
 };
 
-export default function Services() {
+export default function Services({ sectionNumber = "3." }) {
   return (
     <section className={styles.servicesSection}>
       <motion.div 
@@ -42,7 +42,7 @@ export default function Services() {
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
       >
-        <span className={styles.sectionNumber}>3.</span>
+        <span className={styles.sectionNumber}>{sectionNumber}</span>
         <h2 className={styles.title}>MY DESIGN APPROACH</h2>
         <p className={styles.subtitle}>From initial discovery to shipped user impact.</p>
       </motion.div>
