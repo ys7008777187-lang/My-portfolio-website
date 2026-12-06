@@ -333,4 +333,32 @@ export const motionWork = [
     },
 ];
 
+export const allVideos = [
+    ...gmImportsPosts.map((item) => ({
+        ...item,
+        collectionId: "gm-imports",
+        collectionLabel: `@${GM_INSTAGRAM_HANDLE}`,
+        displayBadge: item.tag || "REEL",
+    })),
+    ...instagramPosts.map((item) => ({
+        ...item,
+        collectionId: "chitranga",
+        collectionLabel: `@${INSTAGRAM_HANDLE}`,
+        displayBadge: item.tag || "REEL",
+    })),
+    ...motionWork.map((item) => ({
+        ...item,
+        collectionId: "motion",
+        collectionLabel: "Motion Design",
+        displayBadge: item.tagline || "MOTION",
+    })),
+];
+
+export const videoCollections = [
+    { id: "all", label: "All Videos", count: allVideos.length },
+    { id: "gm-imports", label: "GM Imports", count: gmImportsPosts.length },
+    { id: "chitranga", label: "@chitranga420", count: instagramPosts.length },
+    { id: "motion", label: "Motion & UI", count: motionWork.length },
+];
+
 export const getFeaturedVideos = (count = 3) => gmImportsPosts.slice(0, count);
