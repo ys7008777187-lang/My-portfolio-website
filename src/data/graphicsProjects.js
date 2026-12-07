@@ -148,6 +148,7 @@ export const graphicsProjects = [
             "/images/artworks/are-we-free/15.png"
         ],
         isCarouselBook: true,
+        bookFormat: "comic",
         isComic: true,
         isNew: true,
         tagline: "A THOUGHT-PROVOKING TALE!",
@@ -205,6 +206,7 @@ export const graphicsProjects = [
             "/images/artworks/the-nexus-point-issue-2/Back Cover (2).png"
         ],
         isCarouselBook: true,
+        bookFormat: "tall",
         isComic: true,
         isNew: true,
         hidePageInfo: true,
@@ -242,6 +244,7 @@ export const graphicsProjects = [
             "/images/artworks/the-nexus-point-issue-2/Back Cover (2).png"
         ],
         isCarouselBook: true,
+        bookFormat: "tall",
         isComic: true,
         tagline: "THE PLOT THICKENS!",
         description: "Issue 2 of The Nexus Point Chitranga"
@@ -288,6 +291,7 @@ export const graphicsProjects = [
             "/images/artworks/the-nexus-point/Back Cover (2).png"
         ],
         isCarouselBook: true,
+        bookFormat: "tall",
         isComic: true,
         tagline: "WHERE IT ALL BEGAN!",
         description: "An interactive Chitranga / comic presentation"
@@ -311,6 +315,7 @@ export const graphicsProjects = [
             "/images/artworks/fifth-layer/frame 10.png"
         ],
         isCarouselBook: true,
+        bookFormat: "square",
         tagline: "STORIES THAT INSPIRE!",
         description: "An interactive editorial story book presentation"
     },
@@ -340,6 +345,7 @@ export const graphicsProjects = [
             "/images/artworks/comic-magazine/back-cover.png"
         ],
         isCarouselBook: true,
+        bookFormat: "square",
         tagline: "PAGE AFTER PAGE OF FUN!",
         description: "An interactive comic book presentation"
     },

@@ -90,7 +90,6 @@
     font-size: 1.8rem;
     color: var(--text-primary, #fff);
     font-family: var(--font-bangers, cursive);
-    -webkit-text-stroke: 1px var(--color-comic-border, #000);
     text-shadow: 2px 2px 0px var(--color-comic-border, #000);
     margin: 0;
     letter-spacing: 1px;

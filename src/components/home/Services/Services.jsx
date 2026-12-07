@@ -52,7 +52,7 @@ export default function Services({ sectionNumber = "3." }) {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true, amount: 0.05 }}
       >
         {steps.map((step, index) => (
           <React.Fragment key={step.id}>

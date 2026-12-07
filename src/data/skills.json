@@ -72,6 +72,18 @@
         "proficiency": "Expert"
     },
     {
+        "id": 48,
+        "name": "Shopify Development",
+        "category": "Frontend",
+        "proficiency": "Advanced"
+    },
+    {
+        "id": 49,
+        "name": "Liquid Templates",
+        "category": "Frontend",
+        "proficiency": "Advanced"
+    },
+    {
         "id": 13,
         "name": "User Interviews",
         "category": "Product & Research",
@@ -280,5 +292,17 @@
         "name": "Jira",
         "category": "Analytics & QA",
         "proficiency": "Advanced"
+    },
+    {
+        "id": 50,
+        "name": "End-to-End QA Testing",
+        "category": "Analytics & QA",
+        "proficiency": "Expert"
+    },
+    {
+        "id": 51,
+        "name": "UX Testing & CRO Audits",
+        "category": "Analytics & QA",
+        "proficiency": "Expert"
     }
 ]

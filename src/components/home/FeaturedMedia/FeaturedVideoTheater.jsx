@@ -7,75 +7,27 @@ import {
     ExternalLink,
     Film,
     Instagram,
-    Maximize2,
     Pause,
     Play,
     SkipBack,
     SkipForward,
-    Square,
 } from "lucide-react";
-import { renderCardDecor } from "../ComicDecor/ComicDecor";
 import { allVideos, videoCollections } from "../../../data/videoProjects";
 import { getAssetUrl, getOptimizedUrl } from "../../../lib/assetUrl";
 import styles from "./FeaturedVideoTheater.module.css";
 
 const isVideoAsset = (src) => Boolean(src && src.endsWith(".mp4"));
 
-function InlineCardVideo({ src, poster, title, onEnded }) {
-    const videoRef = useRef(null);
-
-    useEffect(() => {
-        const el = videoRef.current;
-        if (!el) return;
-        const attempt = el.play();
-        if (attempt && typeof attempt.catch === "function") {
-            attempt.catch(() => {});
-        }
-    }, [src]);
-
-    return (
-        <video
-            ref={videoRef}
-            src={src}
-            poster={poster}
-            controls
-            autoPlay
-            playsInline
-            onEnded={onEnded}
-            aria-label={title}
-            className={styles.activeCardVideo}
-        />
-    );
-}
-
-function CardPreviewMedia({ item }) {
-    const thumb = item.thumbnail || item.videoSrc;
-    if (isVideoAsset(thumb)) {
-        return (
-            <video
-                src={`${getAssetUrl(thumb)}#t=0.5`}
-                preload="metadata"
-                muted
-                playsInline
-                className={styles.cardThumbImage}
-            />
-        );
-    }
-
-    return (
-        <img
-            src={getOptimizedUrl(thumb)}
-            alt={item.title}
-            className={styles.cardThumbImage}
-            decoding="async"
-        />
-    );
-}
+const isProbablyPortrait = (video) => {
+    if (!video) return false;
+    const text = `${video.category || ""} ${video.tag || ""} ${video.title || ""}`.toLowerCase();
+    return text.includes("reel") || text.includes("vertical") || text.includes("short");
+};
 
 /**
- * Full-catalog interactive comic video section ("4. VIDEO EDITS & REELS"):
- * includes a big Cinema Stage with Play/Prev/Next + Play All queue,
- * category filters, a scrollable playlist selector, and all 32 playable cards.
+ * Interactive comic video theater ("4. VIDEO EDITS & REELS"):
+ * pairs a Big Cinema Stage (Play/Prev/Next + Play All queue) beside
+ * category filters and the full 32-video "Choose Any Video" selector.
  */
 export default function FeaturedVideoTheater() {
     const [activeFilter, setActiveFilter] = useState("all");
@@ -83,7 +35,7 @@ export default function FeaturedVideoTheater() {
     const [isStagePlaying, setIsStagePlaying] = useState(false);
     const [isPlayAll, setIsPlayAll] = useState(false);
     const [stagePlayNonce, setStagePlayNonce] = useState(0);
-    const [playingCardId, setPlayingCardId] = useState(null);
+    const [stageAspectMap, setStageAspectMap] = useState({});
 
     const stageVideoRef = useRef(null);
     const stageSectionRef = useRef(null);
@@ -104,6 +56,9 @@ export default function FeaturedVideoTheater() {
         stageVideo?.thumbnail && !isVideoAsset(stageVideo.thumbnail)
             ? getOptimizedUrl(stageVideo.thumbnail)
             : undefined;
+    const resolvedAspect =
+        (stageVideo?.id && stageAspectMap[stageVideo.id]) ||
+        (isProbablyPortrait(stageVideo) ? "portrait" : "landscape");
 
     // Trigger playback reliably after React swaps the <video key={stageVideo.id}> source.
     useEffect(() => {
@@ -129,7 +84,6 @@ export default function FeaturedVideoTheater() {
 
     const handleSelectFilter = (filterId) => {
         setActiveFilter(filterId);
-        setPlayingCardId(null);
         setIsStagePlaying(false);
         setIsPlayAll(false);
         stageVideoRef.current?.pause();
@@ -142,7 +96,6 @@ export default function FeaturedVideoTheater() {
 
     const startStageItem = (item, { keepPlayAll = false, scrollToStage = false } = {}) => {
         if (!item) return;
-        setPlayingCardId(null);
         setStageVideoId(item.id);
         setIsStagePlaying(true);
         setIsPlayAll(keepPlayAll);
@@ -159,7 +112,6 @@ export default function FeaturedVideoTheater() {
     };
 
     const handleStagePlayToggle = () => {
-        setPlayingCardId(null);
         const el = stageVideoRef.current;
         if (!stageIsMp4) {
             setIsStagePlaying((prev) => !prev);
@@ -208,18 +160,6 @@ export default function FeaturedVideoTheater() {
         }
         setIsStagePlaying(false);
         setIsPlayAll(false);
-    };
-
-    const handleCardPlayToggle = (item) => {
-        if (playingCardId === item.id) {
-            setPlayingCardId(null);
-            return;
-        }
-        stageVideoRef.current?.pause();
-        setIsStagePlaying(false);
-        setIsPlayAll(false);
-        setStageVideoId(item.id);
-        setPlayingCardId(item.id);
     };
 
     return (
@@ -326,7 +266,15 @@ export default function FeaturedVideoTheater() {
                                 </div>
                             </div>
 
-                            <div className={styles.stageViewport}>
+                            <div
+                                className={`${styles.stageViewport} ${
+                                    resolvedAspect === "portrait"
+                                        ? styles.stageViewportPortrait
+                                        : resolvedAspect === "square"
+                                          ? styles.stageViewportSquare
+                                          : ""
+                                }`}
+                            >
                                 {stageIsMp4 ? (
                                     <video
                                         ref={stageVideoRef}
@@ -337,14 +285,26 @@ export default function FeaturedVideoTheater() {
                                         playsInline
                                         preload="metadata"
                                         onLoadedMetadata={(e) => {
-                                            if (!stagePoster && stagePlayNonce === 0 && !isStagePlaying && e.currentTarget.currentTime === 0) {
-                                                e.currentTarget.currentTime = 0.4;
+                                            const el = e.currentTarget;
+                                            if (el.videoWidth && el.videoHeight && stageVideo?.id) {
+                                                const ratio = el.videoWidth / el.videoHeight;
+                                                const detected =
+                                                    ratio < 0.85
+                                                        ? "portrait"
+                                                        : ratio <= 1.15
+                                                          ? "square"
+                                                          : "landscape";
+                                                setStageAspectMap((prev) =>
+                                                    prev[stageVideo.id] === detected
+                                                        ? prev
+                                                        : { ...prev, [stageVideo.id]: detected }
+                                                );
+                                            }
+                                            if (!stagePoster && stagePlayNonce === 0 && !isStagePlaying && el.currentTime === 0) {
+                                                el.currentTime = 0.4;
                                             }
                                         }}
-                                        onPlay={() => {
-                                            setPlayingCardId(null);
-                                            setIsStagePlaying(true);
-                                        }}
+                                        onPlay={() => setIsStagePlaying(true)}
                                         onPause={() => setIsStagePlaying(false)}
                                         onEnded={handleStageEnded}
                                         className={styles.stageMedia}
@@ -353,6 +313,23 @@ export default function FeaturedVideoTheater() {
                                     <img
                                         src={getAssetUrl(stageVideo.videoSrc)}
                                         alt={stageVideo.title}
+                                        onLoad={(e) => {
+                                            const img = e.currentTarget;
+                                            if (img.naturalWidth && img.naturalHeight && stageVideo?.id) {
+                                                const ratio = img.naturalWidth / img.naturalHeight;
+                                                const detected =
+                                                    ratio < 0.85
+                                                        ? "portrait"
+                                                        : ratio <= 1.15
+                                                          ? "square"
+                                                          : "landscape";
+                                                setStageAspectMap((prev) =>
+                                                    prev[stageVideo.id] === detected
+                                                        ? prev
+                                                        : { ...prev, [stageVideo.id]: detected }
+                                                );
+                                            }
+                                        }}
                                         className={styles.stageMedia}
                                     />
                                 )}
@@ -402,8 +379,7 @@ export default function FeaturedVideoTheater() {
                             <div className={styles.playlistList}>
                                 {filteredVideos.map((item, idx) => {
                                     const isCurrentStage = item.id === stageVideo.id;
-                                    const isRowPlaying =
-                                        (isCurrentStage && isStagePlaying) || playingCardId === item.id;
+                                    const isRowPlaying = isCurrentStage && isStagePlaying;
                                     const hasStaticThumb =
                                         item.thumbnail && !isVideoAsset(item.thumbnail);
 
@@ -456,140 +432,6 @@ export default function FeaturedVideoTheater() {
                         </div>
                     </div>
                 )}
-
-                {/* ── All Videos Playable Comic Grid ── */}
-                <div className={styles.libraryBar}>
-                    <span className={styles.libraryTitle}>
-                        ALL VIDEOS LIBRARY ({filteredVideos.length})
-                    </span>
-                    <span className={styles.libraryHint}>
-                        Tap any card&apos;s Play button to watch right inside the card, or open in the Big Player above.
-                    </span>
-                </div>
-
-                <div className={styles.videoGrid}>
-                    {filteredVideos.map((item, index) => {
-                        const trackNum = String(index + 1).padStart(2, "0");
-                        const isInlinePlaying = playingCardId === item.id;
-                        const isInStage = stageVideo?.id === item.id && isStagePlaying;
-                        const itemIsMp4 = isVideoAsset(item.videoSrc);
-                        const cardPoster =
-                            item.thumbnail && !isVideoAsset(item.thumbnail)
-                                ? getOptimizedUrl(item.thumbnail)
-                                : undefined;
-
-                        const cardBadge = (
-                            item.displayBadge === "📌 @GMIMPORTSAU REEL"
-                                ? "IG REEL"
-                                : String(item.displayBadge || "REEL").replace(/^📌\s*/u, "")
-                        );
-
-                        return (
-                            <article
-                                key={item.id}
-                                className={`${styles.card} ${isInlinePlaying || isInStage ? styles.cardActive : ""}`}
-                            >
-                                {/* Blue Comic Header */}
-                                <div className={styles.cardHeader}>
-                                    <div className={styles.issueRow}>
-                                        <span className={styles.issueLabel}>
-                                            REEL {trackNum} · {item.collectionId === "gm-imports" ? "GM IMPORTS" : item.collectionLabel}
-                                        </span>
-                                        <span
-                                            className={`${styles.issuePill} ${isInlinePlaying ? styles.issuePillPlaying : ""}`}
-                                        >
-                                            {isInlinePlaying
-                                                ? "PLAYING"
-                                                : isInStage
-                                                  ? "ON STAGE"
-                                                  : cardBadge}
-                                        </span>
-                                    </div>
-                                    <h3 className={styles.cardTitle}>{item.title}</h3>
-                                </div>
-
-                                {/* Video / Poster Frame */}
-                                <div className={styles.cardMediaWrap}>
-                                    {isInlinePlaying ? (
-                                        itemIsMp4 ? (
-                                            <InlineCardVideo
-                                                src={getAssetUrl(item.videoSrc)}
-                                                poster={cardPoster}
-                                                title={item.title}
-                                                onEnded={() => setPlayingCardId(null)}
-                                            />
-                                        ) : (
-                                            <img
-                                                src={getAssetUrl(item.videoSrc)}
-                                                alt={item.title}
-                                                className={styles.activeCardVideo}
-                                            />
-                                        )
-                                    ) : (
-                                        <>
-                                            <CardPreviewMedia item={item} />
-                                            <div className={styles.videoScrim} aria-hidden="true" />
-                                            <button
-                                                type="button"
-                                                className={styles.cardPlayBtn}
-                                                onClick={() => handleCardPlayToggle(item)}
-                                                aria-label={`Play ${item.title}`}
-                                            >
-                                                <Play size={24} fill="currentColor" style={{ marginLeft: "3px" }} />
-                                            </button>
-                                            <span className={styles.reelCornerTag} aria-hidden="true">
-                                                {item.collectionId === "motion" ? (
-                                                    <Film size={12} />
-                                                ) : (
-                                                    <Instagram size={12} />
-                                                )}
-                                                <span>{item.collectionLabel}</span>
-                                            </span>
-                                        </>
-                                    )}
-                                </div>
-
-                                {/* Shared Comic SVG Decorations */}
-                                {renderCardDecor(index, `theater-${item.id}`, styles)}
-
-                                {/* Yellow Speech-Bubble Footer Controls */}
-                                <div className={styles.cardFooter}>
-                                    <button
-                                        type="button"
-                                        className={styles.cardPrimaryAction}
-                                        onClick={() => handleCardPlayToggle(item)}
-                                    >
-                                        {isInlinePlaying ? (
-                                            <>
-                                                <Square size={15} fill="currentColor" />
-                                                <span>STOP VIDEO</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Play size={15} fill="currentColor" />
-                                                <span>PLAY VIDEO</span>
-                                            </>
-                                        )}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={styles.cardStageAction}
-                                        onClick={() =>
-                                            startStageItem(item, {
-                                                keepPlayAll: false,
-                                                scrollToStage: true,
-                                            })
-                                        }
-                                        title="Play in the large theater stage above"
-                                    >
-                                        <Maximize2 size={14} />
-                                        <span>BIG STAGE</span>
-                                    </button>
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
             </div>
         </section>
     );

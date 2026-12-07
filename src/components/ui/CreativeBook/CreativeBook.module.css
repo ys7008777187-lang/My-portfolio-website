@@ -6,19 +6,98 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
+    gap: 0.45rem;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
 }
 
 .dragHint {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.78);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    z-index: 10;
-    margin-bottom: 0.75rem;
+    z-index: 20;
+    position: relative;
     flex-shrink: 0;
+}
+
+.turnControlsBar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+    z-index: 20;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.turnNavBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.42rem 0.75rem;
+    background: #171b26;
+    color: #ffffff;
+    border: 2.5px solid #000;
+    box-shadow: 2.5px 2.5px 0 #000;
+    font-family: var(--font-bangers, cursive);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.turnNavBtn:hover:not(:disabled) {
+    transform: translate(-1.5px, -1.5px);
+    background: var(--color-comic-blue, #007AFF);
+}
+
+.turnNavPrimary {
+    background: var(--color-comic-yellow, #FFCC00);
+    color: #000000;
+}
+
+.turnNavPrimary:hover:not(:disabled) {
+    background: var(--color-comic-red, #FF3B30);
+    color: #ffffff;
+}
+
+.turnNavBtn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.pageJumpWrap {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pageJumpSelect {
+    padding: 0.42rem 0.65rem;
+    background: #0d1017;
+    color: var(--color-comic-yellow, #FFCC00);
+    border: 2.5px solid #000;
+    box-shadow: 2.5px 2.5px 0 #000;
+    font-family: var(--font-bangers, cursive);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
 }
 
 .zoomPageBtn {
@@ -41,92 +120,110 @@
     transform: translateY(-1px);
 }
 
-@keyframes pulseHint {
-    0%, 100% { opacity: 0.5; transform: translateX(0); }
-    50% { opacity: 1; transform: translateX(5px); }
-}
-
+/* Generous top/bottom margin lets diagonally curling corners float freely
+   without clipping at the reader stage border or overlapping buttons. */
 .bookViewport {
     position: relative;
     width: 100%;
-    max-width: 1200px;
-    flex: 1;
+    max-width: 1120px;
+    flex: 1 0 auto;
     min-height: 0;
+    padding: clamp(2.1rem, 4.2vw, 3.25rem) 0.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: grab;
+    z-index: 5;
 }
 
 .bookViewport:active {
     cursor: grabbing;
 }
 
-.pageItem {
-    background-color: #ffffff; /* Book paper color */
-    box-shadow: inset 0px 0px 30px rgba(0, 0, 0, 0.15);
+/* Explicit pixel-sized frame stops flexbox from shrinking .stf__parent to 0px on mount */
+.bookStageFrame {
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+    display: block;
+    max-width: 100%;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.58));
 }
 
-/* Realism: the spine darkens slightly on the edges */
-.pageItem::after {
+.bookStageFrame :global(.stf__parent) {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.pageItem {
+    position: relative;
+    border: none;
+    overflow: hidden;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.comicPaper {
+    background-color: #0e1118;
+    box-shadow: inset 0px 0px 24px rgba(0, 0, 0, 0.35);
+}
+
+.lightPaper {
+    background-color: #f7f5f0;
+    box-shadow: inset 0px 0px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle gutter shading on open inner spreads only (cover stays crease-free) */
+.pageRight::after,
+.pageLeft::after {
     content: '';
     position: absolute;
     top: 0;
-    width: 15px;
+    width: 18px;
     height: 100%;
-    background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
     z-index: 10;
     pointer-events: none;
 }
 
 .pageRight::after {
     left: 0;
-    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .pageLeft::after {
     right: 0;
-    background: linear-gradient(to left, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
-
 .pageContent {
-    position: absolute;
+    position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
 }
 
 .pageImage {
-    object-fit: fill !important;
-}
-
-
-
-.coverPage {
-    background-color: #1a1a1a;
-}
-
-/* Crop baked-in title (top) and page number (bottom) from comic pages.
-   Uses inset positioning so the image overflows and the header/footer
-   bands fall outside the visible .pageContent container. */
-.cropPageInfo {
-    /* Shrink visible area inward — top 4% and bottom 3.5% are cropped */
-    top: 0;
-    left: 0;
+    position: relative;
+    display: block;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-.cropPageInfo img {
-    object-fit: cover !important;
-    /* Slightly scale up so the top title and bottom page-number are pushed
-       outside the overflow:hidden container */
-    top: -3.5% !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 107% !important;
+/* Trim baked-in top title & bottom page-number header/footer on Issues marked hidePageInfo */
+.cropPageInfo .pageImage {
+    position: absolute;
+    left: 0;
+    top: -3.6%;
+    width: 100%;
+    height: 107.2%;
+    object-fit: contain;
+}
+
+@media (max-width: 680px) {
+    .bookViewport {
+        padding: 1.5rem 0.25rem;
+    }
 }

@@ -231,7 +231,8 @@
 
 .photoArea {
     width: 100%;
-    aspect-ratio: 1;
+    min-height: 170px;
+    height: auto;
     border-radius: 0px;
     border: var(--border-width, 3px) solid var(--color-comic-border);
     display: flex;
@@ -638,18 +639,177 @@
     flex: 1;
 }
 
+.mobileScrollHint {
+    display: none;
+}
+
 /* ═══════════════════════════════════════════════ */
 /*  Responsive                                     */
 /* ═══════════════════════════════════════════════ */
 @media (max-width: 768px) {
+    .section {
+        min-height: auto;
+        padding: 2.25rem 0;
+    }
+
+    .physicalWindow {
+        margin: 1.25rem auto 0;
+        border-width: 5px;
+        outline-width: 4px;
+    }
+
+    .wireSection {
+        padding: 0;
+        cursor: default;
+    }
+
+    .wireSection:active {
+        cursor: default;
+    }
+
+    .scrollTrack {
+        height: min(440px, 60dvh);
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        padding: 12px 10px 16px;
+        scroll-snap-type: y proximity;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-comic-yellow) rgba(0, 0, 0, 0.55);
+    }
+
+    .scrollTrack::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .scrollTrack::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    .scrollTrack::-webkit-scrollbar-thumb {
+        background: var(--color-comic-yellow);
+        border: 1px solid var(--color-comic-border);
+    }
+
+    .wire,
+    .string,
+    .clip,
+    .sfxText {
+        display: none;
+    }
+
     .cardsRow {
-        gap: 32px;
-        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        gap: 0.75rem;
+        padding: 0;
         justify-content: flex-start;
+        transform: none !important;
+        touch-action: pan-y;
+    }
+
+    .hangingUnit,
+    .swayWrapper {
+        width: 100%;
+        max-width: none;
+        transform: none !important;
     }
 
     .instaxCard {
-        width: 190px;
+        width: 100%;
+        max-width: none;
+        padding: 8px 8px 6px;
+        scroll-snap-align: start;
+        box-shadow: 4px 4px 0 var(--color-comic-border);
+    }
+
+    .instaxCard:hover {
+        transform: none;
+    }
+
+    .photoArea {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: auto;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.65rem;
+        row-gap: 0.2rem;
+        text-align: left;
+    }
+
+    .photoAccent {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        font-size: 24px;
+        margin-bottom: 0;
+    }
+
+    .photoCompany {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+        text-align: left;
+        font-size: 1rem;
+        padding: 3px 8px;
+    }
+
+    .photoRole {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        text-align: left;
+        font-size: 0.78rem;
+        padding: 2px 6px;
+    }
+
+    .currentBadge {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        margin-top: 0;
+        align-self: center;
+    }
+
+    .caption {
+        padding: 7px 46px 2px 4px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.35rem 0.9rem;
+    }
+
+    .instaxBrand {
+        bottom: 6px;
+        right: 10px;
+    }
+
+    .mobileScrollHint {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 7px 12px;
+        background: rgba(16, 16, 20, 0.92);
+        color: var(--color-comic-yellow);
+        border-top: 2px solid var(--color-comic-border);
+        font-family: var(--font-bangers, cursive);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+    }
+
+    .mobileHintAction {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: #fff;
     }
 
     .flipCard {
@@ -672,13 +832,13 @@
 
 @media (max-width: 480px) {
     .cardsRow {
-        gap: 24px;
-        padding: 0 16px;
+        gap: 0.7rem;
+        padding: 0;
     }
 
     .instaxCard {
-        width: 170px;
-        padding: 10px 10px 0 10px;
+        width: 100%;
+        padding: 8px 8px 6px;
     }
 
     .flipCard {

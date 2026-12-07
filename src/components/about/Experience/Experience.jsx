@@ -1,10 +1,19 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Experience.module.css";
-import { MapPin, Calendar, X } from "lucide-react";
+import { MapPin, Calendar, X, ChevronsUpDown } from "lucide-react";
 import experienceData from "../../../data/experience.json";
 import { getOptimizedUrl } from "../../../lib/assetUrl";
+
+const subscribeMobile = (callback) => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    mq.addEventListener("change", callback);
+    return () => mq.removeEventListener("change", callback);
+};
+const getIsMobile = () => window.matchMedia("(max-width: 768px)").matches;
+const getServerIsMobile = () => false;
 
 /* ── Wind sway presets ── */
 const SWAY = [
@@ -26,23 +35,20 @@ const PHOTO_FILLS = [
     { gradient: "var(--color-comic-blue)", accent: "var(--color-comic-border)" },
 ];
 
+const EXPERIENCES = experienceData.map((d) => ({
+    company: d.company,
+    role: d.role,
+    shortRole: d.shortRole || d.role,
+    duration: d.duration,
+    location: d.location || "Remote",
+    current: d.current || false,
+    highlights: d.description ? d.description.split("\n") : [],
+}));
+
 export default function Experience() {
     const [activeIndex, setActiveIndex] = useState(-1);
-    const [experiences, setExperiences] = useState([]);
-
-    useEffect(() => {
-        setExperiences(
-            experienceData.map((d) => ({
-                company: d.company,
-                role: d.role,
-                shortRole: d.shortRole || d.role,
-                duration: d.duration,
-                location: d.location || "Remote",
-                current: d.current || false,
-                highlights: d.description ? d.description.split("\n") : [],
-            }))
-        );
-    }, []);
+    const isMobile = useSyncExternalStore(subscribeMobile, getIsMobile, getServerIsMobile);
+    const experiences = EXPERIENCES;
 
     /* Lock body scroll when popup is open */
     useEffect(() => {
@@ -88,9 +94,9 @@ export default function Experience() {
 
                             <motion.div 
                                 className={styles.cardsRow}
-                                drag="x"
-                                dragConstraints={scrollRef}
-                                dragElastic={0.2}
+                                drag={isMobile ? false : "x"}
+                                dragConstraints={isMobile ? undefined : scrollRef}
+                                dragElastic={isMobile ? 0 : 0.2}
                             >
                                 {experiences.map((exp, i) => {
                                     const sway = SWAY[i % SWAY.length];
@@ -116,22 +122,30 @@ export default function Experience() {
                                             {/* Sway wrapper */}
                                             <motion.div
                                                 className={styles.swayWrapper}
-                                                animate={{
-                                                    rotate: [
-                                                        -sway.amp, sway.amp * 0.7,
-                                                        -sway.amp * 0.85, sway.amp,
-                                                        -sway.amp * 0.6, sway.amp * 0.8,
-                                                        -sway.amp,
-                                                    ],
-                                                }}
-                                                transition={{
-                                                    rotate: {
-                                                        repeat: Infinity,
-                                                        duration: sway.dur,
-                                                        ease: "easeInOut",
-                                                        delay: sway.delay,
-                                                    },
-                                                }}
+                                                animate={
+                                                    isMobile
+                                                        ? { rotate: 0 }
+                                                        : {
+                                                              rotate: [
+                                                                  -sway.amp, sway.amp * 0.7,
+                                                                  -sway.amp * 0.85, sway.amp,
+                                                                  -sway.amp * 0.6, sway.amp * 0.8,
+                                                                  -sway.amp,
+                                                              ],
+                                                          }
+                                                }
+                                                transition={
+                                                    isMobile
+                                                        ? { duration: 0.15 }
+                                                        : {
+                                                              rotate: {
+                                                                  repeat: Infinity,
+                                                                  duration: sway.dur,
+                                                                  ease: "easeInOut",
+                                                                  delay: sway.delay,
+                                                              },
+                                                          }
+                                                }
                                             >
                                                 <div className={styles.string} />
                                                 <div className={styles.clip}>
@@ -185,21 +199,31 @@ export default function Experience() {
                                 })}
                             </motion.div>
                         </div>
+
+                        <div className={styles.mobileScrollHint} aria-hidden="true">
+                            <span>{`↕ SCROLL VERTICALLY (${experiences.length} ROLES)`}</span>
+                            <span className={styles.mobileHintAction}>
+                                <ChevronsUpDown size={13} />
+                                <span>TAP CARD TO FLIP</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             {/* ═══ FLIP POPUP OVERLAY ═══ */}
-            <AnimatePresence>
-                {activeExp && activeFill && (
-                    <motion.div
-                        className={styles.overlay}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        onClick={() => setActiveIndex(-1)}
-                    >
+            {typeof document !== "undefined" &&
+                createPortal(
+                    <AnimatePresence>
+                        {activeExp && activeFill && (
+                            <motion.div
+                                className={styles.overlay}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.2 }}
+                                onClick={() => setActiveIndex(-1)}
+                            >
                         {/* The flipping popup card */}
                         <div
                             className={styles.popupStage}
@@ -307,7 +331,9 @@ export default function Experience() {
                         </div>
                     </motion.div>
                 )}
-            </AnimatePresence>
+            </AnimatePresence>,
+                    document.body
+                )}
         </section>
     );
 }

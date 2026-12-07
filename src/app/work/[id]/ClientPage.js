@@ -13,8 +13,23 @@ import ADTCaseStudy from "../../../components/work/ADTCaseStudy";
 import WorqCaseStudy from "../../../components/work/WorqCaseStudy";
 import CampusBitesCaseStudy from "../../../components/work/CampusBitesCaseStudy";
 import BasecampCaseStudy from "../../../components/work/BasecampCaseStudy";
+import GMImportsCaseStudy from "../../../components/work/GMImportsCaseStudy";
 
 export default function ProjectPage({ id }) {
+    if (id === '10') {
+        return (
+            <main className={styles.main}>
+                <div style={{ padding: '20px 5%', maxWidth: '1200px', margin: '0 auto', paddingTop: '100px' }}>
+                    <Link href="/work" className={styles.backLink}>
+                        <ArrowLeft size={20} /> Back to Work
+                    </Link>
+                </div>
+                <GMImportsCaseStudy />
+                <ContactCTA />
+            </main>
+        );
+    }
+
     // Check if it's the ADT Solution
     if (id === '1') {
         return (

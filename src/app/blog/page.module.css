@@ -224,7 +224,6 @@
     color: var(--color-text-primary);
     line-height: 1.1;
     letter-spacing: 0.05em;
-    -webkit-text-stroke: 1px var(--color-comic-border);
     text-shadow: 2px 2px 0px var(--color-comic-border);
     margin: 0;
 }

@@ -222,10 +222,41 @@
 }
 
 @media (max-width: 768px) {
+    .section {
+        min-height: auto;
+        padding: 2.25rem 0;
+    }
+
     .grid {
         display: flex;
         flex-direction: column;
         transform: rotate(0);
+        border-width: 4px;
+        padding: 4px;
+    }
+
+    .card {
+        padding: 1.25rem 1rem 1.15rem;
+    }
+
+    .card :is(h2, h3) {
+        font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+        line-height: 1.15;
+    }
+
+    .skillItem {
+        padding: 0.38rem 0.72rem;
+        font-size: 0.82rem;
+    }
+
+    .illustrationWrapper {
+        margin-top: 1rem;
+    }
+
+    .illustration {
+        max-height: 170px;
+        transform: none;
+        box-shadow: 4px 4px 0 var(--color-comic-border);
     }
 }
 

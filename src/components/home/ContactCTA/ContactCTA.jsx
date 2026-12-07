@@ -37,9 +37,9 @@ export default function ContactCTA({ sectionNumber = "5." }) {
         <motion.div 
           className={styles.header}
           variants={textVariants.headerEntrance}
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true, amount: 0.05 }}
         >
           <div className={styles.headerTop}>
             <span className={styles.sectionNumber}>{sectionNumber}</span>
@@ -53,10 +53,10 @@ export default function ContactCTA({ sectionNumber = "5." }) {
         {/* ═══ MAIN 2-PANEL COMIC CONTAINER ═══ */}
         <motion.div 
           className={styles.comicGrid}
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.35 }}
         >
           {/* ─── LEFT PANEL: THE STORY PITCH & SFX ─── */}
           <div className={`${styles.comicPanel} ${styles.leftPanel}`}>

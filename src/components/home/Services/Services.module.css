@@ -23,7 +23,6 @@
   font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: bold;
   letter-spacing: 0.05em;
-  -webkit-text-stroke: 1px var(--color-comic-border);
 }
 
 .title {
@@ -103,7 +102,6 @@
   color: #fff;
   text-align: center;
   text-shadow: 2px 2px 0px var(--color-comic-border);
-  -webkit-text-stroke: 1px var(--color-comic-border);
 }
 
 .stepDesc {
@@ -139,14 +137,29 @@
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding: 2.25rem 0;
+    min-height: auto;
+  }
   .processContainer {
     flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-2xl, 3rem);
+    align-items: stretch;
+    gap: 0.75rem;
   }
   .panelWrapper {
     width: 100%;
-    max-width: 300px;
+    max-width: none;
+  }
+  .panelBox {
+    min-height: auto;
+    padding: 0.9rem 1rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .stepDesc {
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.38;
   }
   .arrow {
     display: none;

@@ -21,7 +21,7 @@ const categories = [
         image: "/images/anime-uiux-comic.jpg",
         color: "#6C8CFF",
         icon: Layers,
-        projectCount: "9",
+        projectCount: "10",
         sfx: "POW!"
     },
     {
@@ -215,7 +215,7 @@ export default function Work() {
                     className={styles.bottomStrip}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 1.2, duration: 0.6 }}
+                    transition={{ delay: 0.25, duration: 0.4 }}
                 >
                     <span>PORTFOLIO × YASH SRIVASTAVA</span>
                     <span className={styles.stripQuote}>Designing Experiences. Crafting Impact.</span>

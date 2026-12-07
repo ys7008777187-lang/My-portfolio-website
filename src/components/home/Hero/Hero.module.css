@@ -201,10 +201,7 @@
     margin-bottom: clamp(22px, 3.2vh, 32px);
     text-shadow:
         3px 3px 0 #000,
-        4px 4px 0 #000,
-        5px 5px 0 #000,
         6px 6px 14px rgba(0, 0, 0, 0.95);
-    -webkit-text-stroke: 1px #000;
     transform-style: preserve-3d;
 }
 
@@ -964,6 +961,15 @@
         padding: 12px 22px;
     }
 
+    .toolIconsContainer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stackBox {
+        max-width: 100%;
+    }
+
     .toolsList {
         flex-wrap: wrap;
         justify-content: center;
@@ -1021,5 +1027,11 @@
 
     .bottomArea {
         padding-top: 4px;
+    }
+}
+
+@media (max-width: 640px) {
+    .headline {
+        line-height: 1.06;
     }
 }

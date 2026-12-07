@@ -32,9 +32,18 @@ const IllustratorIcon = () => (
 const PhotoshopIcon = () => (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="#31A8FF"><path fillRule="evenodd" clipRule="evenodd" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01v3.36c.11.01.3.01.49.01.41 0 .82-.1 1.18-.29.43-.24.71-.71.71-1.42.01-.63-.23-1.15-.52-1.47zM2.8 0h18.4C22.74 0 24 1.26 24 2.8v18.4c0 1.54-1.26 2.8-2.8 2.8H2.8C1.26 24 0 22.74 0 21.2V2.8C0 1.26 1.26 0 2.8 0zm6.49 12.71c-.55.27-1.19.39-1.87.39-.1 0-.32 0-.49-.01v3.93H5.7V6.87c.55-.08 1.31-.14 2.35-.14.74 0 1.28.12 1.64.36.49.28.83.83.83 1.62 0 .69-.23 1.34-.77 1.77-.15.12-.32.21-.46.23zm7.03-1.18c-.27-.14-.64-.25-1.11-.25-.87 0-1.47.67-1.47 1.68 0 1.05.57 1.66 1.47 1.66.44 0 .76-.1 1.08-.25v1.24c-.36.18-.81.27-1.38.27-1.64 0-2.69-1.15-2.69-2.95 0-1.76 1.05-3.01 2.82-3.01.55 0 1.01.11 1.28.25v1.36z"/></svg>
 );
+const ShopifyIcon = () => (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+        <path d="M18.67 5.26a.47.47 0 0 0-.42-.39c-.18-.01-3.57-.27-3.57-.27s-2.37-2.35-2.63-2.61a.62.62 0 0 0-.38-.15l-.9 19.6 8.39-1.82s-.49-13.99-.49-14.36z" fill="#5E8E3E"/>
+        <path d="M11.67 1.84v19.6l-7.25-1.58S6.4 5.65 6.45 5.28a.47.47 0 0 1 .44-.39l2.43-.19c.23-.78.69-1.91 1.65-2.46.25-.14.48-.31.7-.4z" fill="#95BF47"/>
+        <path d="M10.17 4.65c.14-.56.45-1.37 1.05-1.78a3.1 3.1 0 0 0-.77 1.72l-1.99.15c.26-.88.87-2.16 2.13-2.55.5-.15.96-.1 1.32.04-.97.45-1.46 1.54-1.74 2.42z" fill="#7AB55C"/>
+        <path d="M12.04 9.75c-.49-.26-1.08-.4-1.74-.4-1.36 0-2.29.74-2.29 1.9 0 1.05.68 1.62 1.62 2.04.74.33 1.07.59 1.07 1.02 0 .5-.43.82-1.15.82-.85 0-1.52-.35-1.98-.72l-.41 1.4c.49.39 1.35.72 2.31.72 1.75 0 2.75-.84 2.75-2.1 0-.96-.59-1.57-1.59-2.03-.69-.31-1.08-.52-1.08-.95 0-.36.32-.7.95-.7.63 0 1.15.19 1.5.39l.54-1.39z" fill="#FFFFFF"/>
+    </svg>
+);
 
 const stackTools = [
     { name: "Figma", Icon: FigmaIcon },
+    { name: "Shopify", Icon: ShopifyIcon },
     { name: "Framer", Icon: FramerIcon },
     { name: "Premiere Pro", Icon: PremiereProIcon },
     { name: "Canva", Icon: CanvaIcon },
@@ -202,7 +211,7 @@ export default function Hero() {
                                 I&apos;M <span className={styles.nameHighlight}>YASH SRIVASTAVA</span>
                             </p>
                             <p className={styles.role}>
-                                PRODUCT DESIGNER / DIGITAL MARKETING, AI CONTENT CREATION, GRAPHIC DESIGNER
+                                PRODUCT DESIGNER / SHOPIFY DEVELOPMENT, UX &amp; QA TESTING, AI CONTENT
                             </p>
                         </div>
                         <div className={styles.signature}>

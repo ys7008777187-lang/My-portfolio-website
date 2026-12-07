@@ -1,5 +1,41 @@
 [
   {
+    "id": 10,
+    "title": "GM Imports — Shopify B2B",
+    "category": "Shopify & UX Case Study",
+    "icon": "🛒",
+    "status": "Published",
+    "image": "/images/gm-imports-web/home-hero.png",
+    "link": "",
+    "description": "B2B Shopify store design, development, UX & QA testing for GM Imports Australia — 384+ wholesale SKUs, Excl. GST catalog, Trade Account & digital Credit Application.",
+    "mangaGallery": [
+      {
+        "type": "text",
+        "colSpan": 12,
+        "title": "SHOPIFY B2B ARCHITECTURE & QA",
+        "content": "<p>Designed, developed, and QA/UX-tested the complete B2B wholesale Shopify platform at gmimportsgroup.com.au — uniting 384+ packaging SKUs, Excl. GST clarity, Trade Account onboarding, and a full digital Credit Application.</p>"
+      },
+      {
+        "type": "image",
+        "colSpan": 12,
+        "src": "/images/gm-imports-web/home-hero.png",
+        "caption": "GM Imports Live Shopify Storefront — Sugarcane Packaging Hero, Excl. GST bar & B2B Trade CTA"
+      },
+      {
+        "type": "image",
+        "colSpan": 6,
+        "src": "/images/gm-imports-web/credit-application-top.png",
+        "caption": "Digital B2B Credit Application — Legal Entity, ABN/Tax ID, AU +61 validation & Credit Limit request"
+      },
+      {
+        "type": "image",
+        "colSpan": 6,
+        "src": "/images/gm-imports-web/trade-account-flow.png",
+        "caption": "Open Trade Account — 3-Step Wholesale Onboarding & Automatic Trade Tier Activation"
+      }
+    ]
+  },
+  {
     "id": 8,
     "title": "Campus Bites",
     "category": "UX Case Study",
@@ -121,7 +157,7 @@
     "category": "UX Case Study",
     "icon": "🚗",
     "status": "Published",
-    "image": "/images/myrik/screens/splash_new.png",
+    "image": "/images/myrik/screens/home.png",
     "link": "",
     "mangaGallery": [
       {

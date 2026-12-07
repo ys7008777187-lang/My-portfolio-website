@@ -109,8 +109,6 @@
     color: var(--color-comic-blue);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    -webkit-text-stroke: 1px var(--color-comic-border);
-    text-shadow: 2px 2px 0px var(--color-comic-border);
 }
 
 .value {
@@ -145,8 +143,6 @@ a.value:hover {
     color: var(--color-text-primary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    -webkit-text-stroke: 1px var(--color-comic-border);
-    text-shadow: 2px 2px 0px var(--color-comic-border);
 }
 
 .input {
@@ -169,16 +165,43 @@ a.value:hover {
     box-shadow: var(--shadow-sm);
 }
 
+.selectWrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.selectChevron {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--color-text-primary);
+    opacity: 0.85;
+}
+
+.selectField,
 select.input {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1rem;
-    padding-right: 3rem;
+    margin-top: 0;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: none !important;
+    padding-right: 2.75rem;
     cursor: pointer;
+}
+
+.selectField::-ms-expand,
+select.input::-ms-expand {
+    display: none;
+}
+
+.selectField::picker-icon,
+select.input::picker-icon {
+    display: none;
 }
 
 select.input option {
@@ -248,8 +271,6 @@ select.input option {
     font-size: 2rem;
     color: var(--color-comic-green);
     margin: 0;
-    -webkit-text-stroke: 1px var(--color-comic-border);
-    text-shadow: 2px 2px 0px var(--color-comic-border);
 }
 
 .successMessage p {
@@ -281,13 +302,26 @@ select.input option {
 }
 
 @media (max-width: 900px) {
+    .main {
+        min-height: auto;
+        padding: 5.5rem 0 2.5rem;
+    }
+
     .grid {
         grid-template-columns: 1fr;
-        gap: 4rem;
+        gap: 2rem;
+    }
+
+    .subtitle {
+        margin-bottom: 1.75rem;
+    }
+
+    .details {
+        gap: 1.15rem;
     }
 
     .form {
-        padding: 2rem;
+        padding: 1.25rem;
     }
 
     .input,

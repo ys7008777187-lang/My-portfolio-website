@@ -53,7 +53,6 @@
     font-size: 1.5rem;
     color: var(--color-text-primary);
     letter-spacing: 0.05em;
-    -webkit-text-stroke: 1px var(--color-comic-border);
 }
 
 .tagline {
@@ -196,6 +195,10 @@
 }
 
 @media (max-width: 640px) {
+    .footer {
+        padding: 2.75rem 0 1.75rem;
+    }
+
     .linksGrid {
         grid-template-columns: 1fr 1fr;
     }
@@ -214,6 +217,7 @@
 
     .linksGrid a,
     .linksGrid span {
-        word-break: break-all;
+        word-break: normal;
+        overflow-wrap: anywhere;
     }
 }

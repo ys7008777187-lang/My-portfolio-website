@@ -28,9 +28,9 @@ export function FeaturedGraphics() {
                     <motion.div
                         className={styles.header}
                         variants={textVariants.headerEntrance}
-                        initial="hidden"
+                        initial="visible"
                         whileInView="visible"
-                        viewport={{ once: true, margin: "-50px" }}
+                        viewport={{ once: true, amount: 0.05 }}
                     >
                         <div className={styles.headerTop}>
                             <div className={styles.headerTitleGroup}>
@@ -55,10 +55,10 @@ export function FeaturedGraphics() {
                             return (
                                 <motion.div
                                     key={item.id}
-                                    initial={{ opacity: 0, y: 30 }}
+                                    initial={{ opacity: 1, y: 0 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    transition={{ duration: 0.5, delay: index * 0.12 }}
+                                    viewport={{ once: true, amount: 0.05 }}
+                                    transition={{ duration: 0.35 }}
                                     className={styles.cardWrapper}
                                 >
                                     <button

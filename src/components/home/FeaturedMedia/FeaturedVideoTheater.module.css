@@ -39,7 +39,6 @@
   font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: bold;
   letter-spacing: 0.05em;
-  -webkit-text-stroke: 1px var(--color-comic-border);
 }
 
 .title {
@@ -172,7 +171,7 @@
   grid-template-columns: minmax(0, 1.55fr) minmax(310px, 1fr);
   gap: var(--spacing-xl);
   align-items: stretch;
-  margin-bottom: 2.2rem;
+  margin-bottom: 0;
 }
 
 .stageBox,
@@ -308,6 +307,14 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.stageViewportPortrait {
+  aspect-ratio: 16 / 10;
+}
+
+.stageViewportSquare {
+  aspect-ratio: 16 / 10;
 }
 
 .stageMedia {
@@ -537,423 +544,6 @@
   color: #fff;
 }
 
-/* ── Library Header Bar ─────────────────────────── */
-.libraryBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding: 0.7rem 1rem;
-  margin-bottom: 1.4rem;
-  background: var(--color-bg-secondary);
-  border: 3px solid var(--color-comic-border);
-  box-shadow: 4px 4px 0 var(--color-comic-border);
-}
-
-.libraryTitle {
-  font-family: var(--font-bangers, cursive);
-  font-size: 1.2rem;
-  letter-spacing: 0.08em;
-  color: var(--color-text-primary);
-}
-
-.libraryHint {
-  font-size: 0.85rem;
-  color: var(--color-text-secondary);
-}
-
-/* ── All-Videos Playable Card Grid ──────────────── */
-.videoGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-xl);
-}
-
-.card {
-  background-color: var(--color-bg-secondary);
-  border: 4px solid var(--color-comic-border);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 5px 5px 0px var(--color-comic-border);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  position: relative;
-}
-
-.card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 9px 9px 0px var(--color-comic-border);
-}
-
-.cardActive {
-  box-shadow: 7px 7px 0px var(--color-comic-yellow);
-}
-
-/* ── Card Header ────────────────────────────────── */
-.cardHeader {
-  position: relative;
-  padding: var(--spacing-md) var(--spacing-lg) 1.65rem;
-  background: var(--color-comic-blue);
-  min-height: 122px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  overflow: hidden;
-  border-bottom: 4px solid var(--color-comic-border);
-}
-
-.cardHeader::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 300%;
-  height: 300%;
-  transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(
-    rgba(255, 255, 255, 0.08) 0deg 5deg,
-    transparent 5deg 10deg
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cardHeader::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background:
-    linear-gradient(to top, #000 0%, #000 100%) 2% 100% / 6% 45% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 10% 100% / 4% 60% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 16% 100% / 8% 80% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 26% 100% / 5% 50% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 33% 100% / 7% 70% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 42% 100% / 3% 40% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 47% 100% / 9% 90% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 58% 100% / 5% 55% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 65% 100% / 6% 75% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 73% 100% / 4% 45% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 79% 100% / 7% 65% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 88% 100% / 5% 85% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 95% 100% / 4% 50% no-repeat,
-    linear-gradient(to top, #000 0%, #000 100%) 0% 100% / 100% 8% no-repeat;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.issueRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 4px;
-  padding-right: 2.25rem;
-  position: relative;
-  z-index: 2;
-}
-
-.issueLabel {
-  color: #fff;
-  font-family: var(--font-bangers, cursive);
-  font-size: 0.86rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.35);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.issuePill {
-  background: var(--color-comic-yellow);
-  color: #000;
-  font-family: var(--font-bangers, cursive);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  padding: 0.12rem 0.45rem;
-  border: 2px solid var(--color-comic-border);
-  box-shadow: 2px 2px 0 var(--color-comic-border);
-  transform: rotate(2deg);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.issuePillPlaying {
-  background: var(--color-comic-red);
-  color: #fff;
-}
-
-.cardTitle {
-  font-family: var(--font-bangers, cursive);
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  color: #fff;
-  letter-spacing: 0.04em;
-  margin: 0;
-  line-height: 1.08;
-  text-transform: uppercase;
-  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
-  -webkit-text-stroke: 1px var(--color-comic-border);
-  position: relative;
-  z-index: 2;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ── Card Video / Poster Viewport ───────────────── */
-.cardMediaWrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: #06080d;
-  overflow: hidden;
-}
-
-.cardThumbImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-  transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.card:hover .cardThumbImage {
-  transform: scale(1.05);
-}
-
-.activeCardVideo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: #000;
-}
-
-.videoScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.08) 0%,
-    transparent 45%,
-    rgba(0, 0, 0, 0.65) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.cardPlayBtn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--color-comic-yellow);
-  color: #000;
-  border: 3px solid var(--color-comic-border);
-  box-shadow: 4px 4px 0 var(--color-comic-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.2s ease,
-              color 0.2s ease;
-}
-
-.card:hover .cardPlayBtn,
-.cardPlayBtn:hover {
-  transform: translate(-50%, -50%) scale(1.12);
-  background: var(--color-comic-red);
-  color: #fff;
-}
-
-.reelCornerTag {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
-  background: rgba(0, 0, 0, 0.8);
-  color: #fff;
-  border: 2px solid var(--color-comic-border);
-  font-family: var(--font-bangers, cursive);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  pointer-events: none;
-}
-
-/* ── Comic Decorations ──────────────────────────── */
-.comicDecor {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.starBurst {
-  top: -8px;
-  right: -8px;
-  width: 48px;
-  height: 48px;
-}
-
-.starBurst svg {
-  width: 100%;
-  height: 100%;
-  fill: var(--color-comic-yellow);
-  stroke: var(--color-comic-border);
-  stroke-width: 2;
-  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.3));
-}
-
-.cloudBurst {
-  bottom: 58px;
-  left: -6px;
-  width: 42px;
-  height: 32px;
-}
-
-.cloudBurst svg {
-  width: 100%;
-  height: 100%;
-  fill: #fff;
-  stroke: var(--color-comic-border);
-  stroke-width: 2;
-  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.2));
-}
-
-.speedLines {
-  top: 30%;
-  right: -4px;
-  width: 32px;
-  height: 38px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
-
-.speedLines span {
-  display: block;
-  height: 2px;
-  background: var(--color-comic-border);
-  opacity: 0.4;
-}
-
-.speedLines span:nth-child(1) { width: 100%; }
-.speedLines span:nth-child(2) { width: 70%; margin-left: auto; }
-.speedLines span:nth-child(3) { width: 85%; }
-
-.miniStars {
-  top: 12px;
-  right: 48px;
-  display: flex;
-  gap: 4px;
-}
-
-.miniStars span {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: #fff;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-
-.miniStars span:nth-child(1) { width: 12px; height: 12px; }
-.miniStars span:nth-child(3) { width: 6px; height: 6px; opacity: 0.7; }
-
-/* ── Card Footer (Yellow Controls Bar) ──────────── */
-.cardFooter {
-  padding: 0.7rem 0.9rem;
-  margin-top: auto;
-  background: var(--color-comic-yellow);
-  border-top: 4px solid var(--color-comic-border);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.55rem;
-}
-
-.cardFooter::before {
-  content: '';
-  position: absolute;
-  top: -16px;
-  left: 20px;
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 12px solid var(--color-comic-border);
-}
-
-.cardFooter::after {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 21px;
-  width: 0;
-  height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 10px solid var(--color-comic-yellow);
-}
-
-.cardPrimaryAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.65rem;
-  background: transparent;
-  color: #000;
-  border: 2px solid transparent;
-  font-family: var(--font-bangers, cursive);
-  font-size: 1.08rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.18s ease, transform 0.18s ease;
-}
-
-.cardPrimaryAction:hover {
-  color: var(--color-comic-red);
-  transform: translateX(3px);
-}
-
-.cardStageAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.32rem 0.6rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid var(--color-comic-border);
-  font-family: var(--font-bangers, cursive);
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.18s ease, transform 0.18s ease;
-}
-
-.cardStageAction:hover {
-  background: var(--color-comic-blue);
-  transform: translate(-1px, -1px);
-}
-
 /* ── Light Mode Support ─────────────────────────── */
 :global([data-theme='light']) .playlistItemActive {
   background: rgba(255, 221, 0, 0.35);
@@ -972,25 +562,40 @@
   .playlistList {
     max-height: 300px;
   }
-
-  .videoGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 720px) {
-  .videoGrid {
-    grid-template-columns: 1fr;
+  .section {
+    padding: 2.25rem 0;
   }
 
   .stageViewport {
-    min-height: 220px;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    max-height: 440px;
+  }
+
+  .stageViewportPortrait {
+    aspect-ratio: 9 / 14;
+    min-height: 360px;
+    max-height: 480px;
+  }
+
+  .stageViewportSquare {
+    aspect-ratio: 1 / 1;
+    min-height: 260px;
+    max-height: 360px;
   }
 
   .stageBigPlayBtn {
-    padding: 0.65rem 1.15rem;
-    font-size: 1.05rem;
-    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.88rem;
+    gap: 0.4rem;
+  }
+
+  .stageBigPlayBtn svg {
+    width: 20px;
+    height: 20px;
   }
 
   .title {

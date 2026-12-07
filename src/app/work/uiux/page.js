@@ -34,6 +34,7 @@ const panelVariants = {
 // Helper for taglines
 const getTagline = (title) => {
     const titleLower = title.toLowerCase();
+    if (titleLower.includes("gm imports")) return "SHOPIFY B2B · BUILT, TESTED & SHIPPED!";
     if (titleLower.includes("campus bites")) return "FEEDING CAMPUS, ONE BITE AT A TIME!";
     if (titleLower.includes("adt solution")) return "SECURING DIGITAL FUTURES!";
     if (titleLower.includes("myrik")) return "EVERYTHING YOU NEED, IN YOUR POCKET!";

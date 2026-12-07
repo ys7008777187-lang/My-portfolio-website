@@ -214,12 +214,16 @@
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
+    .section {
+        min-height: auto;
+        padding: 2.25rem 0;
+    }
     .card {
         flex-direction: column;
     }
     .imageBlock {
         width: 100%;
-        height: 150px;
+        height: 130px;
         border-right: none;
         border-bottom: var(--border-width, 3px) solid var(--color-comic-border);
     }
@@ -227,13 +231,17 @@
         left: 20px;
     }
     .content {
-        padding: 1.5rem;
+        padding: 1.1rem 1rem;
     }
     .meta {
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.45rem;
     }
     .metaDot {
         display: none;
+    }
+    .course {
+        padding: 4px 10px;
+        font-size: 0.75rem;
     }
 }

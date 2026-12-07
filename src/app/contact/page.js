@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { textVariants } from "../../lib/animationPresets";
 import styles from "./page.module.css";
-import { Mail, MapPin, Phone, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, MapPin, Phone, CheckCircle, AlertCircle, Loader2, ChevronDown } from "lucide-react";
 
 export default function Contact() {
     const [formState, setFormState] = useState("idle"); // idle, loading, success, error
@@ -64,13 +64,13 @@ export default function Contact() {
                             <span className={styles.issueLabel}>ISSUE</span>
                             <span className={styles.issueNum}>#04</span>
                             <span className={styles.issueSep}>—</span>
-                            <span className={styles.issueTitle}>LET'S CONNECT</span>
+                            <span className={styles.issueTitle}>LET&apos;S CONNECT</span>
                         </div>
                         <h1 className={styles.title}>
-                            Let's start a project together.
+                            Let&apos;s start a project together.
                         </h1>
                         <p className={styles.subtitle}>
-                            Interested in working together? I'm currently open for freelance projects and full-time opportunities.
+                            Interested in working together? I&apos;m currently open for freelance projects and full-time opportunities.
                         </p>
 
                         <div className={styles.details}>
@@ -109,7 +109,7 @@ export default function Contact() {
                             <div className={styles.successMessage}>
                                 <CheckCircle size={48} className={styles.successIcon} />
                                 <h3>Message Sent!</h3>
-                                <p>Thank you for reaching out. I'll get back to you soon.</p>
+                                <p>Thank you for reaching out. I&apos;ll get back to you soon.</p>
                                 <button
                                     type="button"
                                     className={styles.submitBtn}
@@ -148,20 +148,23 @@ export default function Contact() {
                                 </div>
                                 <div className={styles.formGroup}>
                                     <label htmlFor="reason" className={styles.formLabel}>Reason for Contact</label>
-                                    <select
-                                        id="reason"
-                                        name="reason"
-                                        className={styles.input}
-                                        value={formData.reason}
-                                        onChange={handleChange}
-                                        required
-                                    >
-                                        <option value="">Select an option</option>
-                                        <option value="Freelancing Project">Freelancing Project</option>
-                                        <option value="Full-time Job">Full-time Job</option>
-                                        <option value="Opportunity">Opportunity</option>
-                                        <option value="Other">Other</option>
-                                    </select>
+                                    <div className={styles.selectWrap}>
+                                        <select
+                                            id="reason"
+                                            name="reason"
+                                            className={`${styles.input} ${styles.selectField}`}
+                                            value={formData.reason}
+                                            onChange={handleChange}
+                                            required
+                                        >
+                                            <option value="">Select an option</option>
+                                            <option value="Freelancing Project">Freelancing Project</option>
+                                            <option value="Full-time Job">Full-time Job</option>
+                                            <option value="Opportunity">Opportunity</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <ChevronDown size={18} className={styles.selectChevron} aria-hidden="true" />
+                                    </div>
                                 </div>
                                 <div className={styles.formGroup}>
                                     <label htmlFor="message" className={styles.formLabel}>Message</label>

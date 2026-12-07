@@ -373,12 +373,6 @@ button {
   background: var(--color-accent);
 }
 
-/* ─── Performance: Defer rendering of below-fold sections ─── */
-section:not(:first-of-type) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
-}
-
 /* ─── Performance: Optimize image rendering ─── */
 img {
   content-visibility: auto;
