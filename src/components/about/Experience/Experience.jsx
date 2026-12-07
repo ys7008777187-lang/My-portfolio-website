@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Experience.module.css";
-import { MapPin, Calendar, X, ChevronsUpDown } from "lucide-react";
+import { MapPin, Calendar, X, ChevronsLeftRight } from "lucide-react";
 import experienceData from "../../../data/experience.json";
 import { getOptimizedUrl } from "../../../lib/assetUrl";
 
@@ -71,9 +71,9 @@ export default function Experience() {
                 {/* Header */}
                 <motion.div
                     className={styles.header}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 0 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 0.05 }}
                 >
                     <span className={styles.label}>Experience</span>
                     <h2 className={styles.title}>Moments Captured</h2>
@@ -114,38 +114,35 @@ export default function Experience() {
                                         <motion.div
                                             key={exp.company}
                                             className={styles.hangingUnit}
-                                            initial={{ opacity: 0, y: -40 }}
+                                            initial={{ opacity: 1, y: 0 }}
                                             whileInView={{ opacity: 1, y: 0 }}
-                                            viewport={{ once: true, margin: "-30px" }}
-                                            transition={{ delay: i * 0.06, duration: 0.35 }}
+                                            viewport={{ once: true, amount: 0.05 }}
                                         >
                                             {/* Sway wrapper */}
                                             <motion.div
                                                 className={styles.swayWrapper}
-                                                animate={
-                                                    isMobile
-                                                        ? { rotate: 0 }
-                                                        : {
-                                                              rotate: [
-                                                                  -sway.amp, sway.amp * 0.7,
-                                                                  -sway.amp * 0.85, sway.amp,
-                                                                  -sway.amp * 0.6, sway.amp * 0.8,
-                                                                  -sway.amp,
-                                                              ],
-                                                          }
-                                                }
-                                                transition={
-                                                    isMobile
-                                                        ? { duration: 0.15 }
-                                                        : {
-                                                              rotate: {
-                                                                  repeat: Infinity,
-                                                                  duration: sway.dur,
-                                                                  ease: "easeInOut",
-                                                                  delay: sway.delay,
-                                                              },
-                                                          }
-                                                }
+                                                animate={{
+                                                    rotate: isMobile
+                                                        ? [
+                                                              -sway.amp * 0.55,
+                                                              sway.amp * 0.55,
+                                                              -sway.amp * 0.55,
+                                                          ]
+                                                        : [
+                                                              -sway.amp, sway.amp * 0.7,
+                                                              -sway.amp * 0.85, sway.amp,
+                                                              -sway.amp * 0.6, sway.amp * 0.8,
+                                                              -sway.amp,
+                                                          ],
+                                                }}
+                                                transition={{
+                                                    rotate: {
+                                                        repeat: Infinity,
+                                                        duration: sway.dur,
+                                                        ease: "easeInOut",
+                                                        delay: sway.delay,
+                                                    },
+                                                }}
                                             >
                                                 <div className={styles.string} />
                                                 <div className={styles.clip}>
@@ -201,9 +198,9 @@ export default function Experience() {
                         </div>
 
                         <div className={styles.mobileScrollHint} aria-hidden="true">
-                            <span>{`↕ SCROLL VERTICALLY (${experiences.length} ROLES)`}</span>
+                            <span>{`↔ SWIPE HORIZONTALLY (${experiences.length} ROLES)`}</span>
                             <span className={styles.mobileHintAction}>
-                                <ChevronsUpDown size={13} />
+                                <ChevronsLeftRight size={13} />
                                 <span>TAP CARD TO FLIP</span>
                             </span>
                         </div>

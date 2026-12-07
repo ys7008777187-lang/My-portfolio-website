@@ -659,28 +659,23 @@
     }
 
     .wireSection {
-        padding: 0;
-        cursor: default;
-    }
-
-    .wireSection:active {
-        cursor: default;
+        padding: 14px 0 0;
+        cursor: grab;
     }
 
     .scrollTrack {
-        height: min(440px, 60dvh);
-        overflow-y: auto;
-        overflow-x: hidden;
+        height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        padding: 12px 10px 16px;
-        scroll-snap-type: y proximity;
+        padding: 6px 0 18px;
+        scroll-snap-type: x proximity;
         scrollbar-width: thin;
         scrollbar-color: var(--color-comic-yellow) rgba(0, 0, 0, 0.55);
     }
 
     .scrollTrack::-webkit-scrollbar {
-        width: 6px;
+        height: 6px;
     }
 
     .scrollTrack::-webkit-scrollbar-track {
@@ -692,36 +687,72 @@
         border: 1px solid var(--color-comic-border);
     }
 
-    .wire,
-    .string,
-    .clip,
+    .scrollTrack > .wire,
     .sfxText {
         display: none;
     }
 
     .cardsRow {
+        position: relative;
         display: flex;
-        flex-direction: column;
-        width: 100%;
-        max-width: 100%;
-        gap: 0.75rem;
-        padding: 0;
+        flex-direction: row;
+        width: max-content;
+        max-width: none;
+        gap: 20px;
+        padding: 0 18px;
+        margin: 0;
         justify-content: flex-start;
         transform: none !important;
-        touch-action: pan-y;
+        touch-action: pan-x pan-y;
     }
 
-    .hangingUnit,
-    .swayWrapper {
-        width: 100%;
+    .cardsRow::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--color-comic-border);
+        z-index: 1;
+    }
+
+    .cardsRow::after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 8px;
+        width: 11px;
+        height: 11px;
+        background: var(--color-comic-yellow);
+        border: 2px solid var(--color-comic-border);
+        box-shadow: 2px 2px 0 var(--color-comic-border);
+        z-index: 2;
+    }
+
+    .hangingUnit {
+        flex: 0 0 auto;
+        width: auto;
         max-width: none;
-        transform: none !important;
+    }
+
+    .swayWrapper {
+        width: auto;
+    }
+
+    .string {
+        display: block;
+        height: 16px;
+    }
+
+    .clip {
+        display: flex;
     }
 
     .instaxCard {
-        width: 100%;
+        width: 192px;
         max-width: none;
-        padding: 8px 8px 6px;
+        padding: 10px 10px 0;
         scroll-snap-align: start;
         box-shadow: 4px 4px 0 var(--color-comic-border);
     }
@@ -731,57 +762,45 @@
     }
 
     .photoArea {
-        min-height: 0;
+        min-height: 155px;
         height: auto;
         aspect-ratio: auto;
-        padding: 10px 12px;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        column-gap: 0.65rem;
-        row-gap: 0.2rem;
-        text-align: left;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
     }
 
     .photoAccent {
-        grid-column: 1;
-        grid-row: 1 / span 2;
-        font-size: 24px;
-        margin-bottom: 0;
+        font-size: 26px;
+        margin-bottom: 2px;
     }
 
     .photoCompany {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: start;
-        text-align: left;
-        font-size: 1rem;
+        font-size: 16px;
         padding: 3px 8px;
+        text-align: center;
     }
 
     .photoRole {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: start;
-        text-align: left;
-        font-size: 0.78rem;
+        font-size: 12px;
         padding: 2px 6px;
+        text-align: center;
     }
 
     .currentBadge {
-        grid-column: 3;
-        grid-row: 1 / span 2;
-        margin-top: 0;
-        align-self: center;
+        margin-top: 4px;
     }
 
     .caption {
-        padding: 7px 46px 2px 4px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 0.35rem 0.9rem;
+        padding: 10px 4px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
     }
 
     .instaxBrand {
@@ -832,13 +851,13 @@
 
 @media (max-width: 480px) {
     .cardsRow {
-        gap: 0.7rem;
-        padding: 0;
+        gap: 18px;
+        padding: 0 16px;
     }
 
     .instaxCard {
-        width: 100%;
-        padding: 8px 8px 6px;
+        width: 182px;
+        padding: 9px 9px 0;
     }
 
     .flipCard {
