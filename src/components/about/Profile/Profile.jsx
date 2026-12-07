@@ -1,7 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { COMIC_SPRING } from "../../../lib/animationPresets";
 import styles from "./Profile.module.css";
 import { MapPin, Mail, Briefcase } from "lucide-react";
@@ -44,11 +42,7 @@ const comicEntrance = {
 };
 
 export default function Profile() {
-    const [profile, setProfile] = useState(null);
-
-    useEffect(() => {
-        setProfile(profileData);
-    }, []);
+    const profile = profileData;
 
     if (!profile) return null;
 
@@ -60,9 +54,9 @@ export default function Profile() {
                 {/* ═══ MAIN PANEL — image with text overlaid ═══ */}
                 <motion.div
                     className={styles.heroPanel}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 1, y: 0 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                     {/* Full-bleed background image */}
                     <div className={styles.heroBg}>

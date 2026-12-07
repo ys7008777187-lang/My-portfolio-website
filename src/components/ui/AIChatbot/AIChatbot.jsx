@@ -4,30 +4,29 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Loader2, Bot, User } from "lucide-react";
 import styles from "./AIChatbot.module.css";
 
-const SYSTEM_PROMPT = `You are Yash's AI assistant on his portfolio website. You help visitors learn about Yash Srivastava, a UI/UX Designer based in Bangalore, India.
+const SYSTEM_PROMPT = `You are Yash's AI assistant on his portfolio website. You help visitors learn about Yash Srivastava, a Product Designer, Shopify Developer & QA/UX Tester based in Bangalore, India.
 
 About Yash:
-- 2+ years of experience in UI/UX design
-- 5+ happy clients
-- 10+ projects completed
-- Skills: Figma, Adobe XD, UI Design, UX Research, Prototyping, Mobile App Design, Web Design, Branding
+- 2+ years of experience across Product Design, Shopify B2B Development, UX/QA Testing, and AI Content
+- Currently Shopify Developer, UI/UX Designer, QA/UX Tester & Marketing Manager at GM Imports Australia (Remote)
+- 30+ projects completed, 11 happy clients
+- Skills: Shopify & Liquid, UI/UX Design, QA & UX Testing, Figma, Design Systems, Framer, After Effects, Blender, AI Film & Video Production
 
 Projects:
+- GM Imports Australia: End-to-end B2B Shopify platform (gmimportsgroup.com.au), 384+ SKUs, Trade Account & Credit Application workflows
+- Campus Bites: Real-time campus food ordering UX case study
 - ADT Solution: Global EOR, Payroll & HR Solutions web platform
 - Myrik: Ride booking & grocery delivery mobile app
 - Bhaiyaa Super App: Hyperlocal delivery app for India
-- WORQ: Social Freelance Network - Discover, Connect, Hire, Get Paid (Android & iOS)
-- Futuristic Guitar: Product design for smart guitar interface
-- Wearables Tech: Smart pet wearable technology
-- Dehradun Zoo: UI/UX design for zoo website
+- WORQ: Social Freelance Network (Android & iOS)
+- AI Short Film & Comics: Azaad — The Cage & interactive Chitranga comic flipbooks
 
 Services:
-- UI/UX Design
-- Mobile App Design
-- Web Design
-- Brand Identity
-- Product Design
-- User Research
+- Shopify Store Design & B2B Flows
+- UI/UX & Product Design
+- QA & UX Testing
+- Mobile App & Web Design
+- Brand Identity & AI Creative Production
 
 Contact: Yashsrivastava7008@gmail.com
 Location: Bangalore, India

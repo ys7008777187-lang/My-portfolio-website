@@ -42,7 +42,7 @@ export const metadata = {
     template: '%s | Yash Srivastava',
     default: 'Yash Srivastava | UI/UX Designer & Product Designer Portfolio',
   },
-  description: 'Portfolio of Yash Srivastava — a Product Designer & Assistant Professor specializing in UI/UX, Web Design, App Design, and Motion Design. Creating intuitive, accessible, and visually engaging digital experiences.',
+  description: 'Portfolio of Yash Srivastava — a Product Designer, Shopify Developer, QA/UX Tester, and AI Content Creator crafting intuitive digital products, B2B e-commerce platforms, and interactive visual stories.',
   keywords: [
     'Yash Srivastava',
     'UI Designer',
