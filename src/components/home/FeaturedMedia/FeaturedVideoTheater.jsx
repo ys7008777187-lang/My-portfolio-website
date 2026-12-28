@@ -29,7 +29,7 @@ const isProbablyPortrait = (video) => {
  * pairs a Big Cinema Stage (Play/Prev/Next + Play All queue) beside
  * category filters and the full 32-video "Choose Any Video" selector.
  */
-export default function FeaturedVideoTheater() {
+export default function FeaturedVideoTheater({ sectionNumber = "" }) {
     const [activeFilter, setActiveFilter] = useState("all");
     const [stageVideoId, setStageVideoId] = useState(allVideos[0]?.id || null);
     const [isStagePlaying, setIsStagePlaying] = useState(false);
@@ -169,7 +169,9 @@ export default function FeaturedVideoTheater() {
                 <div className={styles.header}>
                     <div className={styles.headerTop}>
                         <div className={styles.headerTitleGroup}>
-                            <span className={styles.sectionNumber}>4.</span>
+                            {sectionNumber && (
+                                <span className={styles.sectionNumber}>{sectionNumber}</span>
+                            )}
                             <h2 className={styles.title}>VIDEO EDITS &amp; REELS</h2>
                         </div>
                         <div className={styles.headerActions}>
@@ -185,7 +187,7 @@ export default function FeaturedVideoTheater() {
                                         : `PLAY ALL (${filteredVideos.length})`}
                                 </span>
                             </button>
-                            <Link href="/work/video-edits" className={styles.viewAllBtn}>
+                            <Link href="/work/video-edits/" className={styles.viewAllBtn}>
                                 <span>FULL ARCHIVE</span>
                                 <ArrowRight size={17} />
                             </Link>

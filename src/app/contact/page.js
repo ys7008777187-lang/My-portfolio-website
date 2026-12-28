@@ -1,211 +1,548 @@
 "use client";
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { textVariants } from "../../lib/animationPresets";
+
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  Mail,
+  MapPin,
+  Copy,
+  Check,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ExternalLink,
+  MessageCircle,
+  Briefcase,
+  Sparkles,
+  RotateCcw,
+} from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  PHONE_DISPLAY,
+  WHATSAPP_URL,
+} from "../../lib/siteConfig";
+import { trackEvent } from "../../lib/analytics";
 import styles from "./page.module.css";
-import { Mail, MapPin, Phone, CheckCircle, AlertCircle, Loader2, ChevronDown } from "lucide-react";
 
-export default function Contact() {
-    const [formState, setFormState] = useState("idle"); // idle, loading, success, error
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        reason: "",
-        message: ""
+const ENQUIRY_TYPES = {
+  role: {
+    id: "role",
+    label: "Hiring for a role",
+    subjectLabel: "Hiring Enquiry (Product Design Role)",
+    messageLabel: "About the role",
+    messagePrompt: "Share the role, company and job description link.",
+    messageHint: "Remote / hybrid expectations, team stage, or timeline are also helpful.",
+    submitLabel: "Send role enquiry",
+  },
+  project: {
+    id: "project",
+    label: "Starting a project",
+    subjectLabel: "Project Enquiry (Shopify / UX)",
+    messageLabel: "About your project",
+    messagePrompt: "What would you like to build or improve, and when?",
+    messageHint: "Include your store or product link if you have one.",
+    submitLabel: "Send project enquiry",
+  },
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function buildMailtoDraft(enquiryType, formData) {
+  const config = ENQUIRY_TYPES[enquiryType] || ENQUIRY_TYPES.role;
+  const subject = `${config.subjectLabel}${formData.name ? ` — ${formData.name}` : ""}`;
+  const bodyLines = [
+    `Hi Yash,`,
+    ``,
+    formData.message || config.messagePrompt,
+    ``,
+    formData.name ? `Name: ${formData.name}` : null,
+    formData.email ? `Reply email: ${formData.email}` : null,
+  ].filter((line) => line !== null);
+
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    bodyLines.join("\n")
+  )}`;
+}
+
+function ContactContent() {
+  const searchParams = useSearchParams();
+  const initialTypeParam = searchParams.get("type");
+  const sourceParam = searchParams.get("source") || "/contact/";
+  const projectParam = searchParams.get("project") || "";
+
+  const resolvedInitialType =
+    initialTypeParam === "project" ? "project" : "role";
+
+  const [enquiryType, setEnquiryType] = useState(resolvedInitialType);
+  const [formState, setFormState] = useState("idle"); // idle | loading | success | error
+  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: projectParam
+      ? `Regarding ${projectParam}: `
+      : "",
+  });
+
+  const submittingRef = useRef(false);
+  const startedTrackedRef = useRef(false);
+  const syncedQueryTypeRef = useRef(false);
+
+  useEffect(() => {
+    if (!syncedQueryTypeRef.current && (initialTypeParam === "role" || initialTypeParam === "project")) {
+      syncedQueryTypeRef.current = true;
+      setEnquiryType(initialTypeParam);
+    }
+  }, [initialTypeParam]);
+
+  const activeConfig = ENQUIRY_TYPES[enquiryType];
+
+  const trackContactStartOnce = (type) => {
+    if (startedTrackedRef.current) return;
+    startedTrackedRef.current = true;
+    trackEvent("contact_start", {
+      source_page: sourceParam,
+      enquiry_type: type,
     });
+  };
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
+  const handleSelectType = (nextType) => {
+    if (nextType === enquiryType) return;
+    setEnquiryType(nextType);
+    if (formState === "error") {
+      setFormState("idle");
+      setErrorMessage("");
+    }
+    trackEvent("contact_start", {
+      source_page: sourceParam,
+      enquiry_type: nextType,
+    });
+  };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setFormState("loading");
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    trackContactStartOnce(enquiryType);
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (formState === "error") {
+      setFormState("idle");
+      setErrorMessage("");
+    }
+  };
 
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "9997c1dd-5b7c-433e-8b57-5fbc315f3bf5",
-                    from_name: formData.name,
-                    email: formData.email,
-                    subject: `Portfolio Contact: ${formData.reason}`,
-                    message: formData.message,
-                    reason: formData.reason,
-                }),
-            });
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedEmail(true);
+      trackEvent("email_click", {
+        source_page: "/contact/",
+        destination: "copy_email",
+      });
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      // Clipboard API may be blocked; fallback to selecting mailto link silently
+      setCopiedEmail(false);
+    }
+  };
 
-            const result = await response.json();
-            if (result.success) {
-                setFormState("success");
-                setFormData({ name: "", email: "", reason: "", message: "" });
-            } else {
-                setFormState("error");
-            }
-        } catch (error) {
-            setFormState("error");
-        }
-    };
+  const validate = () => {
+    const errors = {};
+    if (!formData.name.trim()) {
+      errors.name = "Please enter your name.";
+    }
+    if (!formData.email.trim()) {
+      errors.email = "Please enter your email address.";
+    } else if (!EMAIL_PATTERN.test(formData.email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (formData.message.trim().length < 10) {
+      errors.message =
+        enquiryType === "role"
+          ? "Please share a few details about the role, company, or job link (at least 10 characters)."
+          : "Please share a short note about what you'd like to build or improve (at least 10 characters).";
+    }
+    return errors;
+  };
 
-    return (
-        <main className={styles.main}>
-            <div className={styles.container}>
-                <div className={styles.grid}>
-                    <motion.div
-                        className={styles.info}
-                        variants={textVariants.headerEntrance}
-                        initial="hidden"
-                        animate="visible"
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (submittingRef.current || formState === "loading") return;
+
+    const errors = validate();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      const firstInvalidId = Object.keys(errors)[0];
+      const el = document.getElementById(firstInvalidId);
+      if (el) el.focus();
+      return;
+    }
+
+    submittingRef.current = true;
+    setFieldErrors({});
+    setErrorMessage("");
+    setFormState("loading");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key:
+            process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+            "9997c1dd-5b7c-433e-8b57-5fbc315f3bf5",
+          from_name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: `${activeConfig.subjectLabel} — ${formData.name.trim()}`,
+          reason: activeConfig.label,
+          source_page: sourceParam,
+          message: formData.message.trim(),
+        }),
+      });
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
+
+      if (response.ok && result && result.success === true) {
+        setFormState("success");
+        trackEvent("contact_submit_success", {
+          source_page: sourceParam,
+          enquiry_type: enquiryType,
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setFormState("error");
+        setErrorMessage(
+          (result && result.message) ||
+            "The form service could not confirm delivery. Your message has not been sent yet — please retry or use the email draft below."
+        );
+      }
+    } catch {
+      setFormState("error");
+      setErrorMessage(
+        "Could not reach the form service. Your message has not been sent — please retry or open an email draft instead."
+      );
+    } finally {
+      submittingRef.current = false;
+    }
+  };
+
+  const mailtoDraftHref = buildMailtoDraft(enquiryType, formData);
+
+  return (
+    <main className={styles.main}>
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          <div className={styles.info}>
+            <span className={styles.eyebrow}>Get in Touch</span>
+            <h1 className={styles.title}>Have a role or project in mind?</h1>
+            <p className={styles.subtitle}>
+              Based in Bengaluru and working remotely with international teams. Choose the path
+              that fits best or reach out directly below.
+            </p>
+
+            <div className={styles.details}>
+              <div className={styles.detailCard}>
+                <div className={styles.detailRow}>
+                  <Mail className={styles.icon} size={20} aria-hidden="true" />
+                  <div className={styles.detailText}>
+                    <span className={styles.label}>Direct Email</span>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className={styles.valueLink}
+                      onClick={() =>
+                        trackEvent("email_click", {
+                          source_page: "/contact/",
+                          destination: "mailto",
+                        })
+                      }
                     >
-                        <div className={styles.issueBanner}>
-                            <span className={styles.issueLabel}>ISSUE</span>
-                            <span className={styles.issueNum}>#04</span>
-                            <span className={styles.issueSep}>—</span>
-                            <span className={styles.issueTitle}>LET&apos;S CONNECT</span>
-                        </div>
-                        <h1 className={styles.title}>
-                            Let&apos;s start a project together.
-                        </h1>
-                        <p className={styles.subtitle}>
-                            Interested in working together? I&apos;m currently open for freelance projects and full-time opportunities.
-                        </p>
-
-                        <div className={styles.details}>
-                            <div className={styles.detailItem}>
-                                <MapPin className={styles.icon} />
-                                <div className={styles.detailText}>
-                                    <span className={styles.label}>Location</span>
-                                    <span className={styles.value}>Bangalore, India</span>
-                                </div>
-                            </div>
-                            <div className={styles.detailItem}>
-                                <Mail className={styles.icon} />
-                                <div className={styles.detailText}>
-                                    <span className={styles.label}>Email</span>
-                                    <a href="mailto:Yashsrivastava7008@gmail.com" className={styles.value}>Yashsrivastava7008@gmail.com</a>
-                                </div>
-                            </div>
-                            <div className={styles.detailItem}>
-                                <Phone className={styles.icon} />
-                                <div className={styles.detailText}>
-                                    <span className={styles.label}>Phone</span>
-                                    <a href="tel:+917008777187" className={styles.value}>+91 7008777187</a>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.form
-                        className={styles.form}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: 0.1 }}
-                        onSubmit={handleSubmit}
-                    >
-                        {formState === "success" ? (
-                            <div className={styles.successMessage}>
-                                <CheckCircle size={48} className={styles.successIcon} />
-                                <h3>Message Sent!</h3>
-                                <p>Thank you for reaching out. I&apos;ll get back to you soon.</p>
-                                <button
-                                    type="button"
-                                    className={styles.submitBtn}
-                                    onClick={() => setFormState("idle")}
-                                >
-                                    Send Another Message
-                                </button>
-                            </div>
-                        ) : (
-                            <>
-                                <div className={styles.formGroup}>
-                                    <label htmlFor="name" className={styles.formLabel}>Name</label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        className={styles.input}
-                                        placeholder="John Doe"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        required
-                                    />
-                                </div>
-                                <div className={styles.formGroup}>
-                                    <label htmlFor="email" className={styles.formLabel}>Email</label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        className={styles.input}
-                                        placeholder="john@example.com"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        required
-                                    />
-                                </div>
-                                <div className={styles.formGroup}>
-                                    <label htmlFor="reason" className={styles.formLabel}>Reason for Contact</label>
-                                    <div className={styles.selectWrap}>
-                                        <select
-                                            id="reason"
-                                            name="reason"
-                                            className={`${styles.input} ${styles.selectField}`}
-                                            value={formData.reason}
-                                            onChange={handleChange}
-                                            required
-                                        >
-                                            <option value="">Select an option</option>
-                                            <option value="Freelancing Project">Freelancing Project</option>
-                                            <option value="Full-time Job">Full-time Job</option>
-                                            <option value="Opportunity">Opportunity</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                        <ChevronDown size={18} className={styles.selectChevron} aria-hidden="true" />
-                                    </div>
-                                </div>
-                                <div className={styles.formGroup}>
-                                    <label htmlFor="message" className={styles.formLabel}>Message</label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        rows={5}
-                                        className={styles.input}
-                                        placeholder="Tell me about your project..."
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        required
-                                    />
-                                </div>
-
-                                {formState === "error" && (
-                                    <div className={styles.errorMessage}>
-                                        <AlertCircle size={20} />
-                                        <span>Something went wrong. Please try again.</span>
-                                    </div>
-                                )}
-
-                                <button
-                                    type="submit"
-                                    className={styles.submitBtn}
-                                    disabled={formState === "loading"}
-                                >
-                                    {formState === "loading" ? (
-                                        <>
-                                            <Loader2 size={20} className={styles.spinner} />
-                                            Sending...
-                                        </>
-                                    ) : (
-                                        "Send Message"
-                                    )}
-                                </button>
-                            </>
-                        )}
-                    </motion.form>
+                      {CONTACT_EMAIL}
+                    </a>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  className={styles.copyBtn}
+                  onClick={handleCopyEmail}
+                  aria-label={copiedEmail ? "Email copied to clipboard" : "Copy email address"}
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={16} aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialCard}
+                onClick={() =>
+                  trackEvent("linkedin_click", {
+                    source_page: "/contact/",
+                    destination: "linkedin",
+                  })
+                }
+              >
+                <ExternalLink className={styles.icon} size={20} aria-hidden="true" />
+                <div className={styles.detailText}>
+                  <span className={styles.label}>LinkedIn</span>
+                  <span className={styles.value}>linkedin.com/in/yashsrivastavaa035</span>
+                </div>
+              </a>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialCard}
+              >
+                <MessageCircle className={styles.icon} size={20} aria-hidden="true" />
+                <div className={styles.detailText}>
+                  <span className={styles.label}>WhatsApp / Phone</span>
+                  <span className={styles.value}>{PHONE_DISPLAY}</span>
+                </div>
+              </a>
+
+              <div className={styles.locationRow}>
+                <MapPin className={styles.iconMuted} size={18} aria-hidden="true" />
+                <span>Bengaluru, India · Open to remote roles globally</span>
+              </div>
             </div>
+          </div>
+
+          <section className={styles.formPanel} aria-label="Contact form">
+            <div
+              className={styles.toggleBar}
+              role="group"
+              aria-label="Choose enquiry type"
+            >
+              <button
+                type="button"
+                aria-pressed={enquiryType === "role"}
+                className={`${styles.toggleBtn} ${
+                  enquiryType === "role" ? styles.toggleBtnActive : ""
+                }`}
+                onClick={() => handleSelectType("role")}
+              >
+                <Briefcase size={16} aria-hidden="true" />
+                <span>Hiring for a role</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={enquiryType === "project"}
+                className={`${styles.toggleBtn} ${
+                  enquiryType === "project" ? styles.toggleBtnActive : ""
+                }`}
+                onClick={() => handleSelectType("project")}
+              >
+                <Sparkles size={16} aria-hidden="true" />
+                <span>Starting a project</span>
+              </button>
+            </div>
+
+            {formState === "success" ? (
+              <div className={styles.successBox} role="status" aria-live="polite">
+                <CheckCircle2 size={44} className={styles.successIcon} aria-hidden="true" />
+                <h2 className={styles.successTitle}>Enquiry delivered</h2>
+                <p className={styles.successText}>
+                  Thanks for reaching out. Your{" "}
+                  {enquiryType === "role" ? "role enquiry" : "project enquiry"} has been submitted
+                  successfully. I&apos;ll reply to your email directly.
+                </p>
+                <button
+                  type="button"
+                  className={styles.submitBtn}
+                  onClick={() => {
+                    setFormState("idle");
+                    startedTrackedRef.current = false;
+                  }}
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                <div className={styles.formGroup}>
+                  <label htmlFor="name" className={styles.formLabel}>
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    className={`${styles.input} ${fieldErrors.name ? styles.inputError : ""}`}
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={fieldErrors.name ? "name-error" : undefined}
+                    required
+                  />
+                  {fieldErrors.name && (
+                    <p id="name-error" className={styles.fieldError} role="alert">
+                      {fieldErrors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label htmlFor="email" className={styles.formLabel}>
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autoComplete="email"
+                    className={`${styles.input} ${fieldErrors.email ? styles.inputError : ""}`}
+                    placeholder="you@company.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                    required
+                  />
+                  {fieldErrors.email && (
+                    <p id="email-error" className={styles.fieldError} role="alert">
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label htmlFor="message" className={styles.formLabel}>
+                    {activeConfig.messageLabel}
+                  </label>
+                  <p id="message-hint" className={styles.fieldHint}>
+                    {activeConfig.messageHint}
+                  </p>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    className={`${styles.input} ${styles.textarea} ${
+                      fieldErrors.message ? styles.inputError : ""
+                    }`}
+                    placeholder={activeConfig.messagePrompt}
+                    value={formData.message}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    aria-describedby={
+                      fieldErrors.message ? "message-hint message-error" : "message-hint"
+                    }
+                    required
+                  />
+                  {fieldErrors.message && (
+                    <p id="message-error" className={styles.fieldError} role="alert">
+                      {fieldErrors.message}
+                    </p>
+                  )}
+                </div>
+
+                {formState === "error" && (
+                  <div className={styles.errorBox} role="alert" aria-live="assertive">
+                    <div className={styles.errorHeader}>
+                      <AlertCircle size={20} aria-hidden="true" />
+                      <span>Message was not sent</span>
+                    </div>
+                    <p className={styles.errorText}>{errorMessage}</p>
+                    <div className={styles.errorActions}>
+                      <button
+                        type="submit"
+                        className={styles.retryBtn}
+                        disabled={formState === "loading"}
+                      >
+                        <RotateCcw size={15} aria-hidden="true" />
+                        <span>Try again</span>
+                      </button>
+                      <a
+                        href={mailtoDraftHref}
+                        className={styles.mailtoFallback}
+                        onClick={() =>
+                          trackEvent("email_click", {
+                            source_page: "/contact/",
+                            destination: "mailto_fallback",
+                          })
+                        }
+                      >
+                        <Mail size={15} aria-hidden="true" />
+                        <span>Open email draft instead</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className={styles.submitBtn}
+                  disabled={formState === "loading"}
+                  aria-busy={formState === "loading"}
+                >
+                  {formState === "loading" ? (
+                    <>
+                      <Loader2 size={18} className={styles.spinner} aria-hidden="true" />
+                      <span>Sending enquiry…</span>
+                    </>
+                  ) : (
+                    <span>{activeConfig.submitLabel}</span>
+                  )}
+                </button>
+
+                <p className={styles.privacyNote}>
+                  Submissions are delivered via Web3Forms. Prefer email?{" "}
+                  <a href={mailtoDraftHref} className={styles.inlineDraftLink}>
+                    Open email draft instead
+                  </a>
+                  .
+                </p>
+              </form>
+            )}
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className={styles.main}>
+          <div className={styles.container}>
+            <h1 className={styles.title}>Have a role or project in mind?</h1>
+            <p className={styles.subtitle}>Loading contact options…</p>
+          </div>
         </main>
-    );
+      }
+    >
+      <ContactContent />
+    </Suspense>
+  );
 }

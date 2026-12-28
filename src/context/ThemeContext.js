@@ -1,53 +1,63 @@
 "use client";
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from "react";
+import { MotionConfig } from "framer-motion";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
+const THEME_EVENT = "portfolio-theme-change";
+
+function subscribeTheme(callback) {
+    window.addEventListener(THEME_EVENT, callback);
+    window.addEventListener("storage", callback);
+    return () => {
+        window.removeEventListener(THEME_EVENT, callback);
+        window.removeEventListener("storage", callback);
+    };
+}
+
+function getThemeSnapshot() {
+    try {
+        const userSelected = localStorage.getItem("theme_user_selected");
+        const savedTheme = localStorage.getItem("theme");
+        if (userSelected === "true" && (savedTheme === "light" || savedTheme === "dark")) {
+            return savedTheme;
+        }
+    } catch {
+        // Ignore storage errors in restricted contexts
+    }
+    return "dark";
+}
+
+function getServerThemeSnapshot() {
+    return "dark";
+}
 
 export function ThemeProvider({ children }) {
-    const [theme, setTheme] = useState("dark");
-    const [mounted, setMounted] = useState(false);
+    const theme = useSyncExternalStore(
+        subscribeTheme,
+        getThemeSnapshot,
+        getServerThemeSnapshot
+    );
 
     useEffect(() => {
-        try {
-            const userSelected = localStorage.getItem("theme_user_selected");
-            const savedTheme = localStorage.getItem("theme");
-
-            // Always keep dark mode unless the visitor explicitly tapped the mode button
-            if (userSelected === "true" && (savedTheme === "light" || savedTheme === "dark")) {
-                setTheme(savedTheme);
-                document.documentElement.setAttribute("data-theme", savedTheme);
-            } else {
-                setTheme("dark");
-                document.documentElement.setAttribute("data-theme", "dark");
-            }
-        } catch {
-            setTheme("dark");
-            document.documentElement.setAttribute("data-theme", "dark");
-        }
-        setMounted(true);
-    }, []);
-
-    useEffect(() => {
-        if (!mounted) return;
         document.documentElement.setAttribute("data-theme", theme);
-    }, [theme, mounted]);
+    }, [theme]);
 
-    const toggleTheme = () => {
-        setTheme((prevTheme) => {
-            const nextTheme = prevTheme === "dark" ? "light" : "dark";
-            try {
-                localStorage.setItem("theme", nextTheme);
-                localStorage.setItem("theme_user_selected", "true");
-            } catch {
-                // Ignore storage errors in private/restricted mode
-            }
-            return nextTheme;
-        });
-    };
+    const toggleTheme = useCallback(() => {
+        const current = getThemeSnapshot();
+        const nextTheme = current === "dark" ? "light" : "dark";
+        try {
+            localStorage.setItem("theme", nextTheme);
+            localStorage.setItem("theme_user_selected", "true");
+        } catch {
+            // Ignore storage errors in private/restricted mode
+        }
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        window.dispatchEvent(new Event(THEME_EVENT));
+    }, []);
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme }}>
-            {children}
+            <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </ThemeContext.Provider>
     );
 }

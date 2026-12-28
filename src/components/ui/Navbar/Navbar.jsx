@@ -1,168 +1,238 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import styles from "./Navbar.module.css";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
-import { useRef } from "react";
+import BrandLogo from "../BrandLogo/BrandLogo";
+import { trackEvent } from "../../../lib/analytics";
+import styles from "./Navbar.module.css";
 
 const navLinks = [
-    { href: "/", label: "HOME" },
-    { href: "/work", label: "WORK" },
-    { href: "/about", label: "ABOUT" },
-    { href: "/blog", label: "BLOG" },
-    { href: "/contact", label: "CONTACT" },
+  { href: "/work/", label: "Work" },
+  { href: "/about/", label: "About" },
+  { href: "/creative-studio/", label: "Creative Studio" },
+  { href: "/resume/", label: "Résumé" },
 ];
 
-function NavItem({ link, isActive }) {
-    const ref = useRef(null);
+function isRouteActive(pathname, href) {
+  const cleanPath = pathname === "/" ? "/" : pathname.endsWith("/") ? pathname : `${pathname}/`;
+  if (href === "/work/") {
+    return cleanPath.startsWith("/work/") && !cleanPath.startsWith("/work/graphics/") && !cleanPath.startsWith("/work/video-edits/");
+  }
+  if (href === "/creative-studio/") {
     return (
-        <li ref={ref} className={styles.navItemWrapper}>
-            <Link 
-                href={link.href} 
-                className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
-            >
-                <span>{link.label}</span>
-                {isActive && (
-                    <motion.div 
-                        className={styles.activeUnderline} 
-                        layoutId="activeNavUnderline"
-                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    />
-                )}
-            </Link>
-        </li>
+      cleanPath.startsWith("/creative-studio/") ||
+      cleanPath.startsWith("/work/graphics/") ||
+      cleanPath.startsWith("/work/video-edits/")
     );
+  }
+  return cleanPath === href || cleanPath.startsWith(href);
 }
 
 export default function Navbar() {
-    const pathname = usePathname();
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileOpen, setIsMobileOpen] = useState(false);
-    const [isVisible, setIsVisible] = useState(true);
-    const [lastScrollY, setLastScrollY] = useState(0);
+  const pathname = usePathname() || "/";
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const toggleBtnRef = useRef(null);
+  const mobileCloseRef = useRef(null);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const currentScrollY = window.scrollY;
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-            // Determine if scrolling up or down
-            if (currentScrollY > lastScrollY && currentScrollY > 120) {
-                setIsVisible(false); // Scrolling down & past threshold -> Hide
-            } else {
-                setIsVisible(true); // Scrolling up or at top -> Show
-            }
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsMobileOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobileOpen]);
 
-            setIsScrolled(currentScrollY > 40);
-            setLastScrollY(currentScrollY);
-        };
+  const handleLinkClick = (href) => {
+    setIsMobileOpen(false);
+    if (href === "/resume/") {
+      trackEvent("resume_view", { source_page: pathname });
+    }
+  };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [lastScrollY]);
+  return (
+    <header
+      className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}
+      data-print-hide="true"
+    >
+      <nav className={styles.nav} aria-label="Primary navigation">
+        {/* Custom YS Crest Brand Mark */}
+        <Link href="/" className={styles.logoBadge} aria-label="Yash Srivastava — Home">
+          <BrandLogo size={42} wordmark="YASH" submark="PRODUCT DESIGN" />
+        </Link>
 
-    return (
-        <motion.header
-            className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${!isVisible ? styles.hidden : ""}`}
-            initial={{ y: -80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.4 }}
-        >
-            <nav className={styles.nav}>
-                {/* Comic Starburst Logo (YS) */}
-                <Link href="/" className={styles.logoBadge} aria-label="Yash Srivastava Home">
-                    <div className={styles.starburstBorder}>
-                        <span className={styles.logoText}>YS</span>
-                    </div>
+        {/* Desktop Navigation */}
+        <ul className={styles.navLinks}>
+          {navLinks.map((link) => {
+            const isActive = isRouteActive(pathname, link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => handleLinkClick(link.href)}
+                >
+                  {link.label}
                 </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-                {/* Desktop Navigation */}
-                <ul className={styles.navLinks}>
-                    {navLinks.map((link) => {
-                        const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-                        return (
-                            <NavItem key={link.href} link={link} isActive={isActive} />
-                        );
-                    })}
-                </ul>
+        {/* Actions */}
+        <div className={styles.actions}>
+          <Link
+            href="/contact/"
+            className={styles.contactCta}
+            onClick={() =>
+              trackEvent("contact_start", {
+                source_page: pathname,
+                enquiry_type: "general",
+              })
+            }
+          >
+            Contact Yash
+          </Link>
 
-                {/* Actions: LET'S CONNECT Speech Bubble CTA & Theme Toggle */}
-                <div className={styles.actions}>
-                    {/* Comic Speech Bubble CTA */}
-                    <Link href="/contact" className={styles.connectBubble}>
-                        <span className={styles.bubbleText}>LET&apos;S CONNECT</span>
-                        <div className={styles.bubbleBurst}>
-                            <Sparkles size={13} className={styles.sparkleIcon} />
-                        </div>
-                        <div className={styles.bubbleTail} />
-                    </Link>
+          <ThemeToggle />
 
-                    {/* Theme Toggle */}
-                    <ThemeToggle />
+          <button
+            ref={toggleBtnRef}
+            type="button"
+            className={styles.mobileToggle}
+            onClick={() => setIsMobileOpen((prev) => !prev)}
+            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-nav-drawer"
+          >
+            {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
 
-                    {/* Mobile Menu Button */}
-                    <button
-                        className={styles.mobileToggle}
-                        onClick={() => setIsMobileOpen(!isMobileOpen)}
-                        aria-label="Toggle menu"
-                    >
-                        {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                </div>
-            </nav>
+      {/* Mobile Drawer */}
+      {isMobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className={styles.mobileMenu}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <div className={styles.mobileTopBar}>
+            <Link
+              href="/"
+              className={styles.logoBadge}
+              onClick={() => setIsMobileOpen(false)}
+              aria-label="Yash Srivastava — Home"
+            >
+              <BrandLogo size={42} wordmark="YASH" submark="PRODUCT DESIGN" />
+            </Link>
+            <button
+              ref={mobileCloseRef}
+              type="button"
+              className={styles.mobileToggle}
+              onClick={() => {
+                setIsMobileOpen(false);
+                toggleBtnRef.current?.focus();
+              }}
+              aria-label="Close navigation menu"
+            >
+              <X size={22} />
+            </button>
+          </div>
 
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isMobileOpen && (
-                    <motion.div
-                        className={styles.mobileMenu}
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <div className={styles.mobileLinks}>
-                            {navLinks.map((link, index) => {
-                                const isActive = pathname === link.href;
-                                return (
-                                    <motion.div
-                                        key={link.href}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.05 + index * 0.05 }}
-                                    >
-                                        <Link
-                                            href={link.href}
-                                            className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`}
-                                            onClick={() => setIsMobileOpen(false)}
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    </motion.div>
-                                );
-                            })}
+          <ul className={styles.mobileLinks}>
+            <li>
+              <Link
+                href="/"
+                className={`${styles.mobileLink} ${pathname === "/" ? styles.mobileLinkActive : ""}`}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                Home
+              </Link>
+            </li>
+            {navLinks.map((link) => {
+              const isActive = isRouteActive(pathname, link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => handleLinkClick(link.href)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <Link
+                href="/blog/"
+                className={`${styles.mobileLink} ${pathname.startsWith("/blog") ? styles.mobileLinkActive : ""}`}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                Blog
+              </Link>
+            </li>
+          </ul>
 
-                            {/* Mobile CTA */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.05 + navLinks.length * 0.05 }}
-                            >
-                                <Link
-                                    href="/contact"
-                                    className={styles.mobileCta}
-                                    onClick={() => setIsMobileOpen(false)}
-                                >
-                                    LET&apos;S CONNECT
-                                </Link>
-                            </motion.div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.header>
-    );
+          <div className={styles.mobileFooterActions}>
+            <Link
+              href="/contact/"
+              className={styles.mobileCta}
+              onClick={() => {
+                setIsMobileOpen(false);
+                trackEvent("contact_start", {
+                  source_page: pathname,
+                  enquiry_type: "general",
+                });
+              }}
+            >
+              Contact Yash
+            </Link>
+            <div className={styles.mobileQuickPaths}>
+              <Link
+                href="/product-designer/"
+                className={styles.mobileSubLink}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                For Recruiters
+              </Link>
+              <Link
+                href="/shopify-developer/"
+                className={styles.mobileSubLink}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                For Shopify Clients
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 }

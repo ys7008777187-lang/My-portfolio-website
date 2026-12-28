@@ -1,39 +1,13 @@
 [
   {
     "id": 10,
-    "title": "GM Imports — Shopify B2B",
-    "category": "Shopify & UX Case Study",
+    "title": "GM Imports Australia",
+    "category": "Shopify B2B & UX",
     "icon": "🛒",
     "status": "Published",
     "image": "/images/gm-imports-web/home-hero.png",
     "link": "",
-    "description": "B2B Shopify store design, development, UX & QA testing for GM Imports Australia — 384+ wholesale SKUs, Excl. GST catalog, Trade Account & digital Credit Application.",
-    "mangaGallery": [
-      {
-        "type": "text",
-        "colSpan": 12,
-        "title": "SHOPIFY B2B ARCHITECTURE & QA",
-        "content": "<p>Designed, developed, and QA/UX-tested the complete B2B wholesale Shopify platform at gmimportsgroup.com.au — uniting 384+ packaging SKUs, Excl. GST clarity, Trade Account onboarding, and a full digital Credit Application.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 12,
-        "src": "/images/gm-imports-web/home-hero.png",
-        "caption": "GM Imports Live Shopify Storefront — Sugarcane Packaging Hero, Excl. GST bar & B2B Trade CTA"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/gm-imports-web/credit-application-top.png",
-        "caption": "Digital B2B Credit Application — Legal Entity, ABN/Tax ID, AU +61 validation & Credit Limit request"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/gm-imports-web/trade-account-flow.png",
-        "caption": "Open Trade Account — 3-Step Wholesale Onboarding & Automatic Trade Tier Activation"
-      }
-    ]
+    "description": "I built a Shopify storefront where wholesale buyers can order by the carton, request a quote or apply for a trade account."
   },
   {
     "id": 8,
@@ -43,113 +17,7 @@
     "status": "Published",
     "image": "/images/campusbites/Store Dashboard.png",
     "link": "",
-    "mangaGallery": [
-      {
-        "type": "text",
-        "colSpan": 12,
-        "title": "THE CHALLENGE",
-        "content": "<p>A real-time campus food ordering system that eliminates crowd, wait time, and chaos.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 8,
-        "src": "/images/campusbites/Store Dashboard.png",
-        "caption": "Real-time kanban view of all incoming orders with live status updates"
-      },
-      {
-        "type": "quote",
-        "colSpan": 4,
-        "content": "No more chaos at the counter!"
-      },
-      {
-        "type": "image",
-        "colSpan": 12,
-        "src": "/images/campusbites/Store Order.png",
-        "caption": "Manage individual orders — mark as preparing, ready, or completed"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/campusbites/Menu Store Dashboard.png",
-        "caption": "Toggle item availability instantly during peak hours"
-      },
-      {
-        "type": "text",
-        "colSpan": 6,
-        "title": "MENU MASTERY",
-        "content": "<p>Peak hours demand quick adjustments. We designed a toggle system allowing vendors to disable items instantly when ingredients run out.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/campusbites/Analytics Store Dashboard.png",
-        "caption": "Revenue trends, peak hours heatmap, and performance metrics"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/campusbites/Admin Dashboard.png",
-        "caption": "System-wide metrics, alerts, and platform health at a glance"
-      }
-    ]
-  },
-  {
-    "id": 1,
-    "title": "ADT Solution",
-    "category": "UI/UX Design",
-    "icon": "🏢",
-    "status": "Published",
-    "image": "/images/ADT/Home.jpg",
-    "link": "",
-    "mangaGallery": [
-      {
-        "type": "text",
-        "colSpan": 12,
-        "title": "THE CHALLENGE",
-        "content": "<p>ADT Solution possessed a robust global HR and payroll platform, but their digital storefront was failing to communicate value. Conversion rate for 'Book a Demo' was severely underperforming.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 12,
-        "src": "/images/ADT/Home.jpg",
-        "caption": "Engineering Trust & Conversion in B2B SaaS"
-      },
-      {
-        "type": "quote",
-        "colSpan": 6,
-        "content": "If a Director of HR cannot immediately verify compliance, security, and ease-of-use within the first 10 seconds, they bounce."
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/ADT/Payroll.jpg",
-        "caption": "Global Payroll UI: High-stakes decision making made clear"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/ADT/EOR.jpg",
-        "caption": "Employer of Record UI: Verifying compliance at a glance"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/ADT/Immigration.jpg",
-        "caption": "Immigration Flow: Removing cognitive overload"
-      },
-      {
-        "type": "text",
-        "colSpan": 4,
-        "title": "THE FIX",
-        "content": "<p>Replaced text-heavy feature blocks with an 'outcome-driven' F-pattern layout. Utilized iconography, short descriptors, and ample white space.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 8,
-        "src": "/images/ADT/Pricing.jpg",
-        "caption": "Pricing Tables Redesigned: Clear, outcome-driven features"
-      }
-    ]
+    "description": "Coordinating student orders, kitchen queues and pickups across mobile ordering, vendor dashboards and admin governance."
   },
   {
     "id": 2,
@@ -159,67 +27,17 @@
     "status": "Published",
     "image": "/images/myrik/screens/home.png",
     "link": "",
-    "mangaGallery": [
-      {
-        "type": "text",
-        "colSpan": 12,
-        "title": "DESIGNING FOR BHARAT",
-        "content": "<p>Designing the end-to-end experience for an EV ride-hailing platform that brings affordable, reliable transport to India's Tier 2–4 cities.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/myrik/screens/home.png",
-        "caption": "Card-based UI over complex navigation"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/myrik/screens/splash_new.png",
-        "caption": "Clean branding and instant load times"
-      },
-      {
-        "type": "quote",
-        "colSpan": 12,
-        "content": "Design literacy exists, but only for patterns they already know."
-      },
-      {
-        "type": "image",
-        "colSpan": 4,
-        "src": "/images/myrik/screens/booking.png",
-        "caption": "Transparent pricing upfront"
-      },
-      {
-        "type": "image",
-        "colSpan": 4,
-        "src": "/images/myrik/screens/searching.png",
-        "caption": "Clear matching states"
-      },
-      {
-        "type": "image",
-        "colSpan": 4,
-        "src": "/images/myrik/screens/tracking.png",
-        "caption": "Real-time tracking to build trust"
-      },
-      {
-        "type": "text",
-        "colSpan": 12,
-        "title": "UTILITY STACKING",
-        "content": "<p>The same fleet that moves people can move goods. I designed a unified platform where ride-hailing and delivery share the same driver network.</p>"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/myrik/screens/delivery_welcome.png",
-        "caption": "Extending the platform to hyperlocal delivery"
-      },
-      {
-        "type": "image",
-        "colSpan": 6,
-        "src": "/images/myrik/screens/delivery_tracking.png",
-        "caption": "Track parcels with the exact same fleet"
-      }
-    ]
+    "description": "Helping first-time riders see fares before booking — EV ride-hailing and local parcel delivery UX across mobile flows."
+  },
+  {
+    "id": 1,
+    "title": "ADT Solution",
+    "category": "B2B SaaS Redesign",
+    "icon": "🏢",
+    "status": "Published",
+    "image": "/images/ADT/Home.jpg",
+    "link": "",
+    "description": "Making payroll services easier to compare before a demo — fold-by-fold B2B website redesign and competitor benchmark."
   },
   {
     "id": 3,
@@ -229,11 +47,7 @@
     "status": "Published",
     "image": "/images/projects/bhaiyaa.png",
     "link": "",
-    "mangaGallery": [
-      "/images/bhaiyaa/new_screen_1.jpg",
-      "/images/bhaiyaa/new_screen_3.jpg",
-      "/images/bhaiyaa/new_screen_5.jpg"
-    ]
+    "description": "UI refinements across Food, Mart, Events and Services modules, Figma design system tokens, and Lottie/Rive micro-animations during my OpenDhi internship."
   },
   {
     "id": 7,
@@ -243,11 +57,7 @@
     "status": "Published",
     "image": "/images/worq/Feed_or_Landing_screen.jpeg",
     "link": "",
-    "mangaGallery": [
-      "/images/worq/Feed_or_Landing_screen.jpeg",
-      "/images/worq/Networking_profiles_.jpeg",
-      "/images/worq/Wallet.jpeg"
-    ]
+    "description": "Concept social freelance marketplace combining visual discovery feeds, scheduling, and wallet/escrow UX."
   },
   {
     "id": 9,
@@ -257,11 +67,7 @@
     "status": "Published",
     "image": "/images/basecamp/hero.webp",
     "link": "",
-    "mangaGallery": [
-      "/images/basecamp/hero.webp",
-      "/images/basecamp/dashboard.webp",
-      "/images/basecamp/feature-campfire-chat.png"
-    ]
+    "description": "Design assignment and live React prototype rethinking Basecamp's marketing homepage with interactive product previews and documented accessibility."
   },
   {
     "id": 4,
@@ -271,7 +77,7 @@
     "status": "Published",
     "image": "/images/projects/guitar.png",
     "link": "https://www.behance.net/gallery/178477625/UI-UX-and-Product-Design-of-a-futuristic-Guitar",
-    "mangaGallery": []
+    "description": "Concept smart guitar hardware interface and companion mobile app for live tuning, pedals, and EQ."
   },
   {
     "id": 5,
@@ -281,7 +87,7 @@
     "status": "Published",
     "image": "/images/projects/wearables.png",
     "link": "https://www.behance.net/gallery/190424241/An-innovative-Wearables-Tech",
-    "mangaGallery": []
+    "description": "Connected pet collar concept pairing LED status alerts with a mobile vitals and GPS companion app."
   },
   {
     "id": 6,
@@ -291,6 +97,6 @@
     "status": "Published",
     "image": "/images/projects/zoo.png",
     "link": "https://www.behance.net/gallery/178140831/UI-and-UX-Design-of-Dehradun-Zoo-(Malsi-Deer-Park)",
-    "mangaGallery": []
+    "description": "Concept wildlife sanctuary visitor guide with illustrated trail maps, AR wayfinding, and digital ticket booking."
   }
 ]

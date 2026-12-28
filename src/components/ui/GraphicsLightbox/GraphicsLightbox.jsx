@@ -21,10 +21,12 @@ export default function GraphicsLightbox({ project, onClose }) {
             ? [project.image]
             : [];
 
-    useEffect(() => {
+    const [prevProject, setPrevProject] = useState(project);
+    if (project !== prevProject) {
+        setPrevProject(project);
         if (project) setHasScrolledGallery(false);
         setZoomIndex(null);
-    }, [project]);
+    }
 
     useEffect(() => {
         if (!project && zoomIndex === null) return;

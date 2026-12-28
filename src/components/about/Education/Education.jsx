@@ -1,19 +1,12 @@
 "use client";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import styles from "./Education.module.css";
 import { GraduationCap, BookOpen, Calendar, MapPin } from "lucide-react";
-import educationDataRaw from "../../../data/education.json";
+import educationData from "../../../data/education.json";
 import { getOptimizedUrl } from "../../../lib/assetUrl";
 
 export default function Education() {
-    const [educationData, setEducationData] = useState([]);
-
-    useEffect(() => {
-        setEducationData(educationDataRaw);
-    }, []);
-
     return (
         <section className={styles.section}>
             <div className={styles.container}>

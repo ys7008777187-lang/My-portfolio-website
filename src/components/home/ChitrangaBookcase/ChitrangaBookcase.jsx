@@ -16,7 +16,7 @@ import { getOptimizedUrl } from "../../../lib/assetUrl";
 import styles from "./ChitrangaBookcase.module.css";
 
 const BOOK_CATEGORIES = [
-  { id: "all", label: "All Flipable Books" },
+  { id: "all", label: "All Interactive Books" },
   { id: "chitranga", label: "Chitranga Comics" },
   { id: "editorial", label: "Catalogues & Books" },
 ];
@@ -28,7 +28,7 @@ const chitrangaOrder = [
   "the-nexus-point-book",
 ];
 
-const allFlipableBooks = graphicsProjects
+const allInteractiveBooks = graphicsProjects
   .filter((item) => item.isCarouselBook && Array.isArray(item.images) && item.images.length > 0)
   .sort((a, b) => {
     const aIdx = chitrangaOrder.indexOf(a.id);
@@ -39,14 +39,14 @@ const allFlipableBooks = graphicsProjects
   });
 
 /**
- * Interactive Chitranga Comics & Flipable Books showcase ("6. CHITRANGA COMICS & BOOKS"):
+ * Interactive Chitranga Comics & Interactive Books showcase:
  * renders all Chitranga issues + editorial catalogues with filter tabs, a book
  * dropdown selector, cover shelf cards, and an inline 3D corner-flipping reader.
  */
-export default function ChitrangaBookcase({ sectionNumber = "6." }) {
+export default function ChitrangaBookcase({ sectionNumber = "" }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedBookId, setSelectedBookId] = useState(
-    allFlipableBooks[0]?.id || "are-we-free"
+    allInteractiveBooks[0]?.id || "are-we-free"
   );
   const [zoomState, setZoomState] = useState(null);
 
@@ -54,21 +54,21 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
 
   const filterCounts = useMemo(
     () => ({
-      all: allFlipableBooks.length,
-      chitranga: allFlipableBooks.filter((b) => b.category === "Chitranga Comics").length,
-      editorial: allFlipableBooks.filter((b) => b.category !== "Chitranga Comics").length,
+      all: allInteractiveBooks.length,
+      chitranga: allInteractiveBooks.filter((b) => b.category === "Chitranga Comics").length,
+      editorial: allInteractiveBooks.filter((b) => b.category !== "Chitranga Comics").length,
     }),
     []
   );
 
   const visibleBooks = useMemo(() => {
     if (activeFilter === "chitranga") {
-      return allFlipableBooks.filter((b) => b.category === "Chitranga Comics");
+      return allInteractiveBooks.filter((b) => b.category === "Chitranga Comics");
     }
     if (activeFilter === "editorial") {
-      return allFlipableBooks.filter((b) => b.category !== "Chitranga Comics");
+      return allInteractiveBooks.filter((b) => b.category !== "Chitranga Comics");
     }
-    return allFlipableBooks;
+    return allInteractiveBooks;
   }, [activeFilter]);
 
   const activeBookIndex = useMemo(() => {
@@ -76,7 +76,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
     return idx >= 0 ? idx : 0;
   }, [visibleBooks, selectedBookId]);
 
-  const activeBook = visibleBooks[activeBookIndex] || allFlipableBooks[0];
+  const activeBook = visibleBooks[activeBookIndex] || allInteractiveBooks[0];
 
   useEffect(() => {
     if (!zoomState) return;
@@ -107,10 +107,10 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
     setActiveFilter(filterId);
     const nextList =
       filterId === "chitranga"
-        ? allFlipableBooks.filter((b) => b.category === "Chitranga Comics")
+        ? allInteractiveBooks.filter((b) => b.category === "Chitranga Comics")
         : filterId === "editorial"
-          ? allFlipableBooks.filter((b) => b.category !== "Chitranga Comics")
-          : allFlipableBooks;
+          ? allInteractiveBooks.filter((b) => b.category !== "Chitranga Comics")
+          : allInteractiveBooks;
     if (nextList.length && !nextList.some((b) => b.id === selectedBookId)) {
       setSelectedBookId(nextList[0].id);
     }
@@ -140,8 +140,8 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
           <div className={styles.header}>
             <div className={styles.headerTop}>
               <div className={styles.headerTitleGroup}>
-                <span className={styles.sectionNumber}>{sectionNumber}</span>
-                <h2 className={styles.title}>CHITRANGA &amp; FLIPABLE BOOKS</h2>
+                {sectionNumber && <span className={styles.sectionNumber}>{sectionNumber}</span>}
+                <h2 className={styles.title}>CHITRANGA &amp; INTERACTIVE BOOKS</h2>
               </div>
 
               <Link href="/work/graphics" className={styles.viewAllBtn}>
@@ -160,7 +160,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
             <div
               className={styles.filterBar}
               role="tablist"
-              aria-label="Filter flipable books"
+              aria-label="Filter interactive books"
             >
               {BOOK_CATEGORIES.map((tab) => {
                 const isActive = activeFilter === tab.id;
@@ -189,7 +189,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
                 onChange={(e) =>
                   handleSelectBook(e.target.value, { scrollToReader: true })
                 }
-                aria-label="Choose a flipable book to read"
+                aria-label="Choose an interactive book to read"
               >
                 {visibleBooks.map((book) => (
                   <option key={book.id} value={book.id}>
@@ -201,7 +201,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
           </div>
 
           {/* ── Book Shelf Switcher Strip ── */}
-          <div className={styles.shelfGrid} role="list" aria-label="Flipable books shelf">
+          <div className={styles.shelfGrid} role="list" aria-label="Interactive books shelf">
             {visibleBooks.map((book, idx) => {
               const isSelected = book.id === activeBook.id;
               return (
@@ -256,7 +256,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
                   type="button"
                   className={styles.bookStepBtn}
                   onClick={() => stepBook(-1)}
-                  aria-label="Previous flipable book"
+                  aria-label="Previous interactive book"
                 >
                   <ChevronLeft size={16} />
                   <span>PREV BOOK</span>
@@ -268,7 +268,7 @@ export default function ChitrangaBookcase({ sectionNumber = "6." }) {
                   type="button"
                   className={styles.bookStepBtn}
                   onClick={() => stepBook(1)}
-                  aria-label="Next flipable book"
+                  aria-label="Next interactive book"
                 >
                   <span>NEXT BOOK</span>
                   <ChevronRight size={16} />

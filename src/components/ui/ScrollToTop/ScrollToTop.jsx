@@ -21,9 +21,10 @@ export default function ScrollToTop() {
     }, []);
 
     const scrollToTop = () => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
             top: 0,
-            behavior: "smooth",
+            behavior: reduced ? "auto" : "smooth",
         });
     };
 
@@ -38,6 +39,7 @@ export default function ScrollToTop() {
                     exit={{ opacity: 0, scale: 0.5 }}
                     whileTap={{ scale: 0.9 }}
                     aria-label="Scroll to top"
+                    data-print-hide="true"
                 >
                     <ArrowUp size={20} strokeWidth={3} />
                 </motion.button>

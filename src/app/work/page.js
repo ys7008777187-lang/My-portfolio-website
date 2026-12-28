@@ -219,7 +219,7 @@ export default function Work() {
                 >
                     <span>PORTFOLIO × YASH SRIVASTAVA</span>
                     <span className={styles.stripQuote}>Designing Experiences. Crafting Impact.</span>
-                    <span>© 2025</span>
+                    <span>© {new Date().getFullYear()}</span>
                 </motion.div>
             </div>
 

@@ -1,15 +1,21 @@
+import { canonicalUrl } from "../../lib/siteConfig";
+
 export const metadata = {
-    title: "Contact",
-    description: "Get in touch with Yash Srivastava for freelance UI/UX design projects, collaborations, consulting, or speaking opportunities. Based in Bangalore, India.",
-    openGraph: {
-        title: "Contact Yash Srivastava | UI/UX Designer",
-        description: "Get in touch for freelance projects, collaborations, or just to say hi.",
-    },
-    alternates: {
-        canonical: "https://yashsrivastava.design/contact",
-    },
+  title: "Contact Yash",
+  description:
+    "Have a role or project in mind? Reach out to Yash Srivastava for remote product design roles, Shopify B2B storefronts, or UX projects.",
+  openGraph: {
+    title: "Contact Yash Srivastava | Product Designer & Shopify Developer",
+    description:
+      "Reach out for international remote product design roles or Shopify and UX projects.",
+    url: canonicalUrl("/contact"),
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Contact Yash Srivastava" }],
+  },
+  alternates: {
+    canonical: canonicalUrl("/contact"),
+  },
 };
 
 export default function ContactLayout({ children }) {
-    return <>{children}</>;
+  return <>{children}</>;
 }

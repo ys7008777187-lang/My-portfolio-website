@@ -146,7 +146,9 @@ export default function AIShortFilmsTheater({ sectionNumber = "5." }) {
           <div className={styles.header}>
             <div className={styles.headerTop}>
               <div className={styles.headerTitleGroup}>
-                <span className={styles.sectionNumber}>{sectionNumber}</span>
+                {sectionNumber && (
+                  <span className={styles.sectionNumber}>{sectionNumber}</span>
+                )}
                 <h2 className={styles.title}>AI SHORT FILMS</h2>
               </div>
 

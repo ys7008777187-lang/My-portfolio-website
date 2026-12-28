@@ -1,63 +1,68 @@
 [
   {
     "id": 6,
-    "company": "GM Imports",
-    "role": "Shopify Developer, UI/UX Designer, QA/UX Tester & Marketing Manager",
-    "shortRole": "Shopify Dev, UI/UX & QA",
+    "company": "GM Imports Australia",
+    "role": "Shopify Developer, UI/UX & Graphic Designer, Social Media Manager, Digital Marketing & SEO",
+    "shortRole": "Shopify, UI/UX, Graphics & SEO",
     "duration": "Present",
     "location": "Australia (Remote)",
     "current": true,
     "type": "Remote",
-    "description": "Shopify Store Design & Development — Built and structured the B2B Shopify e-commerce platform (gmimportsgroup.com.au) across 384+ SKUs and 14 product categories\nB2B Flows (Credit App & Trade Account) — Designed and implemented Trade Account onboarding, Passwordless Trade Portal login, and digital Credit Application workflows\nQA & UX Testing — Conducted end-to-end functional QA, Excl. GST / quote-mode validation, mobile responsiveness checks, and conversion UX testing\nMarketing, Social & Creative — Leading digital campaigns, brand catalogues, product reels, and visual assets"
+    "description": "Designed, built and structured the B2B Shopify wholesale storefront (gmimportsgroup.com.au); historical launch snapshot covered 384+ SKUs across 14 categories\nDesigned and implemented online Trade Account onboarding, passwordless email-code Trade Portal login, and digital Credit Application workflows\nLed on-page SEO across collections and product listings (search-friendly URL structure, collection taxonomy, title tags, meta descriptions & image alt text)\nManaged @gmimportsau social media and digital marketing campaigns — producing promotional reels, trade announcements, seasonal ads & launch assets\nDesigned print and commercial graphics: chemical & cleaning product labels, hospitality menus, carton dielines, and the 97-page 2026 Product Catalogue\nConducted end-to-end functional QA, Excl. GST and quote-only product state checks, form validation, and mobile responsiveness testing"
   },
   {
     "id": 3,
-    "company": "Freelancer",
+    "company": "Freelance",
     "role": "UI/UX Designer",
+    "shortRole": "UI/UX Designer",
     "duration": "Aug 2024 – Present",
-    "location": "Remote (India/Global)",
+    "location": "Remote (India / Global)",
     "current": true,
     "type": "Freelance",
-    "description": "Built social media calendar and high-impact posts for The Park Bangalore\nCreated end-to-end brand identity for Aaduri — logo, portfolio site, marketing graphics\nLed UI/UX and branding for UK-based Resole.io — site architecture, responsive wireframes\nDesigned Frutos health-tracking app — 40+ high-fidelity screens and design system"
+    "description": "Built social media calendar and campaign posts for The Park Bangalore\nCreated brand identity, portfolio site, and marketing graphics for Aaduri\nDesigned UI/UX site architecture and responsive wireframes for UK-based Resole.io\nDesigned Frutos health-tracking app interface screens and component system"
   },
   {
     "id": 1,
     "company": "Lovely Professional University (LPU)",
     "role": "Assistant Professor",
+    "shortRole": "Assistant Professor",
     "duration": "Jan 2026 – Jun 2026",
     "location": "Punjab, India",
     "current": false,
     "type": "Full-time",
-    "description": "Guiding UI/UX design and related courses to undergraduate and postgraduate students\nMentoring students on design thinking, user research, and industry best practices\nContributing to curriculum development and academic research in the field of Human-Computer Interaction\nGuiding students on patent filing and intellectual property protection for their design innovations\nMentoring students on startup creation, product ideation, and entrepreneurship in the design space"
+    "description": "Taught UI/UX design and related courses to undergraduate and postgraduate students\nMentored students on design thinking, user research, and industry workflows\nContributed to curriculum development in Human-Computer Interaction\nGuided students on patent filing basics, startup ideation, and product design projects"
   },
   {
     "id": 2,
-    "company": "OpenDhi — Bhaiyaa (Super App)",
+    "company": "OpenDhi — Bhaiyaa (Super App) & ADT Solution",
     "role": "UI/UX Designer Intern",
+    "shortRole": "UI/UX Designer Intern",
     "duration": "Aug 2025 – Dec 2025",
     "location": "Hyderabad, India",
     "current": false,
-    "type": "Full-time",
-    "description": "Created micro-animations and branded loader animation (AE → Lottie/Rive) aligned to motion guidelines\nDesigned ADT website redesign fold-by-fold, including tax calculator and tax table optimization\nAuthored research document benchmarking global payroll/EOR competitors (Multiplier, Skuad)\nApplied RICE framework for prioritization; prepared design backlogs and sprint plans\nDelivered UI refinements across Food, Mart, Events, and Services modules\nStrengthened Figma design system (tokens, components, states) and improved developer handoff"
+    "type": "Internship",
+    "description": "Delivered UI refinements across Bhaiyaa's Food, Mart, Events, and Services modules\nStrengthened the Figma design system (tokens, components, states) and improved developer handoff\nCreated micro-animations and a branded loader animation (After Effects to Lottie/Rive) aligned to motion guidelines\nDesigned the ADT Solution website redesign fold-by-fold, including tax calculator and tax table layout optimization\nAuthored a competitor benchmark comparing global payroll/EOR platforms (Multiplier, Skuad)\nApplied the RICE framework for prioritization and prepared design backlogs and sprint plans"
   },
   {
     "id": 4,
     "company": "Myrik",
     "role": "UI/UX Designer Intern",
+    "shortRole": "UI/UX Designer Intern",
     "duration": "Apr 2024 – Jun 2024",
     "location": "Mumbai, Maharashtra",
     "current": false,
     "type": "Internship",
-    "description": "Conducted user research, wireframing, and prototyping for accessible digital experiences\nDesigned responsive interfaces and micro-interactions for web and mobile\nPerformed usability and A/B testing; refined designs based on feedback and analytics"
+    "description": "Conducted user research, wireframing, and prototyping for EV ride-hailing mobile flows\nDesigned responsive interfaces and micro-interactions for web and mobile experiences\nSupported usability and A/B testing; iterated on flows based on user feedback"
   },
   {
     "id": 5,
     "company": "CollegeDekho",
     "role": "UI/UX Designer Intern",
+    "shortRole": "UI/UX Designer Intern",
     "duration": "Jan 2024 – Apr 2024",
-    "location": "Delhi",
+    "location": "Delhi, India",
     "current": false,
     "type": "Internship",
-    "description": "Designed mobile app for native Hindi speakers to improve English pronunciation\nConducted user research to tailor features for IELTS aspirants and professionals\nCreated wireframes and interactive prototypes for intuitive learning experience"
+    "description": "Designed a mobile app concept for native Hindi speakers to practise English pronunciation\nConducted user research with IELTS aspirants and working professionals\nCreated wireframes and interactive prototypes for core learning flows"
   }
 ]

@@ -202,9 +202,9 @@ const projects = [
     name: "BHAIYAA SUPER APP",
     icon: Package,
     meta: "SUPER APP · PRODUCT SYSTEM · UX/UI",
-    role: "Lead Product Designer",
-    contribution: "System Architecture · UX Strategy · UI Design",
-    timeline: "10 Weeks",
+    role: "UI/UX Designer Intern (OpenDhi)",
+    contribution: "Module UI · Design System · Lottie/Rive Motion",
+    timeline: "Aug – Dec 2025",
     platform: "Multi-Platform Mobile",
     steps: [
       {
@@ -362,9 +362,9 @@ const projects = [
     name: "MYRIK EV MOBILITY",
     icon: Car,
     meta: "MOBILITY · UX RESEARCH · MOBILE",
-    role: "Product Designer & Researcher",
-    contribution: "User Research · Spatial UI · Interaction Design",
-    timeline: "8 Weeks",
+    role: "UI/UX Designer Intern",
+    contribution: "User Research · Wireframing · Prototyping",
+    timeline: "Apr – Jun 2024",
     platform: "Mobile App",
     steps: [
       {
@@ -449,7 +449,7 @@ const projects = [
         title: "RAPID DRIVER MATCHING",
         problem: "High ride-cancellation rates and endless searching screens cause user drop-offs.",
         solution: "Nearest-driver algorithmic clustering pairing EV drivers in seconds with 0 cancellation penalty within 2 minutes.",
-        description: "Fast nearest-driver dispatch algorithm reducing average wait times by 40%.",
+        description: "Fast nearest-driver dispatch flow designed to keep riders informed during matching.",
         features: [
           {
             icon: Zap,
@@ -468,7 +468,7 @@ const projects = [
           }
         ],
         tags: [
-          { icon: Zap, text: "40% Faster", color: "#FFCC00" },
+          { icon: Zap, text: "Fast Match", color: "#FFCC00" },
           { icon: Clock, text: "Live Radar", color: "#34C759" },
           { icon: Shield, text: "Zero Penalty", color: "#32ADE6" }
         ],

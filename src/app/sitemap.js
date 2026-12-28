@@ -1,49 +1,51 @@
-const SITE_URL = "https://yashsrivastava.design";
+import { canonicalUrl } from "../lib/siteConfig";
+import projects from "../data/projects.json";
+import posts from "../data/posts.json";
 
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  const routes = [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/work`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-  ];
-
-  // Add individual project pages
-  const projectIds = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const projectRoutes = projectIds.map((id) => ({
-    url: `${SITE_URL}/work/${id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.8,
+  const now = new Date();
+  const staticRoutes = [
+    { path: "/", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/product-designer", changeFrequency: "monthly", priority: 0.95 },
+    { path: "/shopify-developer", changeFrequency: "monthly", priority: 0.95 },
+    { path: "/resume", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/work", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/work/uiux", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/creative-studio", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/work/graphics", changeFrequency: "monthly", priority: 0.75 },
+    { path: "/work/video-edits", changeFrequency: "monthly", priority: 0.75 },
+    { path: "/blog", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/contact", changeFrequency: "yearly", priority: 0.8 },
+  ].map((item) => ({
+    url: canonicalUrl(item.path),
+    lastModified: now,
+    changeFrequency: item.changeFrequency,
+    priority: item.priority,
   }));
 
-  return [...routes, ...projectRoutes];
+  const projectRoutes = projects.map((project) => ({
+    url: canonicalUrl(`/work/${project.id}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: [10, 8, 2, 1].includes(project.id) ? 0.9 : 0.75,
+  }));
+
+  const mangaRoutes = projects.map((project) => ({
+    url: canonicalUrl(`/manga/${project.id}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.65,
+  }));
+
+  const blogRoutes = posts.map((post) => ({
+    url: canonicalUrl(`/blog/${post.id}`),
+    lastModified: now,
+    changeFrequency: "yearly",
+    priority: 0.65,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...mangaRoutes, ...blogRoutes];
 }

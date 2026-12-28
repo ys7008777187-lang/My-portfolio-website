@@ -17,7 +17,7 @@ const totalGraphicsCount = graphicsProjects.length;
 /**
  * Top 3 Graphics & Packaging comic showcase cards on the Home page.
  */
-export function FeaturedGraphics() {
+export function FeaturedGraphics({ sectionNumber = "" }) {
     const [selectedProject, setSelectedProject] = useState(null);
     const items = getFeaturedGraphics(3);
 
@@ -34,10 +34,12 @@ export function FeaturedGraphics() {
                     >
                         <div className={styles.headerTop}>
                             <div className={styles.headerTitleGroup}>
-                                <span className={styles.sectionNumber}>3.</span>
+                                {sectionNumber && (
+                                    <span className={styles.sectionNumber}>{sectionNumber}</span>
+                                )}
                                 <h2 className={styles.title}>GRAPHICS &amp; PACKAGING</h2>
                             </div>
-                            <Link href="/work/graphics" className={styles.viewAllBtn}>
+                            <Link href="/work/graphics/" className={styles.viewAllBtn}>
                                 <span>{`VIEW ALL GRAPHICS (${totalGraphicsCount})`}</span>
                                 <ArrowRight size={17} />
                             </Link>

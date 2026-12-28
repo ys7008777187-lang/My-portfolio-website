@@ -9,27 +9,27 @@ import { getOptimizedUrl } from "../../../lib/assetUrl";
 const stats = [
     { 
         value: "2+", 
-        label: "YEARS OF\nEXPERIENCE", 
+        label: "YEARS ACROSS\nDESIGN & DEV", 
         sfx: "⚡",
-        power: "POWER 01",
-        bottomIcon: "👊",
-        bottomText: "YEARS OF LEARNING.\nCRAFTING. EVOLVING."
+        power: "FACT 01",
+        bottomIcon: "🛠️",
+        bottomText: "INTERNSHIPS, TEACHING,\nFREELANCE & REMOTE."
     },
     { 
-        value: "30+", 
-        label: "PROJECTS\nCOMPLETED", 
-        sfx: "💥",
-        power: "POWER 02",
-        bottomIcon: "🪄",
-        bottomText: "IDEAS TURNED INTO\nREAL-WORLD IMPACT."
+        value: "4", 
+        label: "FEATURED CASE\nSTUDIES", 
+        sfx: "📄",
+        power: "FACT 02",
+        bottomIcon: "💻",
+        bottomText: "SHOPIFY B2B, SAAS,\nMOBILE & DASHBOARDS."
     },
     { 
-        value: "11", 
-        label: "HAPPY\nCLIENTS", 
-        sfx: "🔥",
-        power: "POWER 03",
-        bottomIcon: "🤝",
-        bottomText: "TRUSTED BY AMAZING\nPEOPLE & BRANDS."
+        value: "M.Des", 
+        label: "DIT UNIVERSITY\n2022 – 2024", 
+        sfx: "🎓",
+        power: "FACT 03",
+        bottomIcon: "📚",
+        bottomText: "HCI, UX RESEARCH &\nINTERACTION DESIGN."
     },
 ];
 
@@ -62,7 +62,7 @@ export default function Profile() {
                     <div className={styles.heroBg}>
                         <img
                             src={getOptimizedUrl(profile.image)}
-                            alt="Yash Srivastava - Comic Art Portrait"
+                            alt="Yash Srivastava — Illustrated Portrait"
                             style={{ 
                                 position: "absolute",
                                 inset: 0,

@@ -83,9 +83,6 @@ export const IMAGES = {
       "/images/artworks/Hoarding 2.jpg",
       "/images/artworks/Creative Post 1.jpg"
     ]
-  },
-  VIDEOS: {
-    ADT_PROMO: "/videos/adt-video.mp4"
   }
 };
 

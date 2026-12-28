@@ -1,15 +1,21 @@
+import { canonicalUrl } from "../../lib/siteConfig";
+
 export const metadata = {
-    title: "About Me",
-    description: "Learn about Yash Srivastava — a Product Designer, Shopify Developer, and QA/UX Tester with a background in HCI from DIT University, building B2B commerce, digital products, and AI visual storytelling.",
-    openGraph: {
-        title: "About Yash Srivastava | Product Designer & Shopify Developer",
-        description: "Learn about Yash Srivastava — a Product Designer, Shopify Developer, and QA/UX Tester building B2B e-commerce, design systems, and interactive digital experiences.",
-    },
-    alternates: {
-        canonical: "https://yashsrivastava.design/about",
-    },
+  title: "About",
+  description:
+    "About Yash Srivastava — Product Designer and Shopify Developer based in Bengaluru, India. Background across GM Imports Australia, OpenDhi, Myrik, CollegeDekho, and DIT University.",
+  openGraph: {
+    title: "About Yash Srivastava | Product Designer & Shopify Developer",
+    description:
+      "Background, experience timeline, design approach, and education of Yash Srivastava.",
+    url: canonicalUrl("/about"),
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Yash Srivastava" }],
+  },
+  alternates: {
+    canonical: canonicalUrl("/about"),
+  },
 };
 
 export default function AboutLayout({ children }) {
-    return <>{children}</>;
+  return <>{children}</>;
 }

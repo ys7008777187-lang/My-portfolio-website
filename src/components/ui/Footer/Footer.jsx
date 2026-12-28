@@ -1,106 +1,150 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { Linkedin, Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import BrandLogo from "../BrandLogo/BrandLogo";
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  INSTAGRAM_URL,
+  WHATSAPP_URL,
+} from "../../../lib/siteConfig";
+import { trackEvent } from "../../../lib/analytics";
 import styles from "./Footer.module.css";
-import { Linkedin, Instagram, Facebook, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
-import Logo from "../Logo/Logo";
 
-const footerLinks = {
-    navigation: [
-        { href: "/", label: "Home" },
-        { href: "/work", label: "Work" },
-        { href: "/about", label: "About" },
-        { href: "/blog", label: "Blog" },
-        { href: "/contact", label: "Contact" },
-    ],
-    social: [
-        { href: "https://www.linkedin.com/in/yashsrivastavaa035/", label: "LinkedIn", icon: Linkedin },
-        { href: "https://www.instagram.com/chitranga420/", label: "Instagram", icon: Instagram },
-        { href: "mailto:yashsrivastava7008@gmail.com", label: "Gmail", icon: Mail },
-        { href: "https://wa.me/917008777187", label: "WhatsApp", icon: MessageCircle },
-    ]
-};
+const navigationLinks = [
+  { href: "/", label: "Home" },
+  { href: "/work/", label: "Work" },
+  { href: "/about/", label: "About" },
+  { href: "/creative-studio/", label: "Creative Studio" },
+  { href: "/resume/", label: "Résumé" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const audienceLinks = [
+  { href: "/product-designer/", label: "For Recruiters" },
+  { href: "/shopify-developer/", label: "For Shopify Clients" },
+  { href: "/work/uiux/", label: "All UI/UX Case Studies" },
+  { href: "/work/graphics/", label: "Graphics & Packaging" },
+  { href: "/work/video-edits/", label: "Video Edits & Reels" },
+];
 
 export default function Footer() {
-    const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
 
-    return (
-        <footer className={styles.footer}>
-            <div className={styles.container}>
-                {/* Top Section */}
-                <div className={styles.top}>
-                    <div className={styles.brand}>
-                        <Link href="/" className={styles.logo}>
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <Logo size={32} disableLink hideText />
-                            </motion.div>
-                            <span className={styles.logoText}>Yash Srivastava</span>
-                        </Link>
-                        <p className={styles.tagline}>
-                            Product Designer · UX · Interaction
-                        </p>
-                    </div>
+  return (
+    <footer className={styles.footer} data-print-hide="true">
+      <div className={styles.container}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo}>
+              <BrandLogo size={44} wordmark="Yash Srivastava" />
+            </Link>
+            <p className={styles.tagline}>
+              Product Designer for B2B SaaS &amp; eCommerce
+            </p>
+            <p className={styles.location}>
+              Bengaluru, India · Open to remote roles and selected freelance projects
+            </p>
+          </div>
 
-                    <div className={styles.linksGrid}>
-                        <div className={styles.linkColumn}>
-                            <h4 className={styles.columnTitle}>Navigation</h4>
-                            <ul className={styles.linkList}>
-                                {footerLinks.navigation.map(link => (
-                                    <li key={link.href}>
-                                        <Link href={link.href} className={styles.link}>
-                                            {link.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className={styles.linkColumn}>
-                            <h4 className={styles.columnTitle}>Connect</h4>
-                            <ul className={styles.linkList}>
-                                {footerLinks.social.map(link => (
-                                    <li key={link.href}>
-                                        <a
-                                            href={link.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={styles.socialLink}
-                                            aria-label={link.label}
-                                        >
-                                            <link.icon size={16} />
-                                            <span>{link.label}</span>
-                                            <ArrowUpRight size={12} className={styles.externalIcon} />
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className={styles.linkColumn}>
-                            <h4 className={styles.columnTitle}>Get in Touch</h4>
-                            <a href="mailto:Yashsrivastava7008@gmail.com" className={styles.emailLink}>
-                                <Mail size={16} />
-                                <span>Yashsrivastava7008@gmail.com</span>
-                            </a>
-                            <p className={styles.location}>Bangalore, India</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Bottom Section */}
-                <div className={styles.bottom}>
-                    <p className={styles.copyright}>
-                        © {currentYear} Yash Srivastava. All rights reserved.
-                    </p>
-                    <p className={styles.credits}>
-                        Designed & Built with <span className={styles.heart}>♥</span> using Next.js
-                    </p>
-                </div>
+          <div className={styles.linksGrid}>
+            <div className={styles.linkColumn}>
+              <h3 className={styles.columnTitle}>Navigation</h3>
+              <ul className={styles.linkList}>
+                {navigationLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={styles.link}
+                      onClick={() => {
+                        if (link.href === "/resume/") trackEvent("resume_view");
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-        </footer>
-    );
+
+            <div className={styles.linkColumn}>
+              <h3 className={styles.columnTitle}>Explore</h3>
+              <ul className={styles.linkList}>
+                {audienceLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={styles.link}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.linkColumn}>
+              <h3 className={styles.columnTitle}>Connect</h3>
+              <ul className={styles.linkList}>
+                <li>
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                    onClick={() => trackEvent("linkedin_click", { destination: "footer" })}
+                  >
+                    <Linkedin size={16} aria-hidden="true" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={13} className={styles.externalIcon} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                  >
+                    <Instagram size={16} aria-hidden="true" />
+                    <span>Instagram (@chitranga420)</span>
+                    <ArrowUpRight size={13} className={styles.externalIcon} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                  >
+                    <MessageCircle size={16} aria-hidden="true" />
+                    <span>WhatsApp</span>
+                    <ArrowUpRight size={13} className={styles.externalIcon} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className={styles.emailLink}
+                    onClick={() => trackEvent("email_click", { destination: "footer" })}
+                  >
+                    <Mail size={16} aria-hidden="true" />
+                    <span>{CONTACT_EMAIL}</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>
+            © {currentYear} Yash Srivastava. All rights reserved.
+          </p>
+          <p className={styles.credits}>
+            Built with Next.js
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 }

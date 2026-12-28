@@ -1,8 +1,12 @@
 /**
- * Enriched presentation & preview data for Home Section 2 ("UI/UX Case Studies")
- * backed strictly by assets and copy from src/data/projects.json and
- * src/components/work/*CaseStudy.jsx.
+ * Single source of truth for featured projects on the Home page,
+ * /product-designer/, /shopify-developer/, and /work/uiux/.
+ *
+ * Every role, status, and scope claim is aligned with src/data/experience.json
+ * and verified workspace records.
  */
+
+export const SELECTED_HOME_PROJECT_IDS = [10, 8, 2, 1];
 
 export const uiuxFilterTabs = [
   { id: "all", label: "All Projects" },
@@ -15,385 +19,278 @@ export const featuredProjectMeta = {
   10: {
     group: "saas",
     isFlagship: true,
-    categoryLabel: "SHOPIFY B2B · UX & QA",
-    role: "Shopify Developer, UI/UX Designer & QA Tester",
+    categoryLabel: "SHOPIFY B2B · LIVE CLIENT WORK",
+    statusBadge: "Shipped · Remote Client",
+    headline: "Bringing wholesale ordering and trade applications online",
+    role: "Shopify Dev, UI/UX & Graphic Designer, Social Media & SEO (Remote)",
+    contribution: "Storefront build, Excl. GST & quote-mode UX, Trade & Credit flows, SEO, @gmimportsau social reels, digital marketing & packaging/catalogue graphics",
+    problem: "Wholesale buyers needed clear carton pricing, quote-on-request SKUs, and online Trade Account and credit applications instead of manual PDF/email onboarding.",
     domain: "gmimportsgroup.com.au",
     liveUrl: "https://gmimportsgroup.com.au/",
-    liveLabel: "LIVE SHOPIFY STORE",
+    tradeUrl: "https://gmimportsgroup.com.au/pages/open-trade-account",
+    creditUrl: "https://gmimportsgroup.com.au/pages/credit-application",
+    liveLabel: "Visit live store",
     accentColor: "#95BF47",
     backdrop: "linear-gradient(145deg, #0b1628 0%, #152b48 100%)",
     visualMode: "browser",
+    cardScreenshot: "/images/gm-imports-web/home-hero.png",
+    cardAlt: "GM Imports Australia Shopify wholesale storefront hero with Excl. GST bar and trade CTA",
     summary:
-      "End-to-end B2B Shopify store designed, developed, and UX/QA-tested for GM Imports Australia — 384+ SKUs across 14 categories with Trade Account onboarding and digital Credit Application.",
+      "I built a Shopify storefront where wholesale buyers can order by the carton, request a quote or apply for a trade account.",
     challenge:
-      "Australian hospitality buyers needed instant Excl. GST bulk pricing, quote-on-request SKUs, structured Trade Account registration, and paperless commercial Credit Applications without PDF friction.",
+      "Australian hospitality buyers needed upfront Excl. GST carton pricing, quote-on-request SKUs, structured Trade Account registration, and paperless credit applications without PDF back-and-forth.",
     solution:
-      "Engineered a high-trust Shopify B2B storefront with drawer filtering across 384 SKUs, split direct-buy vs Request-a-Quote PDPs, a 3-step Trade Account funnel + OTP Portal, and full Credit Application QA.",
-    highlights: ["Shopify B2B Dev", "Credit App & Trade", "UX & QA Testing"],
+      "Built a B2B Shopify storefront with slide-out availability and price filters, split priced vs Request-a-Quote product pages, a 3-step ABN Trade Account flow with OTP portal login, and a structured digital Credit Application.",
+    highlights: ["Shopify B2B", "SEO & Digital Marketing", "Graphics & Social Media"],
     slides: [
-      {
-        label: "Shopify Storefront Hero & Excl. GST Navigation",
-        src: "/images/gm-imports-web/home-hero.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Category Carousel · Sugarcane, Kraft & Bags",
-        src: "/images/gm-imports-web/home-categories.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "384-SKU Bulk Catalog Grid (Carton & Pack Units)",
-        src: "/images/gm-imports-web/catalog-grid.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Slide-Out Filter Drawer (Stock & Price Range)",
-        src: "/images/gm-imports-web/catalog-filters.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Priced B2B Product Page ($94.05 Excl. GST)",
-        src: "/images/gm-imports-web/product-priced.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Quote-Only Product Flow (Price on Request)",
-        src: "/images/gm-imports-web/product-quote.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Credit Application · Business, ABN & Limit Request",
-        src: "/images/gm-imports-web/credit-application-top.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Credit Application · Director, Trade Refs & Terms",
-        src: "/images/gm-imports-web/credit-application-refs.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Open Trade Account · 3-Step ABN Onboarding",
-        src: "/images/gm-imports-web/trade-account-flow.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Passwordless Trade Portal · 6-Digit Email Code",
-        src: "/images/gm-imports-web/trade-portal-login.png",
-        objectPosition: "top center",
-      },
+      { label: "Storefront Hero & Excl. GST Header", src: "/images/gm-imports-web/home-hero.png", objectPosition: "top center" },
+      { label: "Category Carousel", src: "/images/gm-imports-web/home-categories.png", objectPosition: "top center" },
+      { label: "Wholesale Catalog Grid", src: "/images/gm-imports-web/catalog-grid.png", objectPosition: "top center" },
+      { label: "Filter Drawer (384 In-Stock Snapshot)", src: "/images/gm-imports-web/catalog-filters.png", objectPosition: "top center" },
+      { label: "Priced Product Page (Excl. GST)", src: "/images/gm-imports-web/product-priced.png", objectPosition: "top center" },
+      { label: "Quote-Only Product Flow", src: "/images/gm-imports-web/product-quote.png", objectPosition: "top center" },
+      { label: "Digital Credit Application", src: "/images/gm-imports-web/credit-application-top.png", objectPosition: "top center" },
+      { label: "Directors & Trade References", src: "/images/gm-imports-web/credit-application-refs.png", objectPosition: "top center" },
+      { label: "3-Step Trade Account Flow", src: "/images/gm-imports-web/trade-account-flow.png", objectPosition: "top center" },
+      { label: "Passwordless Trade Portal Login", src: "/images/gm-imports-web/trade-portal-login.png", objectPosition: "top center" },
     ],
   },
   8: {
     group: "saas",
     isFlagship: true,
-    categoryLabel: "UX CASE STUDY",
-    role: "Product Designer · Mobile + Web SaaS",
-    domain: "campusbites.app",
+    categoryLabel: "PRODUCT DESIGN · PROTOTYPE",
+    statusBadge: "Case Study · Prototype",
+    headline: "Coordinating student orders, kitchen queues and pickups",
+    role: "Product Designer (Student App, Store & Admin Dashboards)",
+    contribution: "End-to-end UX flows, live kitchen queue board, menu stock toggles, OTP pickup & admin console",
+    problem: "Peak campus lunch rushes created crowded counters, manual order shout-outs, and abandoned unpaid tickets across student food courts.",
+    domain: "campus-bites-case-study",
     accentColor: "#FF7A00",
     backdrop: "linear-gradient(145deg, #121826 0%, #1c2436 100%)",
     visualMode: "browser",
+    cardScreenshot: "/images/campusbites/Store Dashboard.png",
+    cardAlt: "Campus Bites store dashboard showing live order queue, prep times, and revenue metrics",
     summary:
-      "Real-time campus food ordering ecosystem eliminating counter crowds and wait times across student, vendor & admin dashboards.",
+      "A multi-role campus food ordering system connecting students, food court kitchens and campus administrators through prepaid orders, live status queues and OTP pickup tokens.",
     challenge:
       "Peak canteen rush hours caused long counter queues, uncoordinated order tracking, and manual stock mistakes for food court vendors.",
     solution:
-      "Designed a live order Kanban workflow, instant out-of-stock menu toggles, digital token alerts, and real-time store analytics.",
-    highlights: ["Queue Elimination", "Live Kanban", "Store & Admin SaaS"],
+      "Designed a live order Kanban workflow, instant out-of-stock menu toggles, digital token alerts, and real-time store analytics — plus failure-state handling for payment drops and mid-rush closures.",
+    highlights: ["Multi-Role SaaS", "Kitchen Kanban", "OTP Pickup"],
     slides: [
-      {
-        label: "Store Dashboard · Live Revenue & Orders",
-        src: "/images/campusbites/Store Dashboard.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Dark Portal Sign-In",
-        src: "/images/campusbites/Admin & Store Login.png",
-        objectPosition: "center center",
-      },
-      {
-        label: "Live Order Queue Manager",
-        src: "/images/campusbites/Store Order.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Instant Menu Availability Toggle",
-        src: "/images/campusbites/Menu Store Dashboard.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Revenue Trends & Peak Hours Heatmap",
-        src: "/images/campusbites/Analytics Store Dashboard.png",
-        objectPosition: "top center",
-      },
-      {
-        label: "Multi-Store Admin Overview",
-        src: "/images/campusbites/Admin Dashboard.png",
-        objectPosition: "top center",
-      },
+      { label: "Store Dashboard", src: "/images/campusbites/Store Dashboard.png", objectPosition: "top center" },
+      { label: "Live Order Queue", src: "/images/campusbites/Store Order.png", objectPosition: "top center" },
+      { label: "Menu Availability Toggle", src: "/images/campusbites/Menu Store Dashboard.png", objectPosition: "top center" },
+      { label: "Store Analytics", src: "/images/campusbites/Analytics Store Dashboard.png", objectPosition: "top center" },
+      { label: "Admin Console", src: "/images/campusbites/Admin Dashboard.png", objectPosition: "top center" },
     ],
   },
   2: {
     group: "mobile",
     isFlagship: true,
-    categoryLabel: "UX CASE STUDY",
-    role: "Product Designer · Android Mobility App",
+    categoryLabel: "MOBILE UX · INTERNSHIP",
+    statusBadge: "Internship · Apr–Jun 2024",
+    headline: "Helping first-time riders see fares before booking",
+    role: "UI/UX Designer Intern (Apr 2024 – Jun 2024)",
+    contribution: "User research, wireframing, prototyping, responsive UI, usability testing & pre-permission flow",
+    problem: "First-time commuters in smaller Indian towns struggled with unfamiliar ride-hailing maps, unclear location permissions, and uncertainty around fares before booking.",
     domain: "Myrik EV",
     accentColor: "#FF3B5C",
     backdrop: "linear-gradient(145deg, #111827 0%, #1d2638 100%)",
     visualMode: "phones",
+    cardScreenshot: "/images/myrik/screens/booking.png",
+    cardAlt: "Myrik mobile booking screen displaying shared and private EV ride options with upfront fares",
     summary:
-      "End-to-end EV ride-hailing and hyperlocal parcel delivery app designed for first-time commuters across Tier 2–4 Bharat towns.",
+      "Mobile EV ride-hailing and local parcel delivery flows designed during my UI/UX internship at Myrik — focused on clear upfront fares, phone-only login, and context before location prompts.",
     challenge:
-      "First-time riders in smaller cities struggled with unfamiliar map-first booking apps, opaque pricing, and unmetered transport.",
+      "First-time riders hesitated at uncontextualised permission prompts and dense fare tables while relying on informal, unmetered transport.",
     solution:
-      "Created familiar card-based booking (Shared vs. Private), coin-based loyalty transparency, live driver tracking, and shared-fleet parcel delivery.",
-    highlights: ["Tier 2–4 Mobility", "Shared vs Private", "Ride + Parcel Fleet"],
+      "Created a guided pre-permission screen, card-based booking comparing Shared vs Private options upfront, clear driver matching states, and a companion parcel flow.",
+    highlights: ["Internship", "Mobile Flows", "Usability Testing"],
     slides: [
-      {
-        label: "Home Map & Fare Clarity",
-        src: "/images/myrik/screens/home.png",
-        secondarySrc: "/images/myrik/screens/booking.png",
-      },
-      {
-        label: "Live Match & Driver Tracking",
-        src: "/images/myrik/screens/searching.png",
-        secondarySrc: "/images/myrik/screens/tracking.png",
-      },
-      {
-        label: "Hyperlocal Parcel Delivery",
-        src: "/images/myrik/screens/delivery_welcome.png",
-        secondarySrc: "/images/myrik/screens/delivery_tracking.png",
-      },
+      { label: "Home & Booking Clarity", src: "/images/myrik/screens/home.png", secondarySrc: "/images/myrik/screens/booking.png" },
+      { label: "Live Match & Tracking", src: "/images/myrik/screens/searching.png", secondarySrc: "/images/myrik/screens/tracking.png" },
+      { label: "Local Parcel Delivery", src: "/images/myrik/screens/delivery_welcome.png", secondarySrc: "/images/myrik/screens/delivery_tracking.png" },
     ],
   },
   1: {
     group: "saas",
     isFlagship: true,
-    categoryLabel: "UI/UX & CRO",
-    role: "Lead UX & CRO Expert · B2B SaaS",
-    domain: "adtsolution.com",
+    categoryLabel: "B2B SAAS · INTERNSHIP REDESIGN",
+    statusBadge: "Internship · Redesign Proposal",
+    headline: "Making payroll services easier to compare before a demo",
+    role: "UI/UX Designer Intern · OpenDhi (Aug 2025 – Dec 2025)",
+    contribution: "Fold-by-fold website redesign, tax calculator & table layout, competitor benchmark (Multiplier, Skuad), RICE backlog",
+    problem: "HR and finance buyers had to wade through dense text walls and competing CTAs without clear product visuals or scannable service comparisons before booking a demo.",
+    domain: "ADT Solution",
     accentColor: "#F59E0B",
     backdrop: "linear-gradient(145deg, #161822 0%, #24201c 100%)",
     visualMode: "browser",
+    cardScreenshot: "/images/ADT/Payroll.jpg",
+    cardAlt: "ADT Solution global payroll comparison and website redesign preview",
     summary:
-      "Landing page UX & conversion optimization turning dense global HR, EOR & payroll copy into an outcome-driven B2B funnel.",
+      "Fold-by-fold B2B SaaS website redesign created during my OpenDhi internship — restructuring Global Payroll, EOR, Immigration, pricing tables, and demo CTAs after benchmarking Multiplier and Skuad.",
     challenge:
-      "Directors of HR bounced within 10 seconds due to dense copy blocks, scattered CTAs, and missing product visibility.",
+      "Prospective B2B buyers couldn't quickly verify product scope, compliance coverage, or service differences across dense text-heavy pages.",
     solution:
-      "Reframed the storefront around clear outcome hierarchy, scannable Payroll/EOR/Immigration UI previews, and decisive Book-a-Demo flows.",
-    highlights: ["CRO Funnel Strategy", "Global Payroll UI", "50+ Countries UX"],
+      "Re-architected navigation by solution, paired benefit copy with interface previews for Payroll/EOR/Immigration, restructured pricing & tax tables, and prioritized a clear demo path.",
+    highlights: ["B2B SaaS", "Competitor Audit", "Pricing & Tax Tables"],
     slides: [
-      {
-        label: "Homepage Hero & Trust Proof",
-        src: "/images/ADT/Home.jpg",
-        objectPosition: "top center",
-      },
-      {
-        label: "Global Payroll Engine Showcase",
-        src: "/images/ADT/Payroll.jpg",
-        objectPosition: "top center",
-      },
-      {
-        label: "Employer of Record (48h Hiring)",
-        src: "/images/ADT/EOR.jpg",
-        objectPosition: "top center",
-      },
-      {
-        label: "End-to-End Immigration Flow",
-        src: "/images/ADT/Immigration.jpg",
-        objectPosition: "top center",
-      },
-      {
-        label: "Outcome-Driven Pricing Tables",
-        src: "/images/ADT/Pricing.jpg",
-        objectPosition: "top center",
-      },
-    ],
-  },
-  7: {
-    group: "mobile",
-    isFlagship: true,
-    categoryLabel: "MOBILE APP",
-    role: "Product Designer · Android & iOS",
-    domain: "WORQ Social",
-    accentColor: "#6C8CFF",
-    backdrop: "linear-gradient(145deg, #13152a 0%, #1d2142 100%)",
-    visualMode: "phones",
-    summary:
-      "Social freelance network uniting visual project feeds, verified creator networking, smart scheduling & an in-app fintech wallet.",
-    challenge:
-      "Freelancers juggled separate platforms for showcasing work, networking, booking clients, and managing milestone payouts.",
-    solution:
-      "Built a single mobile loop connecting Discover -> Connect -> Hire -> Get Paid with story-led creator discovery and transparent escrow.",
-    highlights: ["Social Marketplace", "Creator Profiles", "In-App Wallet"],
-    slides: [
-      {
-        label: "Discovery Feed & Creator Network",
-        src: "/images/worq/Feed_or_Landing_screen.jpeg",
-        secondarySrc: "/images/worq/Networking_profiles_.jpeg",
-      },
-      {
-        label: "Fintech Wallet & Booking Flow",
-        src: "/images/worq/Wallet.jpeg",
-        secondarySrc: "/images/worq/Schedule_Booking.jpeg",
-      },
+      { label: "Homepage Hero Redesign", src: "/images/ADT/Home.jpg", objectPosition: "top center" },
+      { label: "Global Payroll View", src: "/images/ADT/Payroll.jpg", objectPosition: "top center" },
+      { label: "Employer of Record View", src: "/images/ADT/EOR.jpg", objectPosition: "top center" },
+      { label: "Immigration Flow", src: "/images/ADT/Immigration.jpg", objectPosition: "top center" },
+      { label: "Pricing & Tax Table Redesign", src: "/images/ADT/Pricing.jpg", objectPosition: "top center" },
     ],
   },
   3: {
     group: "mobile",
-    isFlagship: true,
-    categoryLabel: "SUPER APP",
-    role: "Lead Product Designer · Consumer App",
+    isFlagship: false,
+    categoryLabel: "SUPER APP · INTERNSHIP",
+    statusBadge: "Internship · Aug–Dec 2025",
+    headline: "Refining Food, Mart, Events and Services flows with a stronger design system",
+    role: "UI/UX Designer Intern · OpenDhi (Aug 2025 – Dec 2025)",
+    contribution: "UI refinements across Food, Mart, Events & Services; Figma tokens/components; AE → Lottie/Rive loader & micro-animations",
+    problem: "Multiple hyperlocal service modules needed cohesive UI states, clearer navigation buckets, and smoother developer handoff across a single Figma system.",
     domain: "Bhaiyaa App",
     accentColor: "#F97316",
     backdrop: "linear-gradient(145deg, #1d1712 0%, #2b2116 100%)",
     visualMode: "poster",
+    cardScreenshot: "/images/projects/bhaiyaa.png",
+    cardAlt: "Bhaiyaa Super App screens across Food, Mart, Events and Services modules",
     summary:
-      "High-trust hyperlocal buyer super app integrating groceries, food delivery, local rides & wholesale ordering for Tier 2–3 India.",
+      "UI refinements, Figma design system improvements (tokens, components, states), and branded Lottie/Rive motion assets delivered during my OpenDhi internship.",
     challenge:
-      "Regional buyers hesitated on metro-centric apps due to checkout anxiety and lack of transparent local store discovery.",
+      "Scaling consistent visual patterns and handoff states across Food, Mart, Events, and Services modules.",
     solution:
-      "Designed warm neighborhood store cards, one-tap Retail/Wholesale mode switching, and clear upfront savings badges.",
-    highlights: ["Retail + Wholesale", "Hyperlocal Trust", "4-Month E2E UX"],
+      "Tightened component states and tokens in Figma, refined key screens, and created lightweight motion assets aligned with product guidelines.",
+    highlights: ["Design System", "Lottie / Rive", "Module UI"],
     slides: [
-      {
-        label: "Bhaiyaa Multi-Service Hub Overview",
-        src: "/images/projects/bhaiyaa.png",
-        objectPosition: "center 65%",
-      },
-      {
-        label: "Local Healthcare & Essentials",
-        src: "/images/bhaiyaa/new_screen_1.jpg",
-        secondarySrc: "/images/bhaiyaa/new_screen_3.jpg",
-        mode: "phones",
-      },
+      { label: "Bhaiyaa Multi-Service Overview", src: "/images/projects/bhaiyaa.png", objectPosition: "center 65%" },
+      { label: "Refined App Screens", src: "/images/bhaiyaa/new_screen_1.jpg", secondarySrc: "/images/bhaiyaa/new_screen_3.jpg", mode: "phones" },
+    ],
+  },
+  7: {
+    group: "mobile",
+    isFlagship: false,
+    categoryLabel: "MOBILE APP · CONCEPT",
+    statusBadge: "Concept · Case Study",
+    headline: "Combining freelance discovery, scheduling and wallet flows",
+    role: "Product Designer (Concept Project)",
+    contribution: "Information architecture, user journeys, swipe discovery, booking & escrow-style wallet screens",
+    problem: "Freelancers often split portfolio display, client messaging, scheduling, and payment tracking across several unrelated tools.",
+    domain: "WORQ Concept",
+    accentColor: "#6C8CFF",
+    backdrop: "linear-gradient(145deg, #13152a 0%, #1d2142 100%)",
+    visualMode: "phones",
+    cardScreenshot: "/images/worq/Feed_or_Landing_screen.jpeg",
+    cardAlt: "WORQ concept mobile app discovery feed and networking screens",
+    summary:
+      "Concept social freelance marketplace uniting visual project feeds, creator profiles, calendar booking, and a milestone wallet.",
+    challenge:
+      "Design a single mobile loop connecting discovery, hiring, and payout transparency.",
+    solution:
+      "Mapped 10 core modules spanning onboarding, feed, swipe networking, chat, booking, and wallet states.",
+    highlights: ["Concept", "IA & Flows", "Mobile UI"],
+    slides: [
+      { label: "Discovery Feed & Networking", src: "/images/worq/Feed_or_Landing_screen.jpeg", secondarySrc: "/images/worq/Networking_profiles_.jpeg" },
+      { label: "Wallet & Booking Flow", src: "/images/worq/Wallet.jpeg", secondarySrc: "/images/worq/Schedule_Booking.jpeg" },
     ],
   },
   9: {
     group: "saas",
-    isFlagship: true,
-    categoryLabel: "WEB REDESIGN",
-    role: "Product & UI Designer · SaaS + System",
-    domain: "basecamp.com/redesign",
+    isFlagship: false,
+    categoryLabel: "WEB REDESIGN · ASSIGNMENT",
+    statusBadge: "Assignment · Live Prototype",
+    headline: "Turning a text-heavy SaaS homepage into interactive product previews",
+    role: "UI/UX Designer & Frontend Developer (Assignment)",
+    contribution: "Homepage redesign, React/Vite prototype, live design system page, WCAG contrast checks",
+    problem: "The original marketing layout relied on heavy copy blocks that made it harder to scan what the workspace product actually looks like.",
+    domain: "basecamp-redesign",
     accentColor: "#34C759",
     backdrop: "linear-gradient(145deg, #12171b 0%, #1a242c 100%)",
     visualMode: "browser",
+    cardScreenshot: "/images/basecamp/hero.webp",
+    cardAlt: "Basecamp homepage redesign live React prototype screenshot",
     liveUrl: "https://melodic-mousse-f64c4a.netlify.app/",
+    liveLabel: "Open live prototype",
     summary:
-      "Dark-mode SaaS homepage & modular design system reimagining team message boards, schedules, to-dos & real-time Campfire chat.",
+      "UI/UX design assignment for Envizn Labs — a live React prototype reimagining Basecamp's homepage with a bento feature grid, interactive previews, and a documented design system.",
     challenge:
-      "Basecamp's legacy marketing page relied on heavy prose rather than showing live product value to modern remote teams.",
+      "Modernize a text-heavy SaaS homepage while keeping readability and accessibility clear.",
     solution:
-      "Crafted a scannable interactive product overview backed by a documented design system and deployed live prototype.",
-    highlights: ["Live Prototype", "Design System", "Dark Workspace UI"],
+      "Built an interactive React + Vite prototype with animated feature mockups and a standalone design system page verifying WCAG AA/AAA text contrast.",
+    highlights: ["Live Prototype", "Design System", "WCAG Checked"],
     slides: [
-      {
-        label: "Redesigned Workspace Overview",
-        src: "/images/basecamp/hero.webp",
-        objectPosition: "top center",
-      },
-      {
-        label: "Real-Time Campfire Chat Module",
-        src: "/images/basecamp/feature-campfire-chat.png",
-        objectPosition: "center center",
-      },
-      {
-        label: "Async Message Board",
-        src: "/images/basecamp/feature-message-board.png",
-        objectPosition: "center center",
-      },
-      {
-        label: "Team Schedule & Milestones",
-        src: "/images/basecamp/feature-schedule.png",
-        objectPosition: "center center",
-      },
-      {
-        label: "Structured To-Do Tracking",
-        src: "/images/basecamp/feature-todo-list.png",
-        objectPosition: "center center",
-      },
+      { label: "Redesigned Hero Overview", src: "/images/basecamp/hero.webp", objectPosition: "top center" },
+      { label: "Campfire Chat Module", src: "/images/basecamp/feature-campfire-chat.png", objectPosition: "center center" },
+      { label: "Message Board", src: "/images/basecamp/feature-message-board.png", objectPosition: "center center" },
     ],
   },
   4: {
     group: "concepts",
     isFlagship: false,
-    categoryLabel: "PRODUCT DESIGN",
-    role: "Product & App Designer · Hardware UI",
+    categoryLabel: "PRODUCT CONCEPT",
+    statusBadge: "Concept · Behance",
+    headline: "Smart guitar onboard touchscreen & companion app",
+    role: "Product & UI Designer (Concept)",
+    contribution: "Hardware UI layout, mobile tuner/pedal companion screens",
+    problem: "Performing guitarists carry bulky pedalboards and separate tuners to tweak tones on stage.",
     domain: "behance.net",
     accentColor: "#A855F7",
     backdrop: "linear-gradient(145deg, #161024 0%, #24183a 100%)",
     visualMode: "poster",
+    cardScreenshot: "/images/projects/guitar.png",
+    cardAlt: "Futuristic smart guitar concept and companion mobile app",
     summary:
-      "Carbon-fiber smart guitar concept with an integrated onboard touchscreen and mobile companion app for live tuning, pedals & EQ.",
-    challenge:
-      "Performing guitarists depend on bulky floor pedalboards and separate tuners to dial in tones on stage.",
-    solution:
-      "Integrated a flush neck/body touch deck synced with an OLED dark-mode iOS app for instant tuning, virtual pedals & equalizer presets.",
-    highlights: ["Smart Instrument", "iOS Audio App", "Onboard Touch UI"],
-    slides: [
-      {
-        label: "Apex Smart Guitar & Companion App",
-        src: "/images/projects/guitar.png",
-        objectPosition: "center center",
-      },
-    ],
+      "Carbon-fiber smart guitar concept with an integrated touch surface and mobile companion app for tuning, pedals, and EQ presets.",
+    highlights: ["Concept", "Hardware UI", "Mobile App"],
+    slides: [{ label: "Smart Guitar Concept", src: "/images/projects/guitar.png", objectPosition: "center center" }],
   },
   5: {
     group: "concepts",
     isFlagship: false,
-    categoryLabel: "WEARABLE IOT",
-    role: "Product & UI Designer · Pet Health",
+    categoryLabel: "IOT CONCEPT",
+    statusBadge: "Concept · Behance",
+    headline: "Connected pet collar & health monitoring companion app",
+    role: "Product & UI Designer (Concept)",
+    contribution: "Collar alert concept, GPS safe-zone & vitals timeline UI",
+    problem: "Pet owners have limited real-time visibility into activity drops and walk location.",
     domain: "behance.net",
     accentColor: "#32ADE6",
     backdrop: "linear-gradient(145deg, #121d2b 0%, #1d2c3f 100%)",
     visualMode: "poster",
+    cardScreenshot: "/images/projects/wearables.png",
+    cardAlt: "Smart pet collar wearable concept and mobile companion UI",
     summary:
-      "Connected smart pet collar & mobile companion app combining ambient LED health alerts, GPS tracking & live vitals charts.",
-    challenge:
-      "Pet owners lack real-time visibility into heart rate anomalies, activity drops, and outdoor location during walks.",
-    solution:
-      "Paired a glowing status-display collar with an approachable health timeline, safe-zone geofencing, and vet-ready vitals logs.",
-    highlights: ["Pet Health IoT", "Live Vitals UI", "GPS Safe Zones"],
-    slides: [
-      {
-        label: "Smart Pet Collar & Companion UI",
-        src: "/images/projects/wearables.png",
-        objectPosition: "center center",
-      },
-    ],
+      "Smart pet collar concept combining ambient LED status alerts with a mobile vitals timeline and GPS safe-zone map.",
+    highlights: ["Concept", "IoT UI", "Mobile App"],
+    slides: [{ label: "Pet Collar Concept", src: "/images/projects/wearables.png", objectPosition: "center center" }],
   },
   6: {
     group: "concepts",
     isFlagship: false,
-    categoryLabel: "MOBILE & AR",
-    role: "UI/UX Designer · Civic Experience",
+    categoryLabel: "WEB & AR CONCEPT",
+    statusBadge: "Concept · Behance",
+    headline: "Dehradun Zoo visitor guide & illustrated trail map",
+    role: "UI/UX Designer (Concept)",
+    contribution: "Illustrated map pins, animal info cards & booking flow concept",
+    problem: "Visitors face confusing paper signage and limited enclosure context inside large parks.",
     domain: "behance.net",
     accentColor: "#22C55E",
     backdrop: "linear-gradient(145deg, #111d15 0%, #182b1e 100%)",
     visualMode: "poster",
+    cardScreenshot: "/images/projects/zoo.png",
+    cardAlt: "Dehradun Zoo mobile and AR visitor guide concept",
     summary:
-      "Interactive wildlife sanctuary companion app for Dehradun Zoo (Malsi Deer Park) with illustrated trail maps, AR guidance & tickets.",
-    challenge:
-      "Park visitors faced confusing paper signage, long entry ticket queues, and sparse educational facts near enclosures.",
-    solution:
-      "Designed a warm forest-toned mobile guide combining illustrated map pins, AR trail wayfinding, animal info cards & quick booking.",
-    highlights: ["AR Trail Guide", "Interactive Map", "Digital Ticketing"],
-    slides: [
-      {
-        label: "Dehradun Zoo Mobile & AR System",
-        src: "/images/projects/zoo.png",
-        objectPosition: "center center",
-      },
-    ],
+      "Wildlife sanctuary companion concept for Dehradun Zoo (Malsi Deer Park) combining illustrated trail maps, AR guidance ideas, and ticketing.",
+    highlights: ["Concept", "Map UX", "Mobile Guide"],
+    slides: [{ label: "Dehradun Zoo Concept", src: "/images/projects/zoo.png", objectPosition: "center center" }],
   },
 };
 
-/**
- * Merges projects.json records with enriched presentation metadata,
- * preserving display priority: flagship UX case studies first.
- */
 export function buildEnrichedProjects(rawProjects) {
-  const priorityOrder = [10, 8, 2, 1, 7, 3, 9, 4, 5, 6];
+  const priorityOrder = [10, 8, 2, 1, 3, 7, 9, 4, 5, 6];
   const published = Array.isArray(rawProjects)
     ? rawProjects.filter((p) => p.status === "Published")
     : [];
@@ -409,12 +306,18 @@ export function buildEnrichedProjects(rawProjects) {
       group: "concepts",
       isFlagship: false,
       categoryLabel: (project.category || "PROJECT").toUpperCase(),
+      statusBadge: project.category || "Project",
+      headline: project.description || project.title,
       role: project.category || "Product Designer",
+      contribution: project.description || "",
+      problem: project.description || "",
       domain: "Case Study",
-      accentColor: "#007AFF",
+      accentColor: "#FFCC00",
       backdrop: "linear-gradient(145deg, #141720 0%, #1e2432 100%)",
       visualMode: "poster",
-      summary: `${project.category} case study showcasing design thinking and interface craft.`,
+      cardScreenshot: project.image,
+      cardAlt: project.title,
+      summary: project.description || "",
       challenge: "",
       solution: "",
       highlights: [project.category].filter(Boolean),
@@ -427,9 +330,14 @@ export function buildEnrichedProjects(rawProjects) {
       ...project,
       ...meta,
       orderIndex: index,
-      caseStudyHref: hasFullCaseStudy ? `/work/${project.id}` : project.link || `/work/${project.id}`,
+      caseStudyHref: hasFullCaseStudy ? `/work/${project.id}/` : project.link || `/work/${project.id}/`,
       isExternalCaseStudy: !hasFullCaseStudy && Boolean(project.link),
-      mangaHref: `/manga/${project.id}`,
+      mangaHref: `/manga/${project.id}/`,
     };
   });
+}
+
+export function getSelectedHomeProjects(rawProjects) {
+  const all = buildEnrichedProjects(rawProjects);
+  return SELECTED_HOME_PROJECT_IDS.map((id) => all.find((p) => p.id === id)).filter(Boolean);
 }

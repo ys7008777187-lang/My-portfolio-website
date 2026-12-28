@@ -413,7 +413,7 @@ export default function WorqCaseStudy() {
                     <div className={styles.sectionHeader}>
                         <span className={styles.sectionBadge}>Design Walkthrough</span>
                         <h2 className={styles.sectionTitle}>Screen-by-Screen Breakdown</h2>
-                        <p className={styles.sectionText}>Every screen designed with intent — here's the reasoning behind each decision.</p>
+                        <p className={styles.sectionText}>Every screen designed with intent — here&apos;s the reasoning behind each decision.</p>
                     </div>
 
                     {/* Onboarding */}
@@ -468,7 +468,7 @@ export default function WorqCaseStudy() {
                         <div className={styles.walkthroughTitle}>
                             <span className={styles.walkthroughTitleIcon}><Compass size={18} /></span> Network & Discovery
                         </div>
-                        <p className={styles.walkthroughDesc}>The core USP — swipe-based professional networking that's fast, engaging, and converts.</p>
+                        <p className={styles.walkthroughDesc}>The core USP — swipe-based professional networking that&apos;s fast, engaging, and converts.</p>
                         <div className={styles.mockupGallery}>
                             {[
                                 { src: "/images/worq/Networking_profiles_.jpeg", label: "Swipe Cards", desc: "Tinder-style discovery by skill & budget" },
@@ -577,7 +577,7 @@ export default function WorqCaseStudy() {
                 <section className={styles.section}>
                     <div className={styles.sectionHeader}>
                         <span className={styles.sectionBadge}>UX Decisions</span>
-                        <h2 className={styles.sectionTitle}>The "Why" Behind Every Choice</h2>
+                        <h2 className={styles.sectionTitle}>The &ldquo;Why&rdquo; Behind Every Choice</h2>
                     </div>
                     <div className={styles.grid2Col}>
                         {[
@@ -601,7 +601,7 @@ export default function WorqCaseStudy() {
                 <section className={styles.section}>
                     <div className={styles.sectionHeader}>
                         <span className={styles.sectionBadge}>Gap Analysis</span>
-                        <h2 className={styles.sectionTitle}>What's Missing & What We'd Add</h2>
+                        <h2 className={styles.sectionTitle}>What&apos;s Missing &amp; What We&apos;d Add</h2>
                         <p className={styles.sectionText}>Honest assessment of current gaps and strategic improvements for WORQ v2.</p>
                     </div>
 
@@ -649,7 +649,7 @@ export default function WorqCaseStudy() {
                         <span className={styles.sectionBadge}>Outcome</span>
                         <h2 className={styles.sectionTitle}>Potential Impact</h2>
                         <p className={styles.sectionText}>
-                            WORQ isn't just an app — it's a new way for professionals to discover, trust, and work together. Here's the projected impact of this unified platform.
+                            WORQ isn&apos;t just an app — it&apos;s a new way for professionals to discover, trust, and work together. Here&apos;s the projected impact of this unified platform.
                         </p>
                     </div>
 
@@ -672,7 +672,7 @@ export default function WorqCaseStudy() {
 
                     <div className={styles.quoteBlock} style={{ marginTop: '48px' }}>
                         <p className={styles.quoteText}>
-                            "WORQ = LinkedIn + Fiverr + Tinder + Escrow Wallet — unified into one platform where Swipe → Connect → Hire → Pay is the core loop."
+                            &ldquo;WORQ = LinkedIn + Fiverr + Tinder + Escrow Wallet — unified into one platform where Swipe → Connect → Hire → Pay is the core loop.&rdquo;
                         </p>
                     </div>
                 </section>

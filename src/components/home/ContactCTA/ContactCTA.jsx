@@ -1,186 +1,124 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { textVariants } from "../../../lib/animationPresets";
-import { 
-  ArrowRight, 
-  Mail, 
-  Copy, 
-  Check, 
-  MapPin, 
-  Sparkles, 
-  Linkedin, 
-  MessageCircle, 
-  FileText, 
-  Send,
-  Zap,
-  Clock
-} from "lucide-react";
+import { ArrowRight, Mail, Copy, Check, Linkedin, MessageCircle } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  WHATSAPP_URL,
+} from "../../../lib/siteConfig";
+import { trackEvent } from "../../../lib/analytics";
 import styles from "./ContactCTA.module.css";
 
-export default function ContactCTA({ sectionNumber = "5." }) {
+export default function ContactCTA({ sourcePage = "contact-cta" }) {
   const [copied, setCopied] = useState(false);
-  const emailAddress = "yashsrivastava7008@gmail.com";
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = CONTACT_EMAIL;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
     setCopied(true);
+    trackEvent("email_click", { source_page: sourcePage, destination: "copy" });
     setTimeout(() => setCopied(false), 2500);
   };
 
   return (
-    <section className={styles.section} id="contact">
+    <section className={styles.section} id="contact" aria-labelledby="cta-heading">
       <div className={styles.container}>
-        {/* ═══ SECTION HEADER ═══ */}
-        <motion.div 
-          className={styles.header}
-          variants={textVariants.headerEntrance}
-          initial="visible"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-        >
-          <div className={styles.headerTop}>
-            <span className={styles.sectionNumber}>{sectionNumber}</span>
-            <h2 className={styles.title}>WHAT&apos;S NEXT?</h2>
-          </div>
-          <p className={styles.subtitle}>
-            THE STORY ENDS HERE, BUT THE COLLABORATION BEGINS.
-          </p>
-        </motion.div>
+        <div className={styles.panel}>
+          <div className={styles.copyCol}>
+            <span className={styles.eyebrow}>Get in touch</span>
+            <h2 id="cta-heading" className={styles.title}>
+              Have a role or project in mind?
+            </h2>
+            <p className={styles.subtitle}>
+              Based in Bengaluru, India and open to international remote product design roles as well as selected Shopify and UX projects.
+            </p>
 
-        {/* ═══ MAIN 2-PANEL COMIC CONTAINER ═══ */}
-        <motion.div 
-          className={styles.comicGrid}
-          initial={{ opacity: 1, y: 0 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.35 }}
-        >
-          {/* ─── LEFT PANEL: THE STORY PITCH & SFX ─── */}
-          <div className={`${styles.comicPanel} ${styles.leftPanel}`}>
-            <div className={styles.panelTape} />
-            
-            {/* Comic SFX Hook */}
-            <div className={styles.sfxHeaderRow}>
-              <div className={styles.theEndWrapper}>
-                <span className={styles.theEndText}>THE END</span>
-                <span className={styles.strikeLine} />
-              </div>
-              
-              <div className={styles.burstContainer}>
-                <div className={styles.starBurst} />
-                <span className={styles.burstText}>NO!</span>
-              </div>
-            </div>
-
-            <div className={styles.headlineBlock}>
-              <h3 className={styles.mainHeadline}>
-                LET&apos;S BUILD <br />
-                <span className={styles.highlightYellow}>THE NEXT STORY</span> TOGETHER.
-              </h3>
-              <p className={styles.descriptionText}>
-                Available for product design, UX/UI and interaction design roles.
-              </p>
-            </div>
-
-            {/* Status & Availability Chips */}
-            <div className={styles.statusChipsRow}>
-              <div className={styles.statusChip}>
-                <span className={styles.statusDot} />
-                <span>Available for Full-time &amp; Freelance</span>
-              </div>
-              <div className={styles.locationChip}>
-                <MapPin size={13} className={styles.chipIcon} />
-                <span>Bangalore, India</span>
-              </div>
-              <div className={styles.responseTimeChip}>
-                <Clock size={13} className={styles.chipIcon} />
-                <span>Avg. Response: &lt; 24 hrs</span>
-              </div>
+            <div className={styles.pathButtons}>
+              <Link
+                href={`/contact/?type=role&source=${encodeURIComponent(sourcePage)}`}
+                className={styles.primaryBtn}
+                onClick={() =>
+                  trackEvent("contact_start", {
+                    source_page: sourcePage,
+                    enquiry_type: "role",
+                  })
+                }
+              >
+                <span>Hiring for a role</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link
+                href={`/contact/?type=project&source=${encodeURIComponent(sourcePage)}`}
+                className={styles.secondaryBtn}
+                onClick={() =>
+                  trackEvent("contact_start", {
+                    source_page: sourcePage,
+                    enquiry_type: "project",
+                  })
+                }
+              >
+                <span>Starting a project</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          {/* ─── RIGHT PANEL: DIRECT ACTIONS & CHANNELS ─── */}
-          <div className={`${styles.comicPanel} ${styles.rightPanel}`}>
-            {/* Comic Speech Bubble */}
-            <div className={styles.speechBubble}>
-              <Sparkles size={14} className={styles.bubbleSparkle} />
-              <span>&ldquo;Let&apos;s turn caffeine and complex requirements into unforgettable UI!&rdquo;</span>
-              <div className={styles.bubbleTail} />
-            </div>
-
-            {/* Fast Email Copy Box */}
+          <div className={styles.channelsCol}>
             <div className={styles.emailBox}>
-              <div className={styles.emailHeader}>
-                <Mail size={15} className={styles.emailIcon} />
-                <span className={styles.emailLabel}>DIRECT TRANSMISSION</span>
-              </div>
-              <div className={styles.emailRow}>
-                <a href={`mailto:${emailAddress}`} className={styles.emailText}>
-                  {emailAddress}
-                </a>
-                <button 
-                  type="button"
-                  onClick={handleCopyEmail} 
-                  className={`${styles.copyBtn} ${copied ? styles.copiedBtn : ""}`}
-                  title="Copy email address"
-                  aria-label="Copy email address"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={14} />
-                      <span>COPIED!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={14} />
-                      <span>COPY</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              <span className={styles.channelLabel}>Direct email</span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className={styles.emailLink}
+                onClick={() => trackEvent("email_click", { source_page: sourcePage, destination: "mailto" })}
+              >
+                <Mail size={16} aria-hidden="true" />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={styles.copyBtn}
+                aria-label="Copy email address"
+              >
+                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                <span>{copied ? "Copied email" : "Copy email"}</span>
+              </button>
             </div>
 
-            {/* Primary Action Button (Links to Contact Form) */}
-            <Link href="/contact" className={styles.primaryCtaBtn}>
-              <span className={styles.ctaBtnText}>START A PROJECT / SEND MESSAGE</span>
-              <ArrowRight size={18} className={styles.ctaArrow} strokeWidth={2.5} />
-            </Link>
-
-            {/* Direct Connect Quick Links */}
-            <div className={styles.quickLinksGrid}>
-              <a 
-                href="https://www.linkedin.com/in/yashsrivastavaa035/" 
-                target="_blank" 
+            <div className={styles.socialRow}>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialPill}
+                onClick={() => trackEvent("linkedin_click", { source_page: sourcePage, destination: "cta" })}
               >
-                <Linkedin size={14} />
+                <Linkedin size={15} aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
-              <a 
-                href="https://wa.me/917008777187" 
-                target="_blank" 
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialPill}
               >
-                <MessageCircle size={14} />
+                <MessageCircle size={15} aria-hidden="true" />
                 <span>WhatsApp</span>
-              </a>
-              <a 
-                href="mailto:yashsrivastava7008@gmail.com" 
-                className={styles.socialPill}
-              >
-                <Send size={14} />
-                <span>Quick Mail</span>
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-

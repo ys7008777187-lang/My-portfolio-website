@@ -5,7 +5,14 @@ import Footer from "../components/ui/Footer/Footer";
 import ScrollToTop from "../components/ui/ScrollToTop/ScrollToTop";
 import FlowingRibbon from "../components/ui/FlowingRibbon/FlowingRibbon";
 import { ThemeProvider } from "../context/ThemeContext";
-
+import {
+  SITE_URL,
+  SITE_NAME,
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  INSTAGRAM_URL,
+  canonicalUrl,
+} from "../lib/siteConfig";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,7 +30,7 @@ const bangers = Bangers({
 const comicNeue = Comic_Neue({
   variable: "--font-comic-neue",
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -34,63 +41,91 @@ const permanentMarker = Permanent_Marker({
   display: "swap",
 });
 
-const SITE_URL = "https://yashsrivastava.design";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  jobTitle: "Product Designer for B2B SaaS & eCommerce",
+  url: SITE_URL,
+  email: `mailto:${CONTACT_EMAIL}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressCountry: "IN",
+  },
+  sameAs: [LINKEDIN_URL, INSTAGRAM_URL],
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "DIT University",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Sambalpur University",
+    },
+  ],
+  knowsAbout: [
+    "Product Design",
+    "UI/UX Design",
+    "B2B SaaS",
+    "Shopify Development",
+    "eCommerce UX",
+    "Design Systems",
+    "QA & UX Testing",
+  ],
+};
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s | Yash Srivastava',
-    default: 'Yash Srivastava | UI/UX Designer & Product Designer Portfolio',
+    template: "%s | Yash Srivastava",
+    default: "Yash Srivastava | Product Designer for B2B SaaS & eCommerce",
   },
-  description: 'Portfolio of Yash Srivastava — a Product Designer, Shopify Developer, QA/UX Tester, and AI Content Creator crafting intuitive digital products, B2B e-commerce platforms, and interactive visual stories.',
+  description:
+    "Portfolio of Yash Srivastava — Product Designer and Shopify developer based in Bengaluru, India. Designing dashboards, B2B SaaS flows, and Shopify wholesale storefronts.",
   keywords: [
-    'Yash Srivastava',
-    'UI Designer',
-    'UX Designer',
-    'Product Designer',
-    'Web Design',
-    'App Design',
-    'Motion Design',
-    'Design Systems',
-    'Micro-interactions',
-    'React',
-    'Next.js',
-    'Framer Motion',
-    'Portfolio',
-    'Bangalore Designer',
-    'Indian Designer',
+    "Yash Srivastava",
+    "Product Designer",
+    "B2B SaaS Designer",
+    "Shopify Developer",
+    "UI/UX Designer",
+    "eCommerce UX",
+    "Design Systems",
+    "Bengaluru Designer",
+    "Remote Product Designer",
   ],
-  authors: [{ name: 'Yash Srivastava', url: SITE_URL }],
-  creator: 'Yash Srivastava',
-  publisher: 'Yash Srivastava',
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: SITE_URL,
-    siteName: 'Yash Srivastava Portfolio',
-    title: 'Yash Srivastava | UI/UX Designer & Product Designer',
-    description: 'Portfolio of Yash Srivastava — creating intuitive, accessible, and visually engaging digital experiences through design thinking and micro-interactions.',
+    type: "website",
+    locale: "en_US",
+    url: canonicalUrl("/"),
+    siteName: "Yash Srivastava Portfolio",
+    title: "Yash Srivastava | Product Designer for B2B SaaS & eCommerce",
+    description:
+      "I design dashboards and build Shopify stores. For GM Imports Australia, I designed, built and tested a wholesale storefront with online trade and credit applications.",
     images: [
       {
-        url: '/og-image.jpg',
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: 'Yash Srivastava — UI/UX Designer Portfolio',
-        type: 'image/jpeg',
+        alt: "Yash Srivastava — Product Designer for B2B SaaS & eCommerce",
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Yash Srivastava | UI/UX Designer & Product Designer',
-    description: 'Portfolio of Yash Srivastava — creating intuitive, accessible, and visually engaging digital experiences.',
-    images: ['/og-image.jpg'],
-    creator: '@yashsrivastava',
+    card: "summary_large_image",
+    title: "Yash Srivastava | Product Designer for B2B SaaS & eCommerce",
+    description:
+      "I design dashboards and build Shopify stores. View selected product design case studies, résumé, and Shopify work.",
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -98,54 +133,65 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   alternates: {
-    canonical: SITE_URL,
+    canonical: canonicalUrl("/"),
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
-  manifest: '/site.webmanifest',
-  category: 'design',
+  manifest: "/site.webmanifest",
+  category: "design",
 };
 
 export const viewport = {
-  themeColor: '#1A1A1A',
-  width: 'device-width',
+  themeColor: "#1A1A1A",
+  width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${inter.variable} ${bangers.variable} ${comicNeue.variable} ${permanentMarker.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var u=localStorage.getItem('theme_user_selected');var t=localStorage.getItem('theme');if(u==='true'&&(t==='light'||t==='dark')){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <script src="https://t.contentsquare.net/uxa/f9a941e68d4ba.js" async></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.yashsrivastava.co.in" />
-        <link rel="preload" as="video" href="/videos/hero-bg.mp4" type="video/mp4" />
         <link rel="dns-prefetch" href="https://cdn.yashsrivastava.co.in" />
       </head>
-      <body className={`${inter.variable} ${bangers.variable} ${comicNeue.variable} ${permanentMarker.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <ThemeProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
           <FlowingRibbon />
           <Navbar />
-          {children}
+          <div id="main-content">{children}</div>
           <Footer />
           <ScrollToTop />
         </ThemeProvider>
-
       </body>
     </html>
   );

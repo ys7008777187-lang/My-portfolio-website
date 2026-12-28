@@ -22,6 +22,8 @@ import {
     ZoomIn,
 } from "lucide-react";
 import { getOptimizedUrl } from "../../lib/assetUrl";
+import { GM_STORE_URL, GM_TRADE_URL, GM_CREDIT_URL } from "../../lib/siteConfig";
+import { CaseStudySummary, CaseStudyClosingNotes } from "./CaseStudySummary";
 import styles from "./GMImportsCaseStudy.module.css";
 
 const STOREFRONT_SCREENS = [
@@ -46,7 +48,7 @@ const STOREFRONT_SCREENS = [
         label: "384-SKU Catalog",
         url: "gmimportsgroup.com.au/collections/all",
         src: "/images/gm-imports-web/catalog-grid.png",
-        title: "384-Product Wholesale Grid with Pack/Carton Units",
+        title: "384-SKU Historical Snapshot with Pack/Carton Units",
         desc: "Each product card surfaces exact bulk pack counts (500/PKT, 6/CTN, 1000/CTN), category tag, and Excl. GST wholesale pricing.",
     },
     {
@@ -55,7 +57,7 @@ const STOREFRONT_SCREENS = [
         url: "gmimportsgroup.com.au/collections/all?filters=open",
         src: "/images/gm-imports-web/catalog-filters.png",
         title: "Slide-Out Availability & Price Range Filters",
-        desc: "Non-blocking slide-out filter panel with real-time stock status (In stock: 384) and wholesale carton price range filtering ($0 to $3,291.67).",
+        desc: "Non-blocking slide-out filter panel with stock status (In stock: 384 in the historical build snapshot) and wholesale carton price range filtering.",
     },
     {
         id: "pdp-priced",
@@ -117,7 +119,7 @@ const TRADE_SCREENS = [
         url: "gmimportsgroup.com.au/pages/open-trade-account#submit",
         src: "/images/gm-imports-web/trade-account-submit.png",
         title: "Automated Shipping Sync & Approval Next Steps",
-        desc: "'Same as billing address' reduces duplicate entry, while the sidebar sets clear post-submission expectations and direct helpline contact (0450 098 852).",
+        desc: "'Same as billing address' reduces duplicate entry, while the sidebar sets clear post-submission review steps and direct support contact.",
     },
     {
         id: "trade-portal",
@@ -222,7 +224,7 @@ export default function GMImportsCaseStudy() {
 
                         <p className={styles.heroSubtitle}>
                             Designed, developed, and end-to-end UX &amp; QA tested the commercial packaging storefront at{" "}
-                            <strong>gmimportsgroup.com.au</strong> — structuring 384+ wholesale SKUs, Excl. GST bulk pricing, digital Credit Applications, and Trade Account onboarding.
+                            <strong>gmimportsgroup.com.au</strong> — structuring 384+ wholesale SKUs, Excl. GST bulk pricing, digital Credit Applications, and Trade Account onboarding, alongside SEO, @gmimportsau social media, digital marketing campaigns, and print/packaging graphics.
                         </p>
 
                         <div className={styles.heroActions}>
@@ -244,7 +246,7 @@ export default function GMImportsCaseStudy() {
                         <div className={styles.metaGrid}>
                             <div className={styles.metaItem}>
                                 <span className={styles.metaLabel}>My Role</span>
-                                <span className={styles.metaValue}>Shopify Dev · UI/UX · QA</span>
+                                <span className={styles.metaValue}>Shopify · UI/UX · Graphics · Social · SEO</span>
                             </div>
                             <div className={styles.metaItem}>
                                 <span className={styles.metaLabel}>Market &amp; Entity</span>
@@ -290,6 +292,24 @@ export default function GMImportsCaseStudy() {
             </section>
 
             <div className={styles.content}>
+                <CaseStudySummary
+                    status="Shipped · Remote Client Work"
+                    projectId="10"
+                    projectTitle="GM Imports Australia"
+                    problem="Hospitality wholesale buyers needed upfront Excl. GST carton pricing, separate quote-on-request SKUs, and online Trade Account and commercial credit applications instead of manual email/PDF onboarding."
+                    role="Shopify Developer, UI/UX & Graphic Designer, Social Media Manager, Digital Marketing & SEO Specialist (Remote)."
+                    constraints="Working remotely across time zones with Australian GST pricing rules, mixed priced vs custom-quote catalog SKUs, and manual credit underwriting fields."
+                    keyDecision="Separated direct carton checkout from 'Price on request' quote SKUs, added persistent Excl. GST notices, and structured Trade Account and Credit Application flows into clear guided steps with shipping-address sync."
+                    outcome="Live production storefront at gmimportsgroup.com.au. Historical build snapshot documented 384+ SKUs across 14 categories, verified across desktop and 390px mobile QA checks. Live product counts may vary over time."
+                    contactType="project"
+                    contactLabel="Discuss a Shopify project"
+                    liveUrl={GM_STORE_URL}
+                    liveLabel="Visit live store"
+                    secondaryLiveUrl={GM_TRADE_URL}
+                    secondaryLiveLabel="Open trade account page"
+                    mangaHref="/manga/10/"
+                />
+
                 {/* ── 2. METRICS & B2B CHALLENGE ── */}
                 <section className={styles.section}>
                     <div className={styles.sectionHeader}>
@@ -344,22 +364,22 @@ export default function GMImportsCaseStudy() {
                         </div>
                     </div>
 
-                    <div className={styles.statsGrid}>
+                        <div className={styles.statsGrid}>
                         <div className={styles.statCard}>
                             <span className={styles.statValue}>384+</span>
-                            <span className={styles.statLabel}>Wholesale packaging SKUs structured with carton &amp; pack units</span>
+                            <span className={styles.statLabel}>Wholesale SKUs in the historical build snapshot</span>
                         </div>
                         <div className={styles.statCard}>
                             <span className={styles.statValue}>14</span>
-                            <span className={styles.statLabel}>Product categories + Foldex &amp; Zenko brand collections</span>
+                            <span className={styles.statLabel}>Product categories plus Foldex &amp; Zenko brand hubs</span>
                         </div>
                         <div className={styles.statCard}>
-                            <span className={styles.statValue}>~2 Min</span>
-                            <span className={styles.statLabel}>Streamlined ABN Trade Account application onboarding</span>
+                            <span className={styles.statValue}>3-Step</span>
+                            <span className={styles.statLabel}>Guided ABN Trade Account onboarding &amp; portal flow</span>
                         </div>
                         <div className={styles.statCard}>
-                            <span className={styles.statValue}>100%</span>
-                            <span className={styles.statLabel}>Paperless B2B Credit Application &amp; OTP Trade Portal</span>
+                            <span className={styles.statValue}>Digital</span>
+                            <span className={styles.statLabel}>Online Credit Application &amp; email-code Trade Portal</span>
                         </div>
                     </div>
                 </section>
@@ -687,6 +707,15 @@ export default function GMImportsCaseStudy() {
                         ))}
                     </div>
                 </section>
+                <CaseStudyClosingNotes
+                    projectId="10"
+                    projectTitle="GM Imports Australia"
+                    contactType="project"
+                    contactLabel="Discuss a Shopify project"
+                    tradeoff="Chose a clean, structured B2B catalogue with explicit Excl. GST notices and manual-review credit applications over heavy decorative animations or instant automated credit approval, so buyers always understood pricing rules and underwriting expectations."
+                    evidence="Screenshots capture the live storefront, filter drawer showing the historical 384 in-stock SKU snapshot, priced vs quote-only PDPs, blank public Trade Account and Credit Application forms, and 390px mobile layout. No private customer or credit records are published."
+                    learned="In B2B eCommerce, trust comes from operational clarity — stating GST rules, pack quantities, quote states, and approval steps directly where buyers make decisions prevents broken checkout expectations."
+                />
             </div>
 
             {/* ── Screenshot Zoom Lightbox ── */}

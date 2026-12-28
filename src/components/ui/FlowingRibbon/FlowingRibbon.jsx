@@ -1,64 +1,64 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { getRandomIndicChar } from "../../../lib/indicChars";
+import { useSyncExternalStore } from "react";
+import { ALL_CHARS } from "../../../lib/indicChars";
 import styles from "./FlowingRibbon.module.css";
 
 /**
- * FlowingRibbon — Persistent floating Indian-script characters.
- * Pure CSS animations, no JS animation loop.
- * Reduced to 25 characters for performance.
+ * FlowingRibbon — Subtle persistent floating Indian-script characters.
+ * Pure CSS animations, disabled under prefers-reduced-motion.
  */
 
-const CHAR_COUNT = 25;
+const CHAR_COUNT = 14;
 
-function generateChar(id) {
-    return {
-        id,
-        char: getRandomIndicChar(),
-        x: Math.random() * 100,
-        size: 12 + Math.random() * 12,
-        opacity: 0.03 + Math.random() * 0.04,
-        duration: 22 + Math.random() * 20,
-        delay: Math.random() * -40,
-        sway: (Math.random() - 0.5) * 60,
-        rotation: Math.random() * 360,
-    };
-}
+const STATIC_CHARS = Array.from({ length: CHAR_COUNT }, (_, i) => {
+  // Deterministic values so SSR/hydration stays clean and subtle
+  const seed = (i * 37 + 13) % 100;
+  return {
+    id: i,
+    char: ALL_CHARS[(i * 29 + 7) % ALL_CHARS.length],
+    x: (i * 7.3 + 4) % 96,
+    size: 12 + (seed % 8),
+    opacity: 0.02 + ((seed % 3) * 0.008),
+    duration: 28 + (seed % 18),
+    delay: -((i * 5) % 35),
+    sway: ((i % 2 === 0 ? 1 : -1) * (18 + (seed % 24))),
+    rotation: (seed * 3.2) % 360,
+  };
+});
+
+const subscribe = (cb) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
+const getSnapshot = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const getServerSnapshot = () => false;
 
 export default function FlowingRibbon() {
-    const [chars, setChars] = useState([]);
+  const shouldAnimate = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-    useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!shouldAnimate) return null;
 
-        const initial = [];
-        for (let i = 0; i < CHAR_COUNT; i++) {
-            initial.push(generateChar(i));
-        }
-        setChars(initial);
-    }, []);
-
-    if (chars.length === 0) return null;
-
-    return (
-        <div className={styles.ribbon} aria-hidden="true">
-            {chars.map((c) => (
-                <span
-                    key={c.id}
-                    className={styles.floatingChar}
-                    style={{
-                        left: `${c.x}%`,
-                        fontSize: `${c.size}px`,
-                        animationDuration: `${c.duration}s`,
-                        animationDelay: `${c.delay}s`,
-                        "--opacity": c.opacity,
-                        "--sway": `${c.sway}px`,
-                        "--rotation": `${c.rotation}deg`,
-                    }}
-                >
-                    {c.char}
-                </span>
-            ))}
-        </div>
-    );
+  return (
+    <div className={styles.ribbon} aria-hidden="true" data-print-hide="true">
+      {STATIC_CHARS.map((c) => (
+        <span
+          key={c.id}
+          className={styles.floatingChar}
+          style={{
+            left: `${c.x}%`,
+            fontSize: `${c.size}px`,
+            animationDuration: `${c.duration}s`,
+            animationDelay: `${c.delay}s`,
+            "--opacity": c.opacity,
+            "--sway": `${c.sway}px`,
+            "--rotation": `${c.rotation}deg`,
+          }}
+        >
+          {c.char}
+        </span>
+      ))}
+    </div>
+  );
 }

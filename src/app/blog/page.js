@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -10,14 +10,8 @@ import postsData from "../../data/posts.json";
 import { getOptimizedUrl } from "../../lib/assetUrl";
 
 export default function Blog() {
-    const [blogPosts, setBlogPosts] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const blogPosts = postsData;
     const [activeFilter, setActiveFilter] = useState("all");
-
-    useEffect(() => {
-        setBlogPosts(postsData);
-        setIsLoading(false);
-    }, []);
 
     const categories = ["all", ...Array.from(new Set(postsData.map(p => p.category).filter(Boolean)))];
     const filteredPosts = activeFilter === "all"
@@ -43,29 +37,24 @@ export default function Blog() {
                     <p className={styles.subtitle}>Writing about product design, design systems, accessibility, and user research.</p>
                 </motion.div>
 
-                {!isLoading && (
-                    <div className={styles.filterBar}>
-                        {categories.map((cat) => {
-                            const count = cat === "all"
-                                ? blogPosts.length
-                                : blogPosts.filter(p => p.category === cat).length;
-                            return (
-                                <button
-                                    key={cat}
-                                    className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterBtnActive : ""}`}
-                                    onClick={() => setActiveFilter(cat)}
-                                >
-                                    {cat === "all" ? `All Topics (${count})` : `${cat} (${count})`}
-                                </button>
-                            );
-                        })}
-                    </div>
-                )}
+                <div className={styles.filterBar}>
+                    {categories.map((cat) => {
+                        const count = cat === "all"
+                            ? blogPosts.length
+                            : blogPosts.filter(p => p.category === cat).length;
+                        return (
+                            <button
+                                key={cat}
+                                className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterBtnActive : ""}`}
+                                onClick={() => setActiveFilter(cat)}
+                            >
+                                {cat === "all" ? `All Topics (${count})` : `${cat} (${count})`}
+                            </button>
+                        );
+                    })}
+                </div>
 
-                {isLoading ? (
-                    <div style={{ textAlign: 'center', padding: '2rem' }}>Loading...</div>
-                ) : (
-                    <div className={styles.grid}>
+                <div className={styles.grid}>
                         {filteredPosts.map((post, index) => (
                             <motion.article
                                 key={post.id}
@@ -113,7 +102,6 @@ export default function Blog() {
                             </motion.article>
                         ))}
                     </div>
-                )}
             </div>
             <ContactCTA />
         </main>

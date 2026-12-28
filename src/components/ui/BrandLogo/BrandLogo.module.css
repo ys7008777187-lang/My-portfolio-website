@@ -1,0 +1,51 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.mark {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 150ms ease;
+}
+
+.brand:hover .mark {
+  transform: translate(-1px, -1px);
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 0.14rem;
+}
+
+.wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.submark {
+  font-family: var(--font-family);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-comic-yellow);
+  white-space: nowrap;
+}
+
+:global([data-theme='light']) .submark {
+  color: #0056b3;
+}
+
+@media (max-width: 480px) {
+  .submark {
+    display: none;
+  }
+}

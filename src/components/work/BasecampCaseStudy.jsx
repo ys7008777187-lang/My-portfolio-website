@@ -157,7 +157,7 @@ export default function BasecampCaseStudy() {
                 variants={fadeInUp}
             >
                 <blockquote className={styles.pullQuote}>
-                    "A product is only as good as its presentation. We turned a wall of text into a living, breathing product experience."
+                    &ldquo;A product is only as good as its presentation. We turned a wall of text into a living, breathing product experience.&rdquo;
                 </blockquote>
             </motion.section>
 
@@ -180,7 +180,7 @@ export default function BasecampCaseStudy() {
                     <motion.div variants={fadeInUp} className={`${styles.bentoItem} ${styles.bentoLarge}`}>
                         <div className={styles.bentoContent}>
                             <h3>Dashboard Overview</h3>
-                            <p>A bird's eye view of all projects and activity.</p>
+                            <p>A bird&apos;s eye view of all projects and activity.</p>
                         </div>
                         <img src={getOptimizedUrl('/images/basecamp/dashboard.webp')} alt="Dashboard" className={styles.bentoImage} />
                     </motion.div>

@@ -1,4 +1,4 @@
-const SITE_URL = "https://yashsrivastava.design";
+import { SITE_URL } from "../lib/siteConfig";
 
 export const dynamic = "force-static";
 

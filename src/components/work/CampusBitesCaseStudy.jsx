@@ -9,6 +9,7 @@ import {
     Brain, CalendarClock, TrendingUp, Award, Sparkles
 } from 'lucide-react';
 import { getOptimizedUrl } from "../../lib/assetUrl";
+import { CaseStudySummary, CaseStudyClosingNotes } from "./CaseStudySummary";
 import styles from "./CampusBitesCaseStudy.module.css";
 
 const fadeInUp = {
@@ -122,7 +123,7 @@ export default function CampusBitesCaseStudy() {
                     className={styles.heroContent}
                 >
                     <motion.div variants={fadeInUp} className={styles.heroBadge}>
-                        <Sparkles size={14} /> Product Case Study
+                        <Sparkles size={14} /> Product Case Study · Prototype
                     </motion.div>
 
                     <motion.h1 variants={fadeInUp} className={styles.heroTitle}>
@@ -195,6 +196,19 @@ export default function CampusBitesCaseStudy() {
             </section>
 
             <div className={styles.contentWrapper}>
+                <CaseStudySummary
+                    status="Case Study · Prototype"
+                    projectId="8"
+                    projectTitle="Campus Bites"
+                    problem="Peak lunch rushes create crowded campus food court counters, missed verbal order callouts, and uncoordinated preparation for vendors."
+                    role="Product Designer (Independent end-to-end UX/UI prototype across student app, vendor dashboard, and admin console)."
+                    constraints="Designed around high peak-hour density, prepaid order integrity, short lecture breaks, and failure recovery states without live backend deployment data."
+                    keyDecision="Paired prepaid remote ordering with a 4-digit OTP pickup token, a live vendor Kanban queue, and one-toggle out-of-stock menu controls."
+                    outcome="Complete interactive UI prototype covering 3 user roles and 6 edge-case recovery flows. No post-launch production metrics are claimed."
+                    contactType="role"
+                    contactLabel="Discuss a role"
+                    mangaHref="/manga/8/"
+                />
 
                 {/* ===================================================================
                     2. PROBLEM STATEMENT
@@ -473,7 +487,7 @@ export default function CampusBitesCaseStudy() {
                                 <Users size={20} /> For Students
                             </div>
                             <ul className={styles.impactList}>
-                                {["Zero waiting time", "Predictable pickups", "Better campus experience"].map((text, i) => (
+                                {["Reduced waiting at counters", "Predictable token pickups", "Clearer order status"].map((text, i) => (
                                     <li key={i}><span className={styles.impactCheck}><Check size={12} /></span> {text}</li>
                                 ))}
                             </ul>
@@ -513,7 +527,7 @@ export default function CampusBitesCaseStudy() {
                         initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}
                         variants={stagger} className={styles.sectionHeader}
                     >
-                        <motion.span variants={fadeInUp} className={styles.sectionBadge}>What's Next</motion.span>
+                        <motion.span variants={fadeInUp} className={styles.sectionBadge}>What&apos;s Next</motion.span>
                         <motion.h2 variants={fadeInUp} className={styles.sectionTitle}>
                             Future Enhancements
                         </motion.h2>
@@ -542,6 +556,15 @@ export default function CampusBitesCaseStudy() {
                     </div>
                 </section>
 
+                <CaseStudyClosingNotes
+                    projectId="8"
+                    projectTitle="Campus Bites"
+                    contactType="role"
+                    contactLabel="Discuss a role"
+                    tradeoff="Required upfront payment before kitchen notification rather than paying at the counter. That adds a step during checkout, but protects food court vendors from abandoned or duplicate peak-hour tickets."
+                    evidence="Independent product design prototype covering student mobile ordering screens, store Kanban/menu/analytics dashboards, and admin governance views. No live campus deployment analytics are claimed."
+                    learned="Designing multi-role systems means solving failure states (mid-order store closures, payment failures, expired tokens) alongside the happy path — operational edge cases make or break dashboard tools."
+                />
             </div>
 
             {/* ===================================================================

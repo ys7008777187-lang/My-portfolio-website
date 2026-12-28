@@ -1,12 +1,22 @@
 {
-  "name": "Yash Srivastava — UI/UX Designer Portfolio",
-  "short_name": "Yash Portfolio",
-  "description": "Portfolio of Yash Srivastava, a Product Designer specializing in UI/UX, Web, App, and Motion Design.",
+  "name": "Yash Srivastava — Product Designer & Shopify Developer",
+  "short_name": "Yash Srivastava",
+  "description": "Portfolio of Yash Srivastava — Product Designer for B2B SaaS & eCommerce, Shopify developer, graphic designer, and digital marketing specialist.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1A1A1A",
-  "theme_color": "#1A1A1A",
+  "background_color": "#141414",
+  "theme_color": "#FFCC00",
   "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "/favicon.ico",
       "sizes": "48x48",

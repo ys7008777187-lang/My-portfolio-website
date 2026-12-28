@@ -45,7 +45,7 @@ export default function AboutPreview() {
                 >
                     <span className={styles.label}>Philosophy</span>
                     <h2 className={styles.bigQuote}>
-                        I don't just design <span className={styles.accent}>interfaces</span> —
+                        I don&apos;t just design <span className={styles.accent}>interfaces</span> —
                         <br />
                         I craft <span className={styles.green}>experiences</span> that
                         <br />

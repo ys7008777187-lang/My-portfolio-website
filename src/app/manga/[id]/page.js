@@ -1,57 +1,58 @@
 import ClientPage from "./ClientPage";
 import projects from "../../../data/projects.json";
-
-const SITE_URL = "https://yashsrivastava.design";
+import { canonicalUrl } from "../../../lib/siteConfig";
 
 export async function generateStaticParams() {
-    return projects.map((project) => ({
-        id: project.id.toString(),
-    }));
+  return projects.map((project) => ({
+    id: project.id.toString(),
+  }));
 }
 
 export async function generateMetadata({ params }) {
-    const { id } = await params;
-    const project = projects.find((p) => p.id.toString() === id);
+  const { id } = await params;
+  const project = projects.find((p) => p.id.toString() === id);
 
-    if (!project) {
-        return {
-            title: "Project Not Found",
-            description: "The requested project could not be found.",
-        };
-    }
-
-    const title = `${project.title} — Manga View`;
-    const description = `Manga-style showcase of ${project.title} by Yash Srivastava.`;
-
+  if (!project) {
     return {
-        title,
-        description,
-        openGraph: {
-            title: `${project.title} | Yash Srivastava Portfolio`,
-            description,
-            url: `${SITE_URL}/manga/${id}`,
-            type: "article",
-            images: project.image ? [{ url: project.image, width: 1200, height: 630, alt: project.title }] : [],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: `${project.title} | Yash Srivastava`,
-            description,
-            images: project.image ? [project.image] : [],
-        },
-        alternates: {
-            canonical: `${SITE_URL}/manga/${id}`,
-        },
+      title: "Project Not Found",
+      description: "The requested project could not be found.",
     };
+  }
+
+  const title = `${project.title} — Comic Chapter`;
+  const description = `Illustrated comic-chapter view of ${project.title} by Yash Srivastava.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${project.title} Comic Chapter | Yash Srivastava`,
+      description,
+      url: canonicalUrl(`/manga/${id}`),
+      type: "article",
+      images: project.image
+        ? [{ url: project.image, width: 1200, height: 630, alt: project.title }]
+        : [{ url: "/og-image.jpg", width: 1200, height: 630, alt: project.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Yash Srivastava`,
+      description,
+      images: project.image ? [project.image] : ["/og-image.jpg"],
+    },
+    alternates: {
+      canonical: canonicalUrl(`/manga/${id}`),
+    },
+  };
 }
 
 export default async function Page({ params }) {
-    const { id } = await params;
-    const project = projects.find((p) => p.id.toString() === id);
+  const { id } = await params;
+  const project = projects.find((p) => p.id.toString() === id);
 
-    if (!project) {
-        return <div>Project not found</div>;
-    }
+  if (!project) {
+    return <div>Project not found</div>;
+  }
 
-    return <ClientPage project={project} />;
+  return <ClientPage project={project} />;
 }
