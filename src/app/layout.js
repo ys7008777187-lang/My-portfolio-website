@@ -1,9 +1,8 @@
 import { Inter, Bangers, Comic_Neue, Permanent_Marker } from "next/font/google";
 import "./globals.css";
-import Navbar from "../components/ui/Navbar/Navbar";
-import Footer from "../components/ui/Footer/Footer";
-import ScrollToTop from "../components/ui/ScrollToTop/ScrollToTop";
-import FlowingRibbon from "../components/ui/FlowingRibbon/FlowingRibbon";
+import "../components/home/SelectedWork/selected-work.css";
+import "../components/about/AboutComic/about-comic.css";
+import SiteChrome from "../components/ui/SiteChrome/SiteChrome";
 import { ThemeProvider } from "../context/ThemeContext";
 import {
   SITE_URL,
@@ -183,14 +182,7 @@ export default function RootLayout({ children }) {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <FlowingRibbon />
-          <Navbar />
-          <div id="main-content">{children}</div>
-          <Footer />
-          <ScrollToTop />
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
       </body>
     </html>

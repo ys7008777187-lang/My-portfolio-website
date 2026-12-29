@@ -33,19 +33,81 @@ function isRouteActive(pathname, href) {
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const toggleBtnRef = useRef(null);
   const mobileCloseRef = useRef(null);
+  const lastScrollYRef = useRef(0);
+  const canAutoHideRef = useRef(false);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsHidden(false);
+    setIsScrolled(false);
+  }
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+    lastScrollYRef.current = Math.max(0, window.scrollY);
+    canAutoHideRef.current = false;
+
+    let settleTimer = null;
+    const armAutoHide = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        lastScrollYRef.current = Math.max(0, window.scrollY);
+        canAutoHideRef.current = true;
+      }, 250);
     };
+
+    if (document.readyState === "complete") {
+      armAutoHide();
+    } else {
+      window.addEventListener("load", armAutoHide, { once: true });
+    }
+
+    const handlePageShow = () => {
+      setIsHidden(false);
+      lastScrollYRef.current = Math.max(0, window.scrollY);
+      canAutoHideRef.current = false;
+      armAutoHide();
+    };
+
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      setIsScrolled(currentY > 24);
+
+      if (!canAutoHideRef.current || currentY <= 80) {
+        setIsHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (Math.abs(delta) < 4) {
+        return;
+      }
+
+      if (delta > 6 && currentY > 80) {
+        setIsHidden(true);
+      } else if (delta < -4) {
+        setIsHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      window.removeEventListener("load", armAutoHide);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!isMobileOpen) return;
@@ -71,9 +133,14 @@ export default function Navbar() {
     }
   };
 
+  const shouldHide = isHidden && !isMobileOpen;
+
   return (
     <header
-      className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}
+      className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${
+        shouldHide ? styles.hidden : ""
+      }`}
+      data-nav-hidden={shouldHide ? "true" : "false"}
       data-print-hide="true"
     >
       <nav className={styles.nav} aria-label="Primary navigation">

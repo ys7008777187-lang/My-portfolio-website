@@ -10,9 +10,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <SelectedWork sectionId="work" sourcePage="/" />
       <LivingVideoStrip />
       <ExperienceLogoStrip />
-      <SelectedWork sourcePage="/" />
       <HomeAbout />
       <CreativeStudioPreview />
       <ContactCTA sourcePage="/#contact" />

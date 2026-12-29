@@ -1,0 +1,554 @@
+.viewerStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterPill {
+  min-height: 34px;
+  padding: 0.32rem 0.72rem;
+  background: #141416;
+  color: #d4d4d8;
+  border: 1px solid rgba(251, 251, 251, 0.2);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.filterPill:hover {
+  border-color: #fdd211;
+  color: #fbfbfb;
+}
+
+.filterPillActive {
+  background: #fdd211;
+  color: #0a0a0a;
+  border-color: #fdd211;
+  font-weight: 700;
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.stageCard {
+  background: #111113;
+  border: 1px solid rgba(251, 251, 251, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.mediaViewport {
+  position: relative;
+  width: 100%;
+  height: min(52vh, 450px);
+  min-height: 240px;
+  background: #050506;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stageVideo,
+.stageImage {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.stageImageZoomed {
+  cursor: zoom-out;
+  transform: scale(1.65);
+  transform-origin: center center;
+  transition: transform 200ms ease;
+}
+
+.stageOverlayBtn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.7rem;
+  background: rgba(10, 10, 10, 0.86);
+  color: #fbfbfb;
+  border: 1px solid rgba(251, 251, 251, 0.35);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stageOverlayBtn:hover {
+  border-color: #fdd211;
+  color: #fdd211;
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: #141416;
+  border-top: 1px solid rgba(251, 251, 251, 0.14);
+}
+
+.ctrlBtn,
+.ctrlPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  background: #1c1c20;
+  color: #fbfbfb;
+  border: 1px solid rgba(251, 251, 251, 0.24);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.ctrlBtn:hover:not(:disabled) {
+  border-color: #fdd211;
+  color: #fdd211;
+}
+
+.ctrlBtn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.ctrlPrimaryBtn {
+  background: #fdd211;
+  color: #0a0a0a;
+  border-color: #fdd211;
+  font-weight: 700;
+}
+
+.ctrlPrimaryBtn:hover {
+  background: #ffe045;
+  border-color: #ffe045;
+}
+
+.seekWrap {
+  flex: 1 1 160px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 140px;
+}
+
+.seekInput {
+  flex: 1;
+  accent-color: #fdd211;
+  cursor: pointer;
+  height: 6px;
+}
+
+.timeReadout {
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: #d4d4d8;
+  white-space: nowrap;
+}
+
+.stageDetails {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-top: 1px solid rgba(251, 251, 251, 0.12);
+}
+
+.stageKicker {
+  font-family: var(--font-family);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fdd211;
+}
+
+.stageTitle {
+  font-family: var(--font-family);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fbfbfb;
+  margin: 0;
+}
+
+.stageDesc {
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #d4d4d8;
+  margin: 0;
+}
+
+.stageMetaFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.archiveLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 36px;
+  padding: 0 0.8rem;
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #fdd211;
+  background: #fdd211;
+  color: #0a0a0a;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.archiveLink:hover {
+  background: #ffe045;
+  transform: translateY(-1px);
+}
+
+.secondaryLink {
+  background: #17171a;
+  color: #fbfbfb;
+  border-color: rgba(251, 251, 251, 0.28);
+}
+
+.secondaryLink:hover {
+  border-color: #fdd211;
+  color: #fdd211;
+}
+
+.queuePanel {
+  background: #111113;
+  border: 1px solid rgba(251, 251, 251, 0.16);
+  display: flex;
+  flex-direction: column;
+  max-height: 540px;
+}
+
+.queueHeader {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(251, 251, 251, 0.14);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fdd211;
+}
+
+.queueList {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.queueItem {
+  display: grid;
+  grid-template-columns: 26px 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 0.85rem;
+  background: transparent;
+  color: #e4e4e7;
+  border: none;
+  border-bottom: 1px solid rgba(251, 251, 251, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.queueItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.queueItemActive {
+  background: rgba(253, 210, 17, 0.14);
+  border-left: 3px solid #fdd211;
+}
+
+.queueIndex {
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fdd211;
+  font-variant-numeric: tabular-nums;
+}
+
+.queueThumb {
+  width: 54px;
+  height: 36px;
+  background: #050506;
+  object-fit: cover;
+  border: 1px solid rgba(251, 251, 251, 0.14);
+}
+
+.queueCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.queueTitle {
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fbfbfb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queueSub {
+  font-family: var(--font-family);
+  font-size: 0.73rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumbsStrip {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid rgba(251, 251, 251, 0.12);
+  background: #0d0d0f;
+}
+
+.thumbBtn {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid rgba(251, 251, 251, 0.2);
+  background: #050506;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumbBtnActive {
+  border-color: #fdd211;
+  box-shadow: 0 0 0 1px #fdd211;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.errorCard {
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e4e4e7;
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.creditsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.creditItem {
+  padding: 0.5rem 0.65rem;
+  background: #17171a;
+  border: 1px solid rgba(251, 251, 251, 0.12);
+}
+
+.creditLabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+}
+
+.creditValue {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fbfbfb;
+  margin-top: 0.1rem;
+}
+
+.booksShelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 0.6rem;
+}
+
+.bookShelfCard {
+  display: flex;
+  flex-direction: column;
+  background: #111113;
+  border: 1px solid rgba(251, 251, 251, 0.18);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.bookShelfCard:hover {
+  border-color: #fdd211;
+}
+
+.bookShelfCardActive {
+  border-color: #fdd211;
+  box-shadow: inset 0 0 0 1px #fdd211;
+}
+
+.bookShelfThumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #050506;
+  display: block;
+}
+
+.bookShelfMeta {
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.bookShelfTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fbfbfb;
+  line-height: 1.25;
+}
+
+.bookShelfCount {
+  font-size: 0.7rem;
+  color: #fdd211;
+  font-weight: 600;
+}
+
+.readerFrame {
+  background: #111113;
+  border: 1px solid rgba(251, 251, 251, 0.18);
+  padding: 0.85rem;
+}
+
+.readerFrameFullscreen,
+.readerFrame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  background: #0a0a0a;
+  border: none;
+  padding: 10px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.readerFrameFullscreen .readerHeader,
+.readerFrame:fullscreen .readerHeader {
+  margin-bottom: 0.25rem;
+}
+
+.readerFrameFullscreen .stageDesc,
+.readerFrame:fullscreen .stageDesc {
+  display: none;
+}
+
+.readerFrameFullscreen .zoomInlineImg,
+.readerFrame:fullscreen .zoomInlineImg {
+  max-height: 80vh;
+}
+
+.readerHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.zoomInlinePanel {
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  background: #050506;
+  border: 1px solid #fdd211;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.zoomInlineBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.zoomInlineImg {
+  max-height: 62vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .splitLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .queuePanel {
+    max-height: 290px;
+  }
+}

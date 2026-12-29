@@ -69,10 +69,38 @@ const FORMAT_PRESETS = {
     },
 };
 
-function computeBookMetrics(vw, vh, containerWidth, bookFormat, inlineMode) {
+function computeBookMetrics(vw, vh, containerWidth, bookFormat, inlineMode, fullscreenMode = false) {
     const preset = FORMAT_PRESETS[bookFormat] || FORMAT_PRESETS.comic;
     const ratio = preset.width / preset.height;
     const isSinglePage = vw < 768;
+
+    if (fullscreenMode) {
+        const fsMaxHeight = Math.min(Math.max(420, vh * 0.76), 1080);
+        const fsContainerW =
+            containerWidth > 220
+                ? Math.max(260, containerWidth - 20)
+                : Math.max(260, vw - 40);
+        const fsMaxPageW = isSinglePage
+            ? Math.min(fsContainerW, 740)
+            : Math.min(fsContainerW / 2, 860);
+
+        let pageWidth = Math.min(fsMaxHeight * ratio, fsMaxPageW);
+        let pageHeight = pageWidth / ratio;
+        if (pageHeight > fsMaxHeight) {
+            pageHeight = fsMaxHeight;
+            pageWidth = pageHeight * ratio;
+        }
+        pageWidth = Math.max(240, Math.floor(pageWidth));
+        pageHeight = Math.max(220, Math.floor(pageHeight));
+
+        return {
+            pageWidth,
+            pageHeight,
+            stageWidth: isSinglePage ? pageWidth : pageWidth * 2,
+            isSinglePage,
+            preset,
+        };
+    }
 
     const maxHCap = inlineMode ? preset.inlineMaxH : preset.modalMaxH;
     const maxWCap = inlineMode ? preset.inlineMaxW : preset.modalMaxW;
@@ -174,9 +202,9 @@ const FlipBookStage = React.memo(function FlipBookStage({
             height={initialHeight}
             size="stretch"
             minWidth={minWidth}
-            maxWidth={Math.max(initialWidth, 640)}
+            maxWidth={Math.max(initialWidth, 920)}
             minHeight={minHeight}
-            maxHeight={Math.max(initialHeight, 760)}
+            maxHeight={Math.max(initialHeight, 1080)}
             maxShadowOpacity={shadowOpacity}
             flippingTime={flipTime}
             startPage={startPage}
@@ -198,6 +226,8 @@ const FlipBookStage = React.memo(function FlipBookStage({
     prev.hidePageInfo === next.hidePageInfo &&
     prev.isComic === next.isComic &&
     prev.isSinglePage === next.isSinglePage &&
+    prev.initialWidth === next.initialWidth &&
+    prev.initialHeight === next.initialHeight &&
     prev.onFlip === next.onFlip &&
     prev.onChangeOrientation === next.onChangeOrientation &&
     prev.onInit === next.onInit
@@ -214,6 +244,7 @@ export default function CreativeBook({
     bookFormat = "comic",
     hidePageInfo = false,
     inlineMode = false,
+    fullscreenMode = false,
     onZoomPage,
 }) {
     const isMounted = useSyncExternalStore(
@@ -227,8 +258,8 @@ export default function CreativeBook({
 
     const [metrics, setMetrics] = useState(() =>
         typeof window !== "undefined"
-            ? computeBookMetrics(window.innerWidth, window.innerHeight, 0, bookFormat, inlineMode)
-            : computeBookMetrics(1280, 800, 0, bookFormat, inlineMode)
+            ? computeBookMetrics(window.innerWidth, window.innerHeight, 0, bookFormat, inlineMode, fullscreenMode)
+            : computeBookMetrics(1280, 800, 0, bookFormat, inlineMode, fullscreenMode)
     );
     const [currentPage, setCurrentPage] = useState(0);
     const [orientation, setOrientation] = useState(() =>
@@ -243,7 +274,8 @@ export default function CreativeBook({
                 window.innerHeight,
                 cw,
                 bookFormat,
-                inlineMode
+                inlineMode,
+                fullscreenMode
             );
             setMetrics((prev) => {
                 if (
@@ -265,6 +297,7 @@ export default function CreativeBook({
         };
 
         updateSize();
+        const fsTimer = window.setTimeout(updateSize, 90);
 
         let observer;
         if (typeof ResizeObserver !== "undefined" && viewportRef.current) {
@@ -273,10 +306,11 @@ export default function CreativeBook({
         }
         window.addEventListener("resize", updateSize);
         return () => {
+            window.clearTimeout(fsTimer);
             observer?.disconnect();
             window.removeEventListener("resize", updateSize);
         };
-    }, [bookFormat, inlineMode]);
+    }, [bookFormat, inlineMode, fullscreenMode]);
 
     // Preload and decode adjacent book pages so turning sheets never flash blank white
     useEffect(() => {
@@ -396,8 +430,28 @@ export default function CreativeBook({
 
     const activeSpreadValue = resolveSpreadValue(spreadOptions, currentPage);
 
+    const handleContainerKeyDown = (e) => {
+        const tag = e.target?.tagName;
+        if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowRight") {
+            if (currentPage < lastSpreadStart) {
+                e.preventDefault();
+                runFlipAction((pf) => pf.flipNext());
+            }
+        } else if (e.key === "ArrowLeft") {
+            if (currentPage > 0) {
+                e.preventDefault();
+                runFlipAction((pf) => pf.flipPrev());
+            }
+        }
+    };
+
     return (
-        <div className={styles.bookContainer} aria-label={`${title || "Book"} interactive flipbook`}>
+        <div
+            className={styles.bookContainer}
+            aria-label={`${title || "Book"} interactive flipbook`}
+            onKeyDown={handleContainerKeyDown}
+        >
             <div className={styles.dragHint}>
                 <Hand size={17} />
                 <span>Grab corner or use arrows to flip</span>
@@ -415,7 +469,7 @@ export default function CreativeBook({
 
             <div
                 ref={viewportRef}
-                className={`${styles.bookViewport} ${hidePageInfo ? styles.hidePageInfo : ""}`}
+                className={`${styles.bookViewport} ${fullscreenMode ? styles.bookViewportFullscreen : ""} ${hidePageInfo ? styles.hidePageInfo : ""}`}
             >
                 <div
                     className={styles.bookStageFrame}
@@ -425,7 +479,7 @@ export default function CreativeBook({
                     }}
                 >
                     <FlipBookStage
-                        key={`${bookFormat}-${images.length}-${metrics.isSinglePage ? "single" : "spread"}`}
+                        key={`${bookFormat}-${images.length}-${metrics.isSinglePage ? "single" : "spread"}-${fullscreenMode ? "fs" : "win"}`}
                         flipBookRef={bookRef}
                         images={images}
                         hidePageInfo={hidePageInfo}

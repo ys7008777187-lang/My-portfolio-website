@@ -3,5 +3,5 @@
     min-height: 100dvh;
     padding-top: clamp(4rem, 8vh, 5.5rem);
     /* Offset for navbar */
-    overflow-x: hidden;
+    overflow-x: clip;
 }

@@ -140,6 +140,10 @@
     cursor: grabbing;
 }
 
+.bookViewportFullscreen {
+    padding: 0.35rem 0.5rem;
+}
+
 /* Explicit pixel-sized frame stops flexbox from shrinking .stf__parent to 0px on mount */
 .bookStageFrame {
     position: relative;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { getOptimizedUrl } from "../../../lib/assetUrl";
 import { trackEvent } from "../../../lib/analytics";
+import PaperBurnPortrait from "./PaperBurnPortrait";
 import styles from "./HomeAbout.module.css";
 
 export default function HomeAbout() {
@@ -11,17 +12,11 @@ export default function HomeAbout() {
     <section className={styles.section} id="about" aria-labelledby="home-about-heading">
       <div className={styles.container}>
         <div className={styles.grid}>
-          <div className={styles.portraitWrap}>
-            <img
-              src={getOptimizedUrl("/images/yash-portrait.jpg")}
-              alt="Yash Srivastava — Portrait"
-              width={600}
-              height={750}
-              loading="eager"
-              decoding="async"
-              className={styles.portrait}
-            />
-          </div>
+          <PaperBurnPortrait
+            baseSrc={getOptimizedUrl("/images/yash-portrait.jpg")}
+            revealSrc={getOptimizedUrl("/images/yash-portrait-burn.jpg")}
+            alt="Yash Srivastava — Portrait"
+          />
 
           <div className={styles.content}>
             <span className={styles.eyebrow}>About</span>
