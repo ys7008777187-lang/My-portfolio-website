@@ -116,6 +116,8 @@ function InstagramReelsSection({
                                     <img
                                         src={getOptimizedUrl(reel.thumbnail)}
                                         alt={reel.title}
+                                        loading={index < 3 ? "eager" : "lazy"}
+                                        decoding="async"
                                         className={styles.reelVideo}
                                     />
                                 )}
@@ -350,13 +352,12 @@ export default function VideoEditsPage() {
                                             </div>
                                         )}
 
-                                        {/* Image / Video */}
+                                        {/* Image / Poster */}
                                         <div className={styles.panelImageWrap}>
                                             {project.thumbnail && project.thumbnail.endsWith('.mp4') ? (
                                                 <video
-                                                    src={getOptimizedUrl(project.thumbnail)}
-                                                    autoPlay
-                                                    loop
+                                                    src={`${getAssetUrl(project.thumbnail)}#t=0.5`}
+                                                    preload="metadata"
                                                     muted
                                                     playsInline
                                                     style={{
@@ -372,6 +373,8 @@ export default function VideoEditsPage() {
                                                 <img
                                                     src={getOptimizedUrl(project.thumbnail)}
                                                     alt={project.title}
+                                                    loading={index < 3 ? "eager" : "lazy"}
+                                                    decoding="async"
                                                     style={{
                                                         width: '100%',
                                                         height: '100%',

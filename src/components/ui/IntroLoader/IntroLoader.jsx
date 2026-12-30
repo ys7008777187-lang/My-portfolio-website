@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { getAssetUrl } from "@/lib/assetUrl";
 import styles from "./IntroLoader.module.css";
 
-const FADE_MS = 340;
-const MAX_WAIT_MS = 4500;
-const STALL_MS = 2200;
+const FADE_MS = 150;
+const TARGET_TOTAL_MS = 2250;
+const MIN_WAIT_MS = 250;
+const MAX_WAIT_MS = 1650;
+const FINISH_AT_TIME_SEC = 1.6;
+const STALL_MS = 850;
+const INTRO_SESSION_KEY = "ys_intro_seen";
 
 /**
  * Full-screen brand reveal video intro played on initial app load with sound
@@ -30,11 +34,18 @@ export default function IntroLoader() {
     let stallTimer = null;
     let reduceRaf = 0;
 
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
     const prefersReduced =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReduced) {
+    if (prefersReduced || alreadySeen) {
       reduceRaf = requestAnimationFrame(() => {
         if (!cancelled) setDone(true);
       });
@@ -51,6 +62,11 @@ export default function IntroLoader() {
       if (cancelled || finishing) return;
       finishing = true;
       unlockCleanup?.();
+      try {
+        window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage restrictions
+      }
       setFading(true);
       fadeTimer = window.setTimeout(() => {
         if (cancelled) return;
@@ -84,10 +100,19 @@ export default function IntroLoader() {
       unlockCleanup = removeUnlockListeners;
     };
 
+    const onTimeUpdate = () => {
+      if (video.currentTime >= FINISH_AT_TIME_SEC) {
+        finishOnce();
+      }
+    };
+
     video.addEventListener("ended", finishOnce);
     video.addEventListener("error", finishOnce);
+    video.addEventListener("timeupdate", onTimeUpdate);
 
-    maxTimer = window.setTimeout(finishOnce, MAX_WAIT_MS);
+    const elapsed = typeof performance !== "undefined" ? performance.now() : 0;
+    const waitBudget = Math.min(MAX_WAIT_MS, Math.max(MIN_WAIT_MS, TARGET_TOTAL_MS - elapsed));
+    maxTimer = window.setTimeout(finishOnce, waitBudget);
     stallTimer = window.setTimeout(() => {
       if (!cancelled && video.paused && video.currentTime === 0) {
         finishOnce();
@@ -124,6 +149,7 @@ export default function IntroLoader() {
       unlockCleanup?.();
       video.removeEventListener("ended", finishOnce);
       video.removeEventListener("error", finishOnce);
+      video.removeEventListener("timeupdate", onTimeUpdate);
       video.pause();
       document.documentElement.style.overflow = prevOverflow;
     };

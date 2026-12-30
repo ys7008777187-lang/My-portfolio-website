@@ -154,7 +154,7 @@
   flex-shrink: 0;
 }
 
-.yh-shell :is(.yh-button, .yh-theme, .yh-menu, .yh-arrows, .yh-view) svg {
+.yh-shell :is(.yh-button, .yh-menu, .yh-arrows, .yh-view) svg {
   width: 1.15em;
   height: 1.15em;
   fill: none;
@@ -336,8 +336,7 @@
 }
 
 .yh-nav a:hover,
-.yh-nav a[aria-current="page"],
-.yh-theme:hover {
+.yh-nav a[aria-current="page"] {
   color: var(--accent);
 }
 
@@ -387,27 +386,13 @@
   min-width: 10.25cqw;
 }
 
-.yh-shell :is(.yh-theme, .yh-menu) {
+.yh-shell .yh-menu {
   width: max(44px, 2.72cqw);
   height: max(44px, 2.72cqw);
-  display: grid;
+  display: none;
   place-items: center;
   flex-shrink: 0;
   font-size: max(22px, 1.66cqw);
-}
-
-.yh-shell .yh-theme svg {
-  stroke-width: 1.55;
-}
-
-.yh-shell .yh-menu,
-.yh-shell .yh-moon,
-.yh[data-theme=light] .yh-sun {
-  display: none;
-}
-
-.yh[data-theme=light] .yh-moon {
-  display: block;
 }
 
 /* Desktop reference. One proportional grid, independent real text. */
@@ -443,6 +428,18 @@
 .yh-shell h1 span {
   display: block;
   width: max-content;
+}
+
+.yh-shell h1 .yh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .yh-product,
@@ -918,8 +915,8 @@
 
 @container (max-width:930px) {
   .yh-bar { padding: 0 3.8cqw 0 5cqw; min-height: 68px; }
-  .yh-logo-layers { width: clamp(142px, 27cqw, 188px); }
-  .yh-actions { gap: 4px; }
+  .yh-logo-layers { width: clamp(148px, 28cqw, 194px); }
+  .yh-actions { gap: 8px; }
   .yh-shell .yh-menu { display: grid; }
   .yh-nav {
     display: none;
@@ -991,10 +988,10 @@
 
 @container (max-width:590px) {
   .yh-bar { padding-inline: 4.6cqw 2.8cqw; min-height: 60px; }
-  .yh-shell .yh-contact { font-size: 13px; padding: 0 9px; min-height: 40px; gap: 4px; }
+  .yh-shell .yh-contact { font-size: 13px; padding: 0 11px; min-height: 40px; gap: 5px; }
   .yh-shell .yh-contact svg { width: 12px; height: 12px; }
-  .yh-actions { gap: 0; }
-  .yh-logo-layers { width: clamp(122px, 33cqw, 156px); }
+  .yh-actions { gap: 6px; }
+  .yh-logo-layers { width: clamp(134px, 36cqw, 170px); }
   .yh-skills { display: grid; grid-template-columns: 1fr 1fr; max-width: 415px; }
   .yh-skills li { text-align: center; padding: 7px 3px; }
   .yh-shell .yh-buttons .yh-button { flex: 1; min-height: 46px; padding-inline: 5px; }
@@ -1025,19 +1022,17 @@
 }
 
 @container (max-width:448px) {
-  .yh-logo-layers { width: clamp(112px, 32cqw, 146px); }
-  .yh-shell .yh-contact { font-size: 13px; padding-inline: 9px; min-height: 38px; }
-  .yh-actions { gap: 0; }
+  .yh-logo-layers { width: clamp(128px, 35cqw, 160px); }
+  .yh-shell .yh-contact { font-size: 13px; padding-inline: 10px; min-height: 38px; }
+  .yh-actions { gap: 4px; }
   .yh-shell .yh-contact svg { display: none; }
-  .yh-shell .yh-menu,
-  .yh-shell .yh-theme { width: 41px; }
+  .yh-shell .yh-menu { width: 42px; }
 }
 
 @container (max-width:350px) {
-  .yh-shell .yh-logo-layers { width: 102px; }
-  .yh-shell .yh-contact { font-size: 12px; padding-inline: 8px; }
-  .yh-shell .yh-menu,
-  .yh-shell .yh-theme { width: 38px; }
+  .yh-shell .yh-logo-layers { width: 118px; }
+  .yh-shell .yh-contact { font-size: 12px; padding-inline: 9px; }
+  .yh-shell .yh-menu { width: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

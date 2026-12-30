@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import BrandLogo from "../BrandLogo/BrandLogo";
 import { trackEvent } from "../../../lib/analytics";
 import styles from "./Navbar.module.css";
@@ -182,8 +181,6 @@ export default function Navbar() {
           >
             Contact Yash
           </Link>
-
-          <ThemeToggle />
 
           <button
             ref={toggleBtnRef}

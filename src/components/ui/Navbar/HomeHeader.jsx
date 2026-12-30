@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/context/ThemeContext";
 import { getAssetUrl } from "@/lib/assetUrl";
 import { trackEvent } from "@/lib/analytics";
 import "../../home/Hero/yashHero.css";
@@ -41,7 +40,6 @@ function isRouteActive(pathname, href) {
  */
 export default function HomeHeader({ withSpacer = false }) {
   const pathname = usePathname() || "/";
-  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [brandAnimTick, setBrandAnimTick] = useState(0);
   const [scrollState, setScrollState] = useState({ path: pathname, scrolled: false, hidden: false });
@@ -178,11 +176,7 @@ export default function HomeHeader({ withSpacer = false }) {
     setBrandAnimTick((t) => t + 1);
   };
 
-  const wordmarkTextSrc = getAssetUrl(
-    theme === "light"
-      ? "/images/brand/wordmark-text-light.webp"
-      : "/images/brand/wordmark-text-dark.webp"
-  );
+  const wordmarkTextSrc = getAssetUrl("/images/brand/wordmark-text-dark.webp");
   const wordmarkSwooshSrc = getAssetUrl("/images/brand/wordmark-swoosh.webp");
   const wordmarkStarSrc = getAssetUrl("/images/brand/wordmark-star.webp");
 
@@ -195,14 +189,8 @@ export default function HomeHeader({ withSpacer = false }) {
     setMenuOpen(false);
   };
 
-  const handleThemeToggle = () => {
-    toggleTheme();
-    closeMenu();
-  };
-
   const isScrolled = scrollState.path === pathname && scrollState.scrolled;
   const shouldHide = scrollState.path === pathname && scrollState.hidden && !menuOpen;
-  const themeLabel = theme === "light" ? "Use dark theme" : "Use light theme";
 
   return (
     <>
@@ -305,22 +293,6 @@ export default function HomeHeader({ withSpacer = false }) {
                   <path d="M5 19 19 5M6 5h13v13" />
                 </svg>
               </Link>
-
-              <button
-                className="yh-theme"
-                type="button"
-                aria-label={themeLabel}
-                title={themeLabel}
-                onClick={handleThemeToggle}
-              >
-                <svg className="yh-sun" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4.6" />
-                  <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
-                </svg>
-                <svg className="yh-moon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21.3 14A9.4 9.4 0 0 1 10 2.7 9.4 9.4 0 1 0 21.3 14Z" />
-                </svg>
-              </button>
 
               <button
                 ref={menuBtnRef}

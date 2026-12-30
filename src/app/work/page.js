@@ -7,7 +7,7 @@ import { ArrowRight, ArrowDown, Layers, Palette, Film } from "lucide-react";
 import { textVariants } from "../../lib/animationPresets";
 import styles from "./page.module.css";
 import ContactCTA from "../../components/home/ContactCTA/ContactCTA";
-import { getAssetUrl, getOptimizedUrl } from "../../lib/assetUrl";
+import { getOptimizedUrl } from "../../lib/assetUrl";
 
 const categories = [
     {
@@ -57,15 +57,15 @@ const categories = [
 const containerVariants = {
     hidden: {},
     visible: {
-        transition: { staggerChildren: 0.2, delayChildren: 0.4 }
+        transition: { staggerChildren: 0.06, delayChildren: 0 }
     }
 };
 
 const panelVariants = {
-    hidden: { opacity: 0, y: 60, rotateZ: -2 },
+    hidden: { opacity: 1, y: 12, rotateZ: 0 },
     visible: {
         opacity: 1, y: 0, rotateZ: 0,
-        transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+        transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
     }
 };
 
@@ -77,7 +77,7 @@ export default function Work() {
             {/* Hero Background */}
             <div className={styles.heroBackground}>
                 <Image
-                    src={getAssetUrl("/images/work-page-bg.jpg")}
+                    src={getOptimizedUrl("/images/work-page-bg.jpg")}
                     alt="Cyberpunk work background"
                     fill
                     priority
@@ -150,7 +150,7 @@ export default function Work() {
                                 onHoverStart={() => setHoveredId(cat.id)}
                                 onHoverEnd={() => setHoveredId(null)}
                             >
-                                <Link href={cat.href} className={styles.panelLink}>
+                                <Link href={cat.href} prefetch={false} className={styles.panelLink}>
                                     <div
                                         className={styles.panel}
                                         style={{ '--panel-color': cat.color }}
@@ -173,7 +173,8 @@ export default function Work() {
                                                 src={getOptimizedUrl(cat.image)}
                                                 alt={cat.title.replace(/\n/g, ' ')}
                                                 className={styles.panelImage}
-                                                loading="eager"
+                                                loading={cat.id === "uiux" ? "eager" : "lazy"}
+                                                decoding="async"
                                             />
                                             <div className={styles.panelImageOverlay} />
 

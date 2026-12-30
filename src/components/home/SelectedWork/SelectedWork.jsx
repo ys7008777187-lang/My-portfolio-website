@@ -4,7 +4,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useTheme } from "@/context/ThemeContext";
-import { getAssetUrl } from "@/lib/assetUrl";
+import { getOptimizedUrl } from "@/lib/assetUrl";
 import { trackEvent } from "@/lib/analytics";
 
 const projects = [
@@ -175,7 +175,7 @@ export default function SelectedWork({
 
   const project = projects[index];
   const screen = project.screens[selected];
-  const src = (s) => getAssetUrl(`${assetBase}/screens/${s.file}`);
+  const src = (s) => getOptimizedUrl(`${assetBase}/screens/${s.file}`);
 
   function choose(i) {
     setSelected(i);

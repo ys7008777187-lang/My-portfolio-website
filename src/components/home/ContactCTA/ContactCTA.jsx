@@ -46,6 +46,7 @@ export default function ContactCTA({ sourcePage = "contact-cta" }) {
             <div className={styles.pathButtons}>
               <Link
                 href={`/contact/?type=role&source=${encodeURIComponent(sourcePage)}`}
+                prefetch={false}
                 className={styles.primaryBtn}
                 onClick={() =>
                   trackEvent("contact_start", {
@@ -59,6 +60,7 @@ export default function ContactCTA({ sourcePage = "contact-cta" }) {
               </Link>
               <Link
                 href={`/contact/?type=project&source=${encodeURIComponent(sourcePage)}`}
+                prefetch={false}
                 className={styles.secondaryBtn}
                 onClick={() =>
                   trackEvent("contact_start", {
@@ -99,7 +101,7 @@ export default function ContactCTA({ sourcePage = "contact-cta" }) {
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className={styles.socialPill}
                 onClick={() => trackEvent("linkedin_click", { source_page: sourcePage, destination: "cta" })}
               >

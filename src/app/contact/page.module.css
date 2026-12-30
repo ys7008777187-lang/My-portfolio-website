@@ -120,11 +120,11 @@
 .value,
 .valueLink {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.98rem;
+  font-size: clamp(0.76rem, 3.4vw, 0.98rem);
   font-weight: 700;
   color: var(--color-text-primary);
   text-decoration: none;
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .valueLink:hover {
@@ -432,6 +432,11 @@
 @media (max-width: 480px) {
   .toggleBar {
     grid-template-columns: 1fr;
+  }
+
+  .detailCard,
+  .socialCard {
+    padding: 0.85rem 0.95rem;
   }
 
   .detailCard {

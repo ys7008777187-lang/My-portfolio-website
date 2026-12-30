@@ -1,0 +1,32 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/yash-hero/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/yash-profile/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selected-work/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/about-comic/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/education-3d/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/videos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

@@ -170,6 +170,10 @@
 }
 
 @media (max-width: 680px) {
+  .footer {
+    padding-bottom: 4.5rem;
+  }
+
   .linksGrid {
     grid-template-columns: 1fr 1fr;
   }

@@ -73,7 +73,7 @@ export default function GraphicsPage() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                 >
-                    <Link href="/work" className={styles.backLink}>
+                    <Link href="/work" prefetch={false} className={styles.backLink}>
                         <ArrowLeft size={18} />
                         <span>Back to Work</span>
                     </Link>
@@ -165,6 +165,7 @@ export default function GraphicsPage() {
                                             src={getOptimizedUrl(project.image, { thumbnail: true })}
                                             alt={project.title}
                                             fill
+                                            loading={index < 6 ? "eager" : "lazy"}
                                             unoptimized
                                             style={{ objectFit: "cover" }}
                                             className={styles.panelImage}

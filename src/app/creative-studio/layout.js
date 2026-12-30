@@ -9,7 +9,7 @@ const anton = Anton({
 });
 
 const title =
-  "Creative Studio — Graphics, Video Edits, AI Short Films & Interactive Books | Yash Srivastava";
+  "Creative Studio — Graphics, Video Edits, AI Short Films & Interactive Books";
 const description =
   "Explore Yash Srivastava's creative studio work: commercial graphics & packaging, Instagram video edits & reels, AI short film AZAAD — The Cage, and Chitranga interactive books.";
 
@@ -18,11 +18,18 @@ export const metadata = {
   description,
   alternates: { canonical: canonicalUrl("/creative-studio/") },
   openGraph: {
-    title,
+    title: `${title} | Yash Srivastava`,
     description,
     url: canonicalUrl("/creative-studio/"),
     siteName: SITE_NAME,
     type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Yash Srivastava Creative Studio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | Yash Srivastava`,
+    description,
+    images: ["/og-image.jpg"],
   },
 };
 

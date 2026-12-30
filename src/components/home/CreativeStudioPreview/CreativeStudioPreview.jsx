@@ -52,7 +52,7 @@ export default function CreativeStudioPreview() {
               Heavy galleries, video players, and interactive books live in their own studio space so this homepage stays fast and focused.
             </p>
           </div>
-          <Link href="/creative-studio/" className={styles.openStudioBtn}>
+          <Link href="/creative-studio/" prefetch={false} className={styles.openStudioBtn}>
             <span>Open Creative Studio</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -62,14 +62,14 @@ export default function CreativeStudioPreview() {
           {studioItems.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.title} href={item.href} className={styles.card}>
+              <Link key={item.title} href={item.href} prefetch={false} className={styles.card}>
                 <div className={styles.thumbWrap}>
                   <img
                     src={getOptimizedUrl(item.image, { thumbnail: true })}
                     alt={item.alt}
                     width={400}
                     height={250}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className={styles.thumb}
                   />

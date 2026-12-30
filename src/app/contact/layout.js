@@ -11,6 +11,13 @@ export const metadata = {
     url: canonicalUrl("/contact"),
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Contact Yash Srivastava" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Yash Srivastava | Product Designer & Shopify Developer",
+    description:
+      "Reach out for international remote product design roles or Shopify and UX projects.",
+    images: ["/og-image.jpg"],
+  },
   alternates: {
     canonical: canonicalUrl("/contact"),
   },

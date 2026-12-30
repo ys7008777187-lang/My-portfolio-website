@@ -72,7 +72,7 @@ export default function UIUXPage() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                 >
-                    <Link href="/work" className={styles.backLink}>
+                    <Link href="/work" prefetch={false} className={styles.backLink}>
                         <ArrowLeft size={18} />
                         <span>Back to Work</span>
                     </Link>
@@ -143,6 +143,7 @@ export default function UIUXPage() {
                                 <MotionLink
                                     key={project.id}
                                     {...linkProps}
+                                    prefetch={project.link ? undefined : false}
                                     className={styles.panel}
                                     style={{ "--panel-color": color }}
                                     custom={index}
@@ -166,9 +167,10 @@ export default function UIUXPage() {
                                         {/* Image */}
                                         <div className={styles.panelImageWrap}>
                                             <Image
-                                                src={getOptimizedUrl(project.image || '/images/placeholder.jpg')}
+                                                src={getOptimizedUrl(project.image || '/images/placeholder.jpg', { thumbnail: true })}
                                                 alt={project.title}
                                                 fill
+                                                loading={index < 4 ? "eager" : "lazy"}
                                                 unoptimized
                                                 style={{ objectFit: "cover" }}
                                                 className={styles.panelImage}

@@ -4,7 +4,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
-import { getAssetUrl } from '@/lib/assetUrl';
+import { getAssetUrl, getOptimizedUrl } from '@/lib/assetUrl';
 import { trackEvent } from '@/lib/analytics';
 
 const lines = {
@@ -191,7 +191,7 @@ const INITIAL = 49.5;
 function Portrait({ assets, frameRef, sliderRef, portraits }) {
   const comicSrc = portraits?.['yp-comic'] || getAssetUrl(assets + '/yash-ink.webp');
   const studioSrc = portraits?.studio || getAssetUrl(assets + '/yash-portrait.jpg');
-  const nameSrc = portraits?.['yp-name'] || getAssetUrl(assets + '/yash-wordmark.png');
+  const nameSrc = portraits?.['yp-name'] || getOptimizedUrl(assets + '/yash-wordmark.png');
 
   return (
     <div className="yp-art">

@@ -24,6 +24,13 @@ if (!fs.existsSync(OUT_DIR)) {
   process.exit(0);
 }
 
+// Never deploy nested reference repo dependencies (public/Basecamp Assignment/node_modules)
+const nestedNodeModules = path.join(OUT_DIR, 'Basecamp Assignment', 'node_modules');
+if (fs.existsSync(nestedNodeModules)) {
+  fs.rmSync(nestedNodeModules, { recursive: true, force: true });
+  console.log('prune-large-assets: stripped unused out/Basecamp Assignment/node_modules.');
+}
+
 if (!CDN_BASE) {
   console.log('prune-large-assets: NEXT_PUBLIC_ASSET_CDN not set, keeping all files in out/.');
   process.exit(0);

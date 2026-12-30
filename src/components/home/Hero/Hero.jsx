@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { getAssetUrl } from "@/lib/assetUrl";
+import { getOptimizedUrl } from "@/lib/assetUrl";
 import { trackEvent } from "@/lib/analytics";
 import {
   HERO_FRAMES,
@@ -265,6 +265,7 @@ export default function Hero() {
           <section className="yh-copy" aria-labelledby="yh-title">
             <div className="yh-titlebox">
               <h1 id="yh-title">
+                <span className="yh-sr">Yash Srivastava — </span>
                 <span className="yh-product">Product</span>{" "}
                 <span className="yh-designer">Designer</span>{" "}
                 <span className="yh-focus">for B2B SaaS &amp; eCommerce</span>
@@ -343,11 +344,13 @@ export default function Hero() {
             <div className="yh-art" ref={artRef}>
               <img
                 className="yh-stage"
-                src={getAssetUrl("/yash-hero/stage.png")}
+                src={getOptimizedUrl("/yash-hero/stage.png")}
                 width={1515}
                 height={1038}
                 alt=""
+                loading="eager"
                 fetchPriority="high"
+                decoding="async"
                 draggable={false}
               />
 
@@ -412,9 +415,11 @@ export default function Hero() {
                                 {project.laptopGroup.map((src) => (
                                   <img
                                     key={src}
-                                    src={getAssetUrl(src)}
+                                    src={getOptimizedUrl(src)}
                                     alt=""
                                     draggable={false}
+                                    loading="lazy"
+                                    decoding="async"
                                     fetchPriority="low"
                                   />
                                 ))}
@@ -422,12 +427,13 @@ export default function Hero() {
                             </>
                           ) : (
                             <img
-                              src={getAssetUrl(project.laptop.src)}
+                              src={getOptimizedUrl(project.laptop.src)}
                               width={project.laptop.width}
                               height={project.laptop.height}
                               alt=""
                               draggable={false}
-                              decoding={i === 1 ? "async" : undefined}
+                              loading={i === 0 ? "eager" : "lazy"}
+                              decoding="async"
                               fetchPriority={project.laptop.priority}
                             />
                           )}
@@ -450,11 +456,13 @@ export default function Hero() {
                         aria-hidden={!active}
                       >
                         <img
-                          src={getAssetUrl(project.mobile.src)}
+                          src={getOptimizedUrl(project.mobile.src)}
                           width={project.mobile.width}
                           height={project.mobile.height}
                           alt=""
                           draggable={false}
+                          loading={i === 0 ? "eager" : "lazy"}
+                          decoding="async"
                           fetchPriority={project.mobile.priority}
                         />
                       </div>

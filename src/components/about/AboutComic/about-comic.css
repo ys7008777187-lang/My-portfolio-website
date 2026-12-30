@@ -133,7 +133,7 @@
   position: absolute;
   inset: 0;
   z-index: -3;
-  background: url(/about-comic/assets/art/yash.jpg) right top / auto 100% no-repeat;
+  background: url(/about-comic/assets/art/yash.webp) right top / auto 100% no-repeat;
 }
 .yc-portrait:before {
   content: '';

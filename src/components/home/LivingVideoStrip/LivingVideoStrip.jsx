@@ -9,20 +9,20 @@ import styles from "./LivingVideoStrip.module.css";
 
 const ROW_ONE_VIDEOS = [
   { ...gmImportsPosts[0], livePreview: false }, // Sugarcane Packaging Solutions
-  { ...gmImportsPosts[10], livePreview: true }, // Beverages & Cup Accessories (2.8 MB)
+  { ...gmImportsPosts[10], livePreview: false }, // Beverages & Cup Accessories
   { ...gmImportsPosts[1], livePreview: false }, // Distributors Warehouse Reel
-  { ...gmImportsPosts[11], livePreview: true }, // Kraft Takeaway Collection (2.8 MB)
+  { ...gmImportsPosts[11], livePreview: false }, // Kraft Takeaway Collection
   { ...gmImportsPosts[2], livePreview: false }, // Greaseproof Paper Wraps
-  { ...gmImportsPosts[9], livePreview: true }, // Sugarcane Range Wide (4.7 MB)
+  { ...gmImportsPosts[9], livePreview: false }, // Sugarcane Range Wide
 ].filter(Boolean);
 
 const ROW_TWO_VIDEOS = [
   { ...instagramPosts[0], livePreview: false }, // AZAAD — The Cage
-  { ...motionWork[5], thumbnail: "/images/projects/bhaiyaa.png", livePreview: true }, // Brand Identity — Bhaiyaa (1.1 MB)
+  { ...motionWork[5], thumbnail: "/images/projects/bhaiyaa.thumb.webp", livePreview: false }, // Brand Identity — Bhaiyaa
   { ...instagramPosts[6], livePreview: false }, // Kailasa Temple
-  { ...motionWork[1], thumbnail: "/images/hero-bg-poster.webp", livePreview: true }, // Character Animation Loop (2.7 MB)
-  { ...instagramPosts[10], livePreview: true }, // Captain Smit Machchhar (3.1 MB)
-  { ...motionWork[3], thumbnail: "/images/artworks/gm-imports/video-posters/kraft-collection.webp", livePreview: true }, // Kinetic Typography DO IT (2.5 MB)
+  { ...motionWork[1], thumbnail: "/images/hero-bg-poster.webp", livePreview: false }, // Character Animation Loop
+  { ...instagramPosts[10], livePreview: false }, // Captain Smit Machchhar
+  { ...motionWork[3], thumbnail: "/images/artworks/gm-imports/video-posters/kraft-collection.webp", livePreview: false }, // Kinetic Typography DO IT
 ].filter(Boolean);
 
 function FilmFrame({ item, code, isHovered, isDuplicate, onHover, onLeave, onSelect }) {
@@ -68,7 +68,7 @@ function FilmFrame({ item, code, isHovered, isDuplicate, onHover, onLeave, onSel
             alt={item.title}
             width={360}
             height={220}
-            loading="eager"
+            loading="lazy"
             decoding="async"
             className={styles.frameMedia}
           />

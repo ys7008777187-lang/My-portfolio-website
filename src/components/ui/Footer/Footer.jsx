@@ -56,6 +56,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      prefetch={false}
                       className={styles.link}
                       onClick={() => {
                         if (link.href === "/resume/") trackEvent("resume_view");
@@ -73,7 +74,7 @@ export default function Footer() {
               <ul className={styles.linkList}>
                 {audienceLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={styles.link}>
+                    <Link href={link.href} prefetch={false} className={styles.link}>
                       {link.label}
                     </Link>
                   </li>
@@ -88,7 +89,7 @@ export default function Footer() {
                   <a
                     href={LINKEDIN_URL}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className={styles.socialLink}
                     onClick={() => trackEvent("linkedin_click", { destination: "footer" })}
                   >
@@ -101,7 +102,7 @@ export default function Footer() {
                   <a
                     href={INSTAGRAM_URL}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className={styles.socialLink}
                   >
                     <Instagram size={16} aria-hidden="true" />
