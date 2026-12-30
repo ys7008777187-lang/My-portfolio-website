@@ -1,10 +1,12 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/context/ThemeContext";
+import { getAssetUrl } from "@/lib/assetUrl";
 import { trackEvent } from "@/lib/analytics";
 import "../../home/Hero/yashHero.css";
 
@@ -41,6 +43,7 @@ export default function HomeHeader({ withSpacer = false }) {
   const pathname = usePathname() || "/";
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [brandAnimTick, setBrandAnimTick] = useState(0);
   const [scrollState, setScrollState] = useState({ path: pathname, scrolled: false, hidden: false });
 
   const menuOpenRef = useRef(false);
@@ -170,6 +173,19 @@ export default function HomeHeader({ withSpacer = false }) {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleBrandClick = () => {
+    closeMenu();
+    setBrandAnimTick((t) => t + 1);
+  };
+
+  const wordmarkTextSrc = getAssetUrl(
+    theme === "light"
+      ? "/images/brand/wordmark-text-light.webp"
+      : "/images/brand/wordmark-text-dark.webp"
+  );
+  const wordmarkSwooshSrc = getAssetUrl("/images/brand/wordmark-swoosh.webp");
+  const wordmarkStarSrc = getAssetUrl("/images/brand/wordmark-star.webp");
+
   const handleMenuToggle = () => {
     if (!menuOpen) {
       flushSync(() => setMenuOpen(true));
@@ -207,19 +223,44 @@ export default function HomeHeader({ withSpacer = false }) {
       >
         <div className="yh-shell" ref={shellRef}>
           <header className="yh-bar">
-            <Link prefetch={false} className="yh-brand" aria-label="Yash Srivastava home" href="/">
-              <svg viewBox="0 0 82 45" aria-hidden="true" className="yh-monogram">
-                <path
-                  fill="currentColor"
-                  d="M4 2h13l3.6 14.8L32 2h14L21 30l-6.3 12H.3l10.1-16.6Z"
+            <Link
+              prefetch={false}
+              className="yh-brand"
+              aria-label="Yash Srivastava home"
+              href="/"
+              onClick={handleBrandClick}
+            >
+              <span
+                key={brandAnimTick}
+                className={`yh-logo-layers${brandAnimTick > 0 ? " is-animating" : ""}`}
+                aria-hidden="true"
+              >
+                <img
+                  className="yh-word-text"
+                  src={wordmarkTextSrc}
+                  width={760}
+                  height={147}
+                  alt=""
+                  draggable={false}
                 />
-                <path
-                  transform="translate(8 0)"
-                  fill="currentColor"
-                  d="M26 33.5h18.8q2.8 0 4.3-2.7l.9-2q.6-1.5-1-1.5H35q-9.5 0-5-9.3L34.9 9Q39 2 47.3 2H73l-5.4 9.4H49.3q-2.8 0-4.2 2.4L44 16q-.8 1.7 1.2 1.7h13.5q10.2 0 5.3 9.2l-4.4 8.4q-3.9 7.2-12.6 7.2H20.6Z"
+                <img
+                  className="yh-word-swoosh"
+                  src={wordmarkSwooshSrc}
+                  width={760}
+                  height={147}
+                  alt=""
+                  draggable={false}
                 />
-              </svg>
-              <span>Yash Srivastava</span>
+                <img
+                  className="yh-word-star"
+                  src={wordmarkStarSrc}
+                  width={760}
+                  height={147}
+                  alt=""
+                  draggable={false}
+                />
+                <span className="yh-logo-spark" />
+              </span>
             </Link>
 
             <nav

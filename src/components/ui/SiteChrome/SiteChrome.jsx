@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/context/ThemeContext";
 import HomeHeader from "../Navbar/HomeHeader";
+import IntroLoader from "../IntroLoader/IntroLoader";
 import Footer from "../Footer/Footer";
 import ScrollToTop from "../ScrollToTop/ScrollToTop";
 import FlowingRibbon from "../FlowingRibbon/FlowingRibbon";
@@ -21,6 +22,7 @@ export default function SiteChrome({ children }) {
   if (isHomeRoute) {
     return (
       <>
+        <IntroLoader />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
@@ -37,6 +39,7 @@ export default function SiteChrome({ children }) {
 
   return (
     <>
+      <IntroLoader />
       <a href={isStudioRoute ? "#studio-main" : "#main-content"} className="skip-link">
         Skip to content
       </a>

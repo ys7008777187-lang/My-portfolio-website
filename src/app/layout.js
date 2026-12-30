@@ -1,7 +1,9 @@
 import { Inter, Bangers, Comic_Neue, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import "../components/home/SelectedWork/selected-work.css";
+import "../components/home/HomeAbout/home-about.css";
 import "../components/about/AboutComic/about-comic.css";
+import "../components/about/Education/education.css";
 import SiteChrome from "../components/ui/SiteChrome/SiteChrome";
 import { ThemeProvider } from "../context/ThemeContext";
 import {

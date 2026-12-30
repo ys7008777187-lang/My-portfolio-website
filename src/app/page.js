@@ -13,7 +13,7 @@ export default function Home() {
       <SelectedWork sectionId="work" sourcePage="/" />
       <LivingVideoStrip />
       <ExperienceLogoStrip />
-      <HomeAbout />
+      <HomeAbout id="about" aboutHref="/about/" resumeHref="/resume/" />
       <CreativeStudioPreview />
       <ContactCTA sourcePage="/#contact" />
     </main>
