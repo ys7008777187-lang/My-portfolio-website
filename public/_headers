@@ -19,6 +19,9 @@
 /education-3d/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/work-motion/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 /videos/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
